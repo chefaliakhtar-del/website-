@@ -1,5 +1,5 @@
 const WHATSAPP_NUMBER = "919444729786";
-const recipes = Array.isArray(window.RECIPES) ? window.RECIPES : [];
+let recipes = Array.isArray(window.RECIPES) ? window.RECIPES : [];
 
 const root = document.documentElement;
 const themeToggle = document.getElementById("themeToggle");
@@ -302,10 +302,23 @@ recipeSearch?.addEventListener("input", () => {
   renderAllRecipes(recipeSearch.value);
 });
 
-// Initial render
+// Initial render (uses Firebase if configured, falls back to recipes.js)
 renderFeaturedRecipe();
 renderRecipes("all");
 renderAllRecipes("");
+
+if (window.loadAllRecipes) {
+  window.loadAllRecipes().then((loaded) => {
+    recipes = loaded;
+    if (recipeCountEl) {
+      recipeCountEl.textContent = String(recipes.length);
+    }
+    const activeBtn = document.querySelector(".filter-btn.active");
+    renderFeaturedRecipe();
+    renderRecipes(activeBtn?.dataset.filter || "all");
+    renderAllRecipes(recipeSearch?.value || "");
+  });
+}
 
 // Scroll reveal animation
 const revealItems = document.querySelectorAll(".reveal");

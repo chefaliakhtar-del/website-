@@ -4,7 +4,7 @@
 window.RECIPES = [
   {
     id: "peshawri-chicken",
-    dayLabel: "Today's Recipe • 23 Dec 2026",
+    dayLabel: "23 Dec 2026",
     title: "Peshawri Chicken",
     category: "curries",
     categoryLabel: "Curries",
@@ -15,6 +15,7 @@ window.RECIPES = [
     servings: "4–5",
     difficulty: "Medium",
     thumbClass: "thumb-kebab",
+    youtubeUrl: "https://youtu.be/LxTqHB4QiOc?si=zdQhj97MecWKdFOc",
     summary:
       "Rich slow-simmered chicken in browned onion, tomato puree, curd, almond-aniseed paste, and freshly pounded whole spices.",
     ingredients: [
@@ -59,6 +60,7 @@ window.RECIPES = [
     servings: "4",
     difficulty: "Medium",
     thumbClass: "thumb-dal",
+    youtubeUrl: "", // Paste YouTube link here (e.g. https://youtu.be/XXXX or https://www.youtube.com/watch?v=XXXX)
     summary:
       "Velvety green chicken curry cooked with spinach, fenugreek leaves, caramelized sugar, milk, aromatic spices, and whipped malai.",
     ingredients: [

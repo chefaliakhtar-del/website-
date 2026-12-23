@@ -43,26 +43,46 @@ function el(tag, className, text) {
   return node;
 }
 
+function getYouTubeId(url) {
+  if (!url) return null;
+  const trimmed = url.trim();
+  const patterns = [
+    /(?:youtube\.com\/watch\?.*v=)([a-zA-Z0-9_-]{11})/,
+    /(?:youtu\.be\/)([a-zA-Z0-9_-]{11})/,
+    /(?:youtube\.com\/embed\/)([a-zA-Z0-9_-]{11})/,
+    /(?:youtube\.com\/shorts\/)([a-zA-Z0-9_-]{11})/,
+  ];
+  for (const re of patterns) {
+    const match = trimmed.match(re);
+    if (match) return match[1];
+  }
+  return /^[a-zA-Z0-9_-]{11}$/.test(trimmed) ? trimmed : null;
+}
+
 const params = new URLSearchParams(window.location.search);
 const recipeId = params.get("id");
-const index = recipes.findIndex((r) => r.id === recipeId);
-const recipe = index >= 0 ? recipes[index] : recipes[0];
-
 const heroContent = document.getElementById("recipeHeroContent");
 const pageContent = document.getElementById("recipePageContent");
 const pageNav = document.getElementById("recipePageNav");
 const mobileShareBtn = document.getElementById("mobileShareBtn");
 
-if (!recipe) {
-  if (heroContent) {
+function renderRecipePage(allRecipes) {
+  if (!heroContent || !pageContent) return;
+  heroContent.replaceChildren();
+  pageContent.replaceChildren();
+  if (pageNav) pageNav.replaceChildren();
+
+  const index = allRecipes.findIndex((r) => r.id === recipeId);
+  const recipe = index >= 0 ? allRecipes[index] : allRecipes[0];
+
+  if (!recipe) {
     heroContent.append(el("h1", "", "Recipe not found"));
-  }
-  if (pageContent) {
     const back = el("a", "btn btn-primary", "Go to All Recipes");
     back.href = "index.html#all-recipes";
     pageContent.append(el("p", "", "This recipe could not be found."), back);
+    return;
   }
-} else {
+
   const currentIdx = index >= 0 ? index : 0;
   document.title = `${recipe.title} — CURRYS 'N' CHUTNEY`;
 
@@ -83,90 +103,105 @@ if (!recipe) {
   }
 
   // Hero Header
-  if (heroContent) {
-    const badges = el("div", "modal-header-tags");
-    badges.append(
-      el("span", "eyebrow", recipe.dayLabel || recipe.categoryLabel),
-      el("span", `diet ${recipe.diet}`, recipe.dietLabel || recipe.diet)
-    );
-    const title = el("h1", "recipe-page-title", recipe.title);
-    const summary = el("p", "recipe-page-summary", recipe.summary);
-    heroContent.append(badges, title, summary);
-  }
+  const badges = el("div", "modal-header-tags");
+  badges.append(
+    el("span", "eyebrow", recipe.dayLabel || recipe.categoryLabel),
+    el("span", `diet ${recipe.diet}`, recipe.dietLabel || recipe.diet)
+  );
+  const title = el("h1", "recipe-page-title", recipe.title);
+  const summary = el("p", "recipe-page-summary", recipe.summary);
+  heroContent.append(badges, title, summary);
 
   // Main Recipe Card
-  if (pageContent) {
-    const stats = el("div", "modal-stats recipe-page-stats");
-    [
-      ["Prep Time", recipe.prepTime],
-      ["Cook Time", recipe.cookTime],
-      ["Serves", recipe.servings],
-      ["Difficulty", recipe.difficulty],
-    ].forEach(([k, v]) => {
-      const box = el("div", "modal-stat");
-      box.append(el("span", "", k), el("strong", "", v));
-      stats.append(box);
-    });
+  const stats = el("div", "modal-stats recipe-page-stats");
+  [
+    ["Prep Time", recipe.prepTime],
+    ["Cook Time", recipe.cookTime],
+    ["Serves", recipe.servings],
+    ["Difficulty", recipe.difficulty],
+  ].forEach(([k, v]) => {
+    const box = el("div", "modal-stat");
+    box.append(el("span", "", k), el("strong", "", v));
+    stats.append(box);
+  });
 
-    const layout = el("div", "recipe-detail-grid");
+  const layout = el("div", "recipe-detail-grid");
 
-    // Ingredients with interactive checkboxes
-    const ingSec = el("div", "recipe-detail-box");
-    ingSec.append(el("h2", "", "Ingredients"));
-    const ingHint = el("p", "ing-hint", "Tap items to tick them off as you cook.");
-    ingSec.append(ingHint);
-    const ingList = el("ul", "ing-check-list");
-    recipe.ingredients.forEach((item, i) => {
-      const li = el("li");
-      const label = el("label", "ing-check-label");
-      const cb = document.createElement("input");
-      cb.type = "checkbox";
-      cb.id = `ing-${i}`;
-      label.append(cb, el("span", "", item));
-      li.append(label);
-      ingList.append(li);
-    });
-    ingSec.append(ingList);
+  // Ingredients with interactive checkboxes
+  const ingSec = el("div", "recipe-detail-box");
+  ingSec.append(el("h2", "", "Ingredients"));
+  ingSec.append(el("p", "ing-hint", "Tap items to tick them off as you cook."));
+  const ingList = el("ul", "ing-check-list");
+  recipe.ingredients.forEach((item, i) => {
+    const li = el("li");
+    const label = el("label", "ing-check-label");
+    const cb = document.createElement("input");
+    cb.type = "checkbox";
+    cb.id = `ing-${i}`;
+    label.append(cb, el("span", "", item));
+    li.append(label);
+    ingList.append(li);
+  });
+  ingSec.append(ingList);
 
-    // Method Steps
-    const stepSec = el("div", "recipe-detail-box");
-    stepSec.append(el("h2", "", "Method"));
-    const stepList = el("ol", "recipe-steps-list");
-    recipe.steps.forEach((step) => {
-      stepList.append(el("li", "", step));
-    });
-    stepSec.append(stepList);
+  // Method Steps
+  const stepSec = el("div", "recipe-detail-box");
+  stepSec.append(el("h2", "", "Method"));
+  const stepList = el("ol", "recipe-steps-list");
+  recipe.steps.forEach((step) => {
+    stepList.append(el("li", "", step));
+  });
+  stepSec.append(stepList);
 
-    layout.append(ingSec, stepSec);
-    pageContent.append(stats, layout);
+  layout.append(ingSec, stepSec);
+  pageContent.append(stats);
 
-    if (recipe.chefTip) {
-      const tipBox = el("div", "chef-tip-box");
-      tipBox.append(el("strong", "", "Chef's Secret Tip: "), document.createTextNode(recipe.chefTip));
-      pageContent.append(tipBox);
-    }
-
-    const actions = el("div", "recipe-page-actions");
-    const shareBtn = el("a", "btn btn-whatsapp", "Share Recipe on WhatsApp");
-    shareBtn.href = shareUrl;
-    shareBtn.target = "_blank";
-    shareBtn.rel = "noopener noreferrer";
-
-    const backBtn = el("a", "btn btn-ghost", "← All Recipes");
-    backBtn.href = "index.html#all-recipes";
-
-    const printBtn = el("button", "btn btn-ghost", "Print Recipe");
-    printBtn.type = "button";
-    printBtn.addEventListener("click", () => window.print());
-
-    actions.append(shareBtn, printBtn, backBtn);
-    pageContent.append(actions);
+  // Embedded YouTube Recipe Video (plays directly on the same page)
+  const videoId = getYouTubeId(recipe.youtubeUrl);
+  if (videoId) {
+    const videoSec = el("div", "recipe-video-section");
+    videoSec.append(el("h2", "", "Watch Recipe Video"));
+    const videoWrap = el("div", "recipe-video-wrap");
+    const iframe = document.createElement("iframe");
+    iframe.src = `https://www.youtube-nocookie.com/embed/${videoId}?rel=0`;
+    iframe.title = `${recipe.title} — Recipe Video`;
+    iframe.loading = "lazy";
+    iframe.allow =
+      "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+    iframe.allowFullscreen = true;
+    videoWrap.append(iframe);
+    videoSec.append(videoWrap);
+    pageContent.append(videoSec);
   }
 
+  pageContent.append(layout);
+
+  if (recipe.chefTip) {
+    const tipBox = el("div", "chef-tip-box");
+    tipBox.append(el("strong", "", "Chef's Secret Tip: "), document.createTextNode(recipe.chefTip));
+    pageContent.append(tipBox);
+  }
+
+  const actions = el("div", "recipe-page-actions");
+  const shareBtn = el("a", "btn btn-whatsapp", "Share Recipe on WhatsApp");
+  shareBtn.href = shareUrl;
+  shareBtn.target = "_blank";
+  shareBtn.rel = "noopener noreferrer";
+
+  const backBtn = el("a", "btn btn-ghost", "← All Recipes");
+  backBtn.href = "index.html#all-recipes";
+
+  const printBtn = el("button", "btn btn-ghost", "Print Recipe");
+  printBtn.type = "button";
+  printBtn.addEventListener("click", () => window.print());
+
+  actions.append(shareBtn, printBtn, backBtn);
+  pageContent.append(actions);
+
   // Previous / Next Recipe Navigation
-  if (pageNav && recipes.length > 1) {
-    const prev = recipes[currentIdx - 1];
-    const next = recipes[currentIdx + 1];
+  if (pageNav && allRecipes.length > 1) {
+    const prev = allRecipes[currentIdx - 1];
+    const next = allRecipes[currentIdx + 1];
 
     if (prev) {
       const a = el("a", "pager-card prev");
@@ -184,4 +219,12 @@ if (!recipe) {
       pageNav.append(a);
     }
   }
+}
+
+renderRecipePage(recipes);
+
+if (window.loadAllRecipes) {
+  window.loadAllRecipes().then((loaded) => {
+    renderRecipePage(loaded);
+  });
 }

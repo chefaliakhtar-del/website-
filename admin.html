@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Panel — CURRYS &lsquo;N&rsquo; CHUTNEY</title>
+  <link rel="icon" type="image/jpeg" href="images/logo.jpeg" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header" id="top">
+    <div class="header-top-band" aria-hidden="true"></div>
+    <div class="header-black-band">
+      <div class="container nav-wrapper">
+        <a href="index.html" class="brand" aria-label="CURRYS 'N' CHUTNEY Home">
+          <span class="brand-logo-wrap" aria-hidden="true">
+            <img src="images/logo.jpeg" alt="" class="brand-logo" />
+          </span>
+          <span class="brand-text">
+            <span class="brand-name">CURRYS &lsquo;N&rsquo; CHUTNEY</span>
+            <span class="brand-tagline">
+              <span class="tagline-line" aria-hidden="true"></span>
+              <span>RECIPE ADMIN PANEL</span>
+            </span>
+          </span>
+        </a>
+
+        <div class="nav-actions">
+          <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle dark mode" title="Toggle theme">
+            <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            </svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+            </svg>
+          </button>
+          <a href="index.html" class="btn btn-gold btn-sm">View Site</a>
+          <button id="logoutBtn" type="button" class="btn btn-ghost btn-sm admin-logout-btn hidden">Logout</button>
+        </div>
+      </div>
+    </div>
+    <div class="header-bottom-band" aria-hidden="true"></div>
+  </header>
+
+  <main class="admin-main">
+    <div class="container">
+      <!-- Setup Warning (shown when firebase-config.js is empty) -->
+      <section id="setupNotice" class="admin-card hidden">
+        <span class="eyebrow">One-Time Setup Needed</span>
+        <h1>Connect Firebase to publish live</h1>
+        <p class="admin-muted">
+          Your live Admin Panel is built and ready! To save recipes directly from your phone or laptop
+          to the live website, paste your free Firebase project config into <code>firebase-config.js</code>.
+        </p>
+        <ol class="admin-steps">
+          <li>Open <strong>console.firebase.google.com</strong> and create a free project.</li>
+          <li>Enable <strong>Firestore Database</strong> and <strong>Authentication (Email/Password)</strong>.</li>
+          <li>Add your admin email &amp; password under <strong>Authentication → Users</strong>.</li>
+          <li>Paste your Web App config into <strong>firebase-config.js</strong> and push to GitHub.</li>
+        </ol>
+        <p class="admin-muted">Full step-by-step Hinglish guide is saved in <strong>ADMIN_SETUP.md</strong>.</p>
+      </section>
+
+      <!-- Login Card -->
+      <section id="loginSection" class="admin-card admin-login-card hidden">
+        <span class="eyebrow">Admin Login</span>
+        <h1>Manage Recipes</h1>
+        <p class="admin-muted">Sign in with your Firebase admin email &amp; password.</p>
+        <form id="loginForm" class="admin-form">
+          <div class="field">
+            <label for="loginEmail">Email</label>
+            <input type="email" id="loginEmail" placeholder="you@example.com" required />
+          </div>
+          <div class="field">
+            <label for="loginPassword">Password</label>
+            <input type="password" id="loginPassword" placeholder="Enter your password" required />
+          </div>
+          <button type="submit" class="btn btn-primary full-width">Sign In</button>
+          <p id="loginStatus" class="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <!-- Dashboard -->
+      <section id="dashboardSection" class="hidden">
+        <div class="admin-dash-head">
+          <div>
+            <span class="eyebrow">Live Cloud Dashboard</span>
+            <h1>Add &amp; Manage Recipes</h1>
+            <p class="admin-muted">Every change you save goes live immediately on your website.</p>
+          </div>
+          <button id="importBtn" type="button" class="btn btn-ghost btn-sm">Import Starter Recipes (2)</button>
+        </div>
+
+        <div class="admin-grid">
+          <!-- Add / Edit Form -->
+          <div class="admin-card">
+            <h2 id="formHeading">Add New Recipe</h2>
+            <form id="recipeForm" class="admin-form">
+              <input type="hidden" id="editingId" value="" />
+
+              <div class="field">
+                <label for="rTitle">Recipe Title *</label>
+                <input type="text" id="rTitle" placeholder="e.g. Hyderabadi Dum Biryani" required />
+              </div>
+
+              <div class="form-row">
+                <div class="field">
+                  <label for="rCategory">Category</label>
+                  <select id="rCategory">
+                    <option value="curries">Curries</option>
+                    <option value="chutneys">Chutneys</option>
+                    <option value="starters">Starters</option>
+                    <option value="rice">Breads &amp; Rice</option>
+                    <option value="desserts">Desserts</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="rDiet">Veg / Non-Veg</label>
+                  <select id="rDiet">
+                    <option value="nonveg">Non-Veg</option>
+                    <option value="veg">Veg</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="field">
+                  <label for="rPrep">Prep Time</label>
+                  <input type="text" id="rPrep" placeholder="e.g. 20 min" required />
+                </div>
+                <div class="field">
+                  <label for="rCook">Cook Time</label>
+                  <input type="text" id="rCook" placeholder="e.g. 40 min" required />
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="field">
+                  <label for="rServings">Servings</label>
+                  <input type="text" id="rServings" placeholder="e.g. 4" required />
+                </div>
+                <div class="field">
+                  <label for="rDifficulty">Difficulty</label>
+                  <select id="rDifficulty">
+                    <option value="Easy">Easy</option>
+                    <option value="Medium" selected>Medium</option>
+                    <option value="Hard">Hard</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="rDate">Date Label</label>
+                <input type="text" id="rDate" placeholder="e.g. 24 Dec 2026" />
+              </div>
+
+              <div class="field">
+                <label for="rYoutube">YouTube Video Link (Optional)</label>
+                <input type="url" id="rYoutube" placeholder="https://youtu.be/... or https://www.youtube.com/watch?v=..." />
+              </div>
+
+              <div class="field">
+                <label for="rSummary">Short Summary *</label>
+                <textarea id="rSummary" rows="2" placeholder="One-line description of the dish..." required></textarea>
+              </div>
+
+              <div class="field">
+                <label for="rIngredients">Ingredients (1 per line) *</label>
+                <textarea id="rIngredients" rows="6" placeholder="500g chicken&#10;2 tbsp ghee&#10;1 tsp turmeric powder" required></textarea>
+              </div>
+
+              <div class="field">
+                <label for="rSteps">Method Steps (1 per line) *</label>
+                <textarea id="rSteps" rows="6" placeholder="Heat ghee in a pan...&#10;Add onions and brown..." required></textarea>
+              </div>
+
+              <div class="field">
+                <label for="rTip">Chef's Secret Tip (Optional)</label>
+                <textarea id="rTip" rows="2" placeholder="Insider tip to make it restaurant-style..."></textarea>
+              </div>
+
+              <div class="admin-form-actions">
+                <button type="submit" id="saveRecipeBtn" class="btn btn-primary full-width">Publish Recipe</button>
+                <button type="button" id="cancelEditBtn" class="btn btn-ghost hidden">Cancel Edit</button>
+              </div>
+              <p id="recipeStatus" class="form-status" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+
+          <!-- Existing Recipes List -->
+          <div class="admin-card">
+            <div class="admin-list-head">
+              <h2>Published Recipes</h2>
+              <span id="adminRecipeCount" class="all-recipe-cat">0</span>
+            </div>
+            <div id="adminRecipeList" class="admin-recipe-list"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="recipes.js"></script>
+  <script src="firebase-config.js"></script>
+  <script type="module" src="admin.js"></script>
+</body>
+</html>
