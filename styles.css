@@ -1030,6 +1030,20 @@ h1 {
   align-items: start;
 }
 
+.admin-bulk-card {
+  margin-top: 1.5rem;
+  display: grid;
+  gap: 0.9rem;
+}
+
+.admin-bulk-card h2 {
+  margin-bottom: 0;
+}
+
+.admin-bulk-card .admin-muted {
+  margin-bottom: 0;
+}
+
 .admin-form {
   display: grid;
   gap: 0.95rem;

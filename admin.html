@@ -196,6 +196,27 @@
             <div id="adminRecipeList" class="admin-recipe-list"></div>
           </div>
         </div>
+
+        <!-- Bulk JSON Upload Card -->
+        <div class="admin-card admin-bulk-card">
+          <h2>Bulk Upload Recipes (JSON)</h2>
+          <p class="admin-muted">
+            Paste a JSON array of recipes (or a single recipe object) and upload directly to Firebase Firestore in one click.
+          </p>
+          <div class="field">
+            <label for="bulkJsonInput">Recipes JSON</label>
+            <textarea
+              id="bulkJsonInput"
+              rows="8"
+              placeholder='[&#10;  {&#10;    "title": "Recipe Name",&#10;    "category": "curries",&#10;    "diet": "nonveg",&#10;    "prepTime": "15 min",&#10;    "cookTime": "30 min",&#10;    "servings": "4",&#10;    "difficulty": "Medium",&#10;    "summary": "Short description...",&#10;    "ingredients": ["item 1", "item 2"],&#10;    "steps": ["step 1", "step 2"],&#10;    "chefTip": "Optional tip",&#10;    "youtubeUrl": ""&#10;  }&#10;]'
+            ></textarea>
+          </div>
+          <div class="admin-form-actions">
+            <button type="button" id="bulkUploadBtn" class="btn btn-primary">Upload All to Database</button>
+            <button type="button" id="bulkClearBtn" class="btn btn-ghost">Clear</button>
+          </div>
+          <p id="bulkStatus" class="form-status" role="status" aria-live="polite"></p>
+        </div>
       </section>
     </div>
   </main>

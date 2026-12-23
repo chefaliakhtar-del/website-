@@ -26,6 +26,10 @@ const cancelEditBtn = document.getElementById("cancelEditBtn");
 const editingIdInput = document.getElementById("editingId");
 const adminRecipeList = document.getElementById("adminRecipeList");
 const adminRecipeCount = document.getElementById("adminRecipeCount");
+const bulkJsonInput = document.getElementById("bulkJsonInput");
+const bulkUploadBtn = document.getElementById("bulkUploadBtn");
+const bulkClearBtn = document.getElementById("bulkClearBtn");
+const bulkStatus = document.getElementById("bulkStatus");
 
 const CATEGORY_MAP = {
   curries: { label: "Curries", thumb: "thumb-kebab" },
@@ -270,6 +274,92 @@ if (!window.isFirebaseConfigured || !window.isFirebaseConfigured()) {
       setStatus(recipeStatus, "Failed to save. Check Firestore rules.", "error");
     } finally {
       saveRecipeBtn.disabled = false;
+    }
+  });
+
+  bulkClearBtn?.addEventListener("click", () => {
+    if (bulkJsonInput) bulkJsonInput.value = "";
+    setStatus(bulkStatus, "");
+  });
+
+  bulkUploadBtn?.addEventListener("click", async () => {
+    const raw = (bulkJsonInput?.value || "").trim();
+    if (!raw) {
+      setStatus(bulkStatus, "Please paste recipes JSON first.", "error");
+      return;
+    }
+
+    let parsed;
+    try {
+      parsed = JSON.parse(raw);
+    } catch (err) {
+      setStatus(bulkStatus, "Invalid JSON format. Please check commas/brackets.", "error");
+      return;
+    }
+
+    const list = Array.isArray(parsed) ? parsed : [parsed];
+    if (list.length === 0) {
+      setStatus(bulkStatus, "JSON list is empty.", "error");
+      return;
+    }
+
+    bulkUploadBtn.disabled = true;
+    setStatus(bulkStatus, `Uploading ${list.length} recipe(s)...`);
+    let savedCount = 0;
+
+    try {
+      const baseTime = Date.now();
+      for (let i = 0; i < list.length; i++) {
+        const item = list[i];
+        const title = String(item.title || "").trim();
+        if (!title) continue;
+
+        const category = CATEGORY_MAP[item.category] ? item.category : "curries";
+        const catInfo = CATEGORY_MAP[category];
+        const diet = item.diet === "veg" ? "veg" : "nonveg";
+        const id = item.id ? slugify(String(item.id)) : slugify(title) || `recipe-${baseTime + i}`;
+
+        const payload = {
+          id,
+          title,
+          category,
+          categoryLabel: item.categoryLabel || catInfo.label,
+          diet,
+          dietLabel: item.dietLabel || (diet === "veg" ? "Veg" : "Non-Veg"),
+          prepTime: String(item.prepTime || "15 min"),
+          cookTime: String(item.cookTime || "30 min"),
+          servings: String(item.servings || "4"),
+          difficulty: String(item.difficulty || "Medium"),
+          dayLabel: String(item.dayLabel || todayLabel()),
+          youtubeUrl: String(item.youtubeUrl || "").trim(),
+          summary: String(item.summary || "").trim(),
+          ingredients: Array.isArray(item.ingredients)
+            ? item.ingredients.map((s) => String(s).trim()).filter(Boolean)
+            : [],
+          steps: Array.isArray(item.steps)
+            ? item.steps.map((s) => String(s).trim()).filter(Boolean)
+            : [],
+          chefTip: String(item.chefTip || "").trim(),
+          thumbClass: item.thumbClass || catInfo.thumb,
+          createdAt: baseTime - i * 1000,
+        };
+
+        await setDoc(doc(db, "recipes", id), payload, { merge: true });
+        savedCount++;
+      }
+
+      if (bulkJsonInput) bulkJsonInput.value = "";
+      setStatus(
+        bulkStatus,
+        `Uploaded ${savedCount} recipe(s) live to Firebase Firestore!`,
+        "success"
+      );
+      await refreshList();
+    } catch (err) {
+      console.error(err);
+      setStatus(bulkStatus, "Upload failed. Check Firestore rules or login status.", "error");
+    } finally {
+      bulkUploadBtn.disabled = false;
     }
   });
 }
