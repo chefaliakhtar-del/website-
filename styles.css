@@ -1125,8 +1125,109 @@ h1 {
 }
 
 @media (max-width: 680px) {
+  .admin-header .nav-wrapper {
+    height: auto;
+    flex-wrap: wrap;
+    padding: 0.6rem 0;
+    gap: 0.6rem;
+  }
+
+  .admin-header .brand {
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+
+  .admin-header .brand-logo-wrap {
+    width: 44px;
+    height: 44px;
+    margin: 0;
+  }
+
+  .admin-header .brand-name {
+    font-size: 1.05rem;
+    white-space: normal;
+    line-height: 1.1;
+  }
+
+  .admin-header .brand-tagline {
+    display: flex;
+    font-size: 0.56rem;
+    white-space: normal;
+  }
+
+  .admin-header .nav-actions {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+  }
+
+  .admin-header .nav-actions .btn {
+    flex: 1 1 auto;
+    min-height: 38px;
+    padding: 0.45rem 0.65rem;
+    font-size: 0.82rem;
+    white-space: nowrap;
+  }
+
+  .admin-header .icon-btn {
+    flex: 0 0 38px;
+  }
+
+  .admin-main {
+    padding: 1.25rem 0 2.5rem;
+  }
+
   .admin-card {
-    padding: 1.25rem;
+    padding: 1.15rem;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .admin-dash-head {
+    flex-direction: column;
+    align-items: flex-start;
+    margin-bottom: 1.1rem;
+  }
+
+  .admin-dash-head h1 {
+    font-size: 1.45rem;
+  }
+
+  .admin-form .field input,
+  .admin-form .field select,
+  .admin-form .field textarea,
+  .admin-bulk-card textarea {
+    font-size: 16px;
+  }
+
+  .admin-form-actions {
+    flex-direction: column;
+  }
+
+  .admin-form-actions .btn {
+    width: 100%;
+    min-height: 46px;
+  }
+
+  .admin-recipe-item {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.65rem;
+  }
+
+  .admin-item-actions {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.4rem;
+    width: 100%;
+  }
+
+  .admin-item-actions .btn {
+    width: 100%;
+    padding: 0.48rem 0.4rem;
+    font-size: 0.82rem;
   }
 
   .admin-logout-btn {
