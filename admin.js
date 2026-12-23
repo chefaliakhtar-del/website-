@@ -26,11 +26,39 @@ const cancelEditBtn = document.getElementById("cancelEditBtn");
 const editingIdInput = document.getElementById("editingId");
 const adminRecipeList = document.getElementById("adminRecipeList");
 const adminRecipeCount = document.getElementById("adminRecipeCount");
+const installAppBtn = document.getElementById("installAppBtn");
 const bulkJsonInput = document.getElementById("bulkJsonInput");
 const bulkLoadFormBtn = document.getElementById("bulkLoadFormBtn");
 const bulkUploadBtn = document.getElementById("bulkUploadBtn");
 const bulkClearBtn = document.getElementById("bulkClearBtn");
 const bulkStatus = document.getElementById("bulkStatus");
+
+// PWA Service Worker & Install Prompt
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("admin-sw.js").catch(() => {});
+  });
+}
+
+let deferredInstallPrompt = null;
+window.addEventListener("beforeinstallprompt", (e) => {
+  e.preventDefault();
+  deferredInstallPrompt = e;
+  installAppBtn?.classList.remove("hidden");
+});
+
+installAppBtn?.addEventListener("click", async () => {
+  if (!deferredInstallPrompt) return;
+  deferredInstallPrompt.prompt();
+  await deferredInstallPrompt.userChoice;
+  deferredInstallPrompt = null;
+  installAppBtn.classList.add("hidden");
+});
+
+window.addEventListener("appinstalled", () => {
+  deferredInstallPrompt = null;
+  installAppBtn?.classList.add("hidden");
+});
 
 const rCategorySelect = document.getElementById("rCategory");
 const customCategoryField = document.getElementById("customCategoryField");

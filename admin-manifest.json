@@ -1,0 +1,26 @@
+{
+  "id": "/admin.html",
+  "name": "CURRYS 'N' CHUTNEY Admin",
+  "short_name": "CNC Admin",
+  "description": "Manage, edit, and publish recipes live for CURRYS 'N' CHUTNEY.",
+  "start_url": "/admin.html",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#050505",
+  "theme_color": "#050505",
+  "icons": [
+    {
+      "src": "images/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "images/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
