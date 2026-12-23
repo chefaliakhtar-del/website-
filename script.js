@@ -89,49 +89,123 @@ function renderFeaturedRecipe() {
   featuredCard.append(header, title, summary, divider, list, btn);
 }
 
-// Render Recipe Cards Grid
+function isStarterRecipe(r) {
+  const cat = String(r.category || "").toLowerCase();
+  const label = String(r.categoryLabel || "").toLowerCase();
+  return cat.includes("starter") || label.includes("starter");
+}
+
+function isKebabRecipe(r) {
+  const hay = `${r.category || ""} ${r.categoryLabel || ""} ${r.title || ""}`.toLowerCase();
+  return hay.includes("kebab") || hay.includes("kabab") || hay.includes("tikka");
+}
+
+function buildRecipeCard(recipe) {
+  const card = el("article", "menu-card reveal visible");
+  card.dataset.category = recipe.category;
+
+  const thumb = el("div", `menu-thumb ${recipe.thumbClass || "thumb-curry"}`);
+  thumb.append(el("span", "", recipe.categoryLabel || recipe.category));
+
+  const info = el("div", "menu-info");
+  const top = el("div", "menu-top");
+  top.append(
+    el("span", `diet ${recipe.diet}`, recipe.dietLabel || recipe.diet),
+    el("strong", "price", recipe.cookTime)
+  );
+
+  const day = el("span", "recipe-day", recipe.dayLabel || "");
+  const title = el("h3", "", recipe.title);
+  const summary = el("p", "", recipe.summary);
+
+  const meta = el("div", "recipe-meta-line");
+  meta.append(
+    el("span", "", `Prep: ${recipe.prepTime}`),
+    el("span", "", `Serves: ${recipe.servings}`)
+  );
+
+  const readBtn = el("a", "btn btn-primary full-width read-more-btn", "Open Recipe Page");
+  readBtn.href = `recipe.html?id=${encodeURIComponent(recipe.id)}`;
+  readBtn.addEventListener("click", (e) => e.stopPropagation());
+
+  info.append(top, day, title, summary, meta, readBtn);
+  card.append(thumb, info);
+  card.addEventListener("click", () => {
+    window.location.href = `recipe.html?id=${encodeURIComponent(recipe.id)}`;
+  });
+  return card;
+}
+
+const recipesContainer = document.getElementById("recipesContainer");
+const mainSectionBar = document.getElementById("mainSectionBar");
+let activeSection = "all"; // all | veg | nonveg | starters | kebabs
+
+function getSectionBaseRecipes() {
+  if (activeSection === "veg") return recipes.filter((r) => r.diet === "veg");
+  if (activeSection === "nonveg") return recipes.filter((r) => r.diet === "nonveg");
+  if (activeSection === "starters") return recipes.filter(isStarterRecipe);
+  if (activeSection === "kebabs") return recipes.filter(isKebabRecipe);
+  return recipes;
+}
+
+function renderSplitDietGroups(container, items, vegHeading, nonVegHeading) {
+  const vegItems = items.filter((r) => r.diet === "veg");
+  const nonVegItems = items.filter((r) => r.diet === "nonveg");
+
+  const appendGroup = (headingText, dietClass, list) => {
+    const group = el("div", "diet-group-block");
+    const heading = el("h3", `diet-group-heading ${dietClass}`, headingText);
+    group.append(heading);
+    if (list.length === 0) {
+      group.append(el("p", "collection-empty", `No ${headingText} Added Yet.`));
+    } else {
+      const grid = el("div", "cards-grid three");
+      list.forEach((r) => grid.append(buildRecipeCard(r)));
+      group.append(grid);
+    }
+    container.append(group);
+  };
+
+  if (activeFilter === "all") {
+    appendGroup(vegHeading, "veg", vegItems);
+    appendGroup(nonVegHeading, "nonveg", nonVegItems);
+  } else if (activeFilter === "veg") {
+    appendGroup(vegHeading, "veg", vegItems);
+  } else if (activeFilter === "nonveg") {
+    appendGroup(nonVegHeading, "nonveg", nonVegItems);
+  }
+}
+
+// Render Recipe Cards Grid (supports separate Veg & Non-Veg sections for Kebabs / Starters)
 function renderRecipes(filter = "all") {
-  if (!recipesGrid) return;
-  recipesGrid.replaceChildren();
+  if (!recipesContainer) return;
+  recipesContainer.replaceChildren();
+
+  const base = getSectionBaseRecipes();
+
+  if (activeSection === "kebabs") {
+    renderSplitDietGroups(recipesContainer, base, "Veg Kebabs", "Non-Veg Kebabs");
+    return;
+  }
+
+  if (activeSection === "starters") {
+    renderSplitDietGroups(recipesContainer, base, "Veg Starters", "Non-Veg Starters");
+    return;
+  }
 
   const filtered =
-    filter === "all" ? recipes : recipes.filter((r) => r.category === filter);
+    filter === "all" ? base : base.filter((r) => r.category === filter);
 
-  filtered.forEach((recipe) => {
-    const card = el("article", "menu-card reveal visible");
-    card.dataset.category = recipe.category;
-
-    const thumb = el("div", `menu-thumb ${recipe.thumbClass || "thumb-curry"}`);
-    thumb.append(el("span", "", recipe.categoryLabel || recipe.category));
-
-    const info = el("div", "menu-info");
-    const top = el("div", "menu-top");
-    top.append(
-      el("span", `diet ${recipe.diet}`, recipe.dietLabel || recipe.diet),
-      el("strong", "price", recipe.cookTime)
+  if (filtered.length === 0) {
+    recipesContainer.append(
+      el("div", "collection-empty-card", "No Recipes In This Section Yet. Add One From Admin Panel!")
     );
+    return;
+  }
 
-    const day = el("span", "recipe-day", recipe.dayLabel || "");
-    const title = el("h3", "", recipe.title);
-    const summary = el("p", "", recipe.summary);
-
-    const meta = el("div", "recipe-meta-line");
-    meta.append(
-      el("span", "", `Prep: ${recipe.prepTime}`),
-      el("span", "", `Serves: ${recipe.servings}`)
-    );
-
-    const readBtn = el("a", "btn btn-primary full-width read-more-btn", "Open Recipe Page");
-    readBtn.href = `recipe.html?id=${encodeURIComponent(recipe.id)}`;
-    readBtn.addEventListener("click", (e) => e.stopPropagation());
-
-    info.append(top, day, title, summary, meta, readBtn);
-    card.append(thumb, info);
-    card.addEventListener("click", () => {
-      window.location.href = `recipe.html?id=${encodeURIComponent(recipe.id)}`;
-    });
-    recipesGrid.append(card);
-  });
+  const grid = el("div", "cards-grid three");
+  filtered.forEach((recipe) => grid.append(buildRecipeCard(recipe)));
+  recipesContainer.append(grid);
 }
 
 // Recipe Modal
@@ -223,25 +297,26 @@ document.addEventListener("keydown", (e) => {
   if (e.key === "Escape") closeRecipeModal();
 });
 
-// Dynamic Category Filters (auto-includes any custom category added in Admin Panel)
+// Dynamic Sub-Category Filters (Vegetarian / Non-Vegetarian / Starters / Kebabs)
 const categoryFilterBar = document.getElementById("categoryFilterBar");
 let activeFilter = "all";
 
+mainSectionBar?.querySelectorAll(".section-tab").forEach((tab) => {
+  tab.addEventListener("click", () => {
+    activeSection = tab.dataset.section || "all";
+    activeFilter = "all";
+    mainSectionBar.querySelectorAll(".section-tab").forEach((t) => {
+      t.classList.toggle("active", t === tab);
+    });
+    renderCategoryFilters();
+    renderRecipes(activeFilter);
+  });
+});
+
 function renderCategoryFilters() {
   if (!categoryFilterBar) return;
-  const seen = new Map();
-  recipes.forEach((r) => {
-    const key = r.category || "other";
-    if (!seen.has(key)) {
-      seen.set(key, r.categoryLabel || key);
-    }
-  });
-
-  if (activeFilter !== "all" && !seen.has(activeFilter)) {
-    activeFilter = "all";
-  }
-
   categoryFilterBar.replaceChildren();
+
   const makeBtn = (key, label) => {
     const btn = el("button", key === activeFilter ? "filter-btn active" : "filter-btn", label);
     btn.type = "button";
@@ -256,7 +331,44 @@ function renderCategoryFilters() {
     return btn;
   };
 
-  categoryFilterBar.append(makeBtn("all", "All"));
+  if (activeSection === "kebabs") {
+    categoryFilterBar.append(
+      makeBtn("all", "All Kebabs"),
+      makeBtn("veg", "Veg Kebabs"),
+      makeBtn("nonveg", "Non-Veg Kebabs")
+    );
+    return;
+  }
+
+  if (activeSection === "starters") {
+    categoryFilterBar.append(
+      makeBtn("all", "All Starters"),
+      makeBtn("veg", "Veg Starters"),
+      makeBtn("nonveg", "Non-Veg Starters")
+    );
+    return;
+  }
+
+  const base = getSectionBaseRecipes();
+  const seen = new Map();
+  base.forEach((r) => {
+    const key = r.category || "other";
+    if (!seen.has(key)) {
+      seen.set(key, r.categoryLabel || key);
+    }
+  });
+
+  if (activeFilter !== "all" && !seen.has(activeFilter)) {
+    activeFilter = "all";
+  }
+
+  const allLabel =
+    activeSection === "veg"
+      ? "All Veg"
+      : activeSection === "nonveg"
+      ? "All Non-Veg"
+      : "All";
+  categoryFilterBar.append(makeBtn("all", allLabel));
   seen.forEach((label, key) => {
     categoryFilterBar.append(makeBtn(key, label));
   });

@@ -562,6 +562,115 @@ h1 {
   color: #fff;
 }
 
+/* Main Section Tabs (Vegetarian / Non-Vegetarian / Starters / Kebabs) */
+.section-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-bottom: 1rem;
+}
+
+.section-tab {
+  padding: 0.65rem 1.25rem;
+  border-radius: 12px;
+  border: 1.5px solid rgba(255, 211, 140, 0.35);
+  background: rgba(0, 0, 0, 0.38);
+  color: #fffaf3;
+  font-weight: 700;
+  font-size: 0.94rem;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  transition: transform 0.15s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.section-tab:hover {
+  border-color: #ffc21c;
+  transform: translateY(-1px);
+}
+
+.section-tab.active {
+  background: linear-gradient(135deg, #f9820a, #ffc21c);
+  border-color: transparent;
+  color: #140d06;
+}
+
+.section-tab.tab-veg.active {
+  background: #16a34a;
+  color: #fff;
+}
+
+.section-tab.tab-nonveg.active {
+  background: #dc2626;
+  color: #fff;
+}
+
+.sub-filter-bar {
+  margin-bottom: 1.75rem;
+}
+
+.diet-group-block {
+  margin-bottom: 2.25rem;
+}
+
+.diet-group-block:last-child {
+  margin-bottom: 0;
+}
+
+.diet-group-heading {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0 0 1.1rem;
+  padding: 0.38rem 0.95rem;
+  border-radius: 999px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  background: rgba(0, 0, 0, 0.55);
+  color: #fffaf3;
+  border: 1.5px solid currentColor;
+  backdrop-filter: blur(6px);
+}
+
+.diet-group-heading.veg {
+  color: #4ade80;
+}
+
+.diet-group-heading.nonveg {
+  color: #f87171;
+}
+
+.collection-empty,
+.collection-empty-card {
+  padding: 1.35rem 1.5rem;
+  border-radius: var(--radius-sm);
+  border: 1px dashed rgba(255, 211, 140, 0.45);
+  background: rgba(0, 0, 0, 0.4);
+  color: rgba(255, 248, 238, 0.88);
+  text-align: center;
+  font-weight: 500;
+}
+
+@media (max-width: 680px) {
+  .section-tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 0.25rem;
+  }
+
+  .section-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .section-tab {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    padding: 0.58rem 1rem;
+    font-size: 0.88rem;
+  }
+}
+
 #recipes .menu-card {
   color: var(--text);
   box-shadow: 0 20px 44px -20px rgba(0, 0, 0, 0.45);

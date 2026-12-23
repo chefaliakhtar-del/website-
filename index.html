@@ -145,16 +145,26 @@
       <div class="container">
         <div class="section-head reveal">
           <span class="eyebrow">Featured Collection</span>
-          <h2>Latest recipes &amp; kitchen archive</h2>
-          <p>Filter by category and tap any recipe card to read full ingredients, steps, and chef tips.</p>
+          <h2>Browse Recipes By Category</h2>
+          <p>Explore Vegetarian, Non-Vegetarian, Starters, and separate Veg &amp; Non-Veg Kebabs.</p>
         </div>
 
-        <div class="filter-bar reveal" id="categoryFilterBar" role="tablist" aria-label="Filter recipes by category">
+        <div class="section-tabs reveal" id="mainSectionBar" role="tablist" aria-label="Main recipe sections">
+          <button class="section-tab active" type="button" data-section="all">All</button>
+          <button class="section-tab tab-veg" type="button" data-section="veg">Vegetarian</button>
+          <button class="section-tab tab-nonveg" type="button" data-section="nonveg">Non-Vegetarian</button>
+          <button class="section-tab" type="button" data-section="starters">Starters</button>
+          <button class="section-tab" type="button" data-section="kebabs">Kebabs</button>
+        </div>
+
+        <div class="filter-bar sub-filter-bar reveal" id="categoryFilterBar" role="tablist" aria-label="Filter recipes by subcategory">
           <button class="filter-btn active" type="button" data-filter="all">All</button>
         </div>
 
-        <div class="cards-grid three" id="recipesGrid">
-          <!-- Populated dynamically from recipes.js -->
+        <div id="recipesContainer">
+          <div class="cards-grid three" id="recipesGrid">
+            <!-- Populated dynamically from recipes.js / Firebase -->
+          </div>
         </div>
       </div>
     </section>
