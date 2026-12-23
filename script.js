@@ -84,11 +84,13 @@ if ("IntersectionObserver" in window) {
   revealItems.forEach((el) => el.classList.add("visible"));
 }
 
-// Reservation form validation
+// Reservation form -> WhatsApp booking
+const WHATSAPP_NUMBER = "919444729786"; // Country code + number, no + or spaces
 const reserveForm = document.getElementById("reserveForm");
 const nameInput = document.getElementById("name");
 const phoneInput = document.getElementById("phone");
 const guestsSelect = document.getElementById("guests");
+const notesInput = document.getElementById("notes");
 const nameError = document.getElementById("nameError");
 const phoneError = document.getElementById("phoneError");
 const dateError = document.getElementById("dateError");
@@ -108,6 +110,7 @@ reserveForm?.addEventListener("submit", (event) => {
   const phone = phoneInput.value.trim();
   const dateVal = dateInput?.value || "";
   const guests = guestsSelect?.value || "2";
+  const notes = notesInput?.value.trim() || "";
   const digits = phone.replace(/\D/g, "");
 
   if (name.length < 2) {
@@ -127,10 +130,27 @@ reserveForm?.addEventListener("submit", (event) => {
 
   if (!valid) return;
 
-  formStatus.textContent = `Table confirmed for ${name} (${guests} guests on ${dateVal}). We look forward to hosting you!`;
-  formStatus.classList.add("success");
-  reserveForm.reset();
-  if (dateInput) {
-    dateInput.value = new Date().toISOString().split("T")[0];
+  const lines = [
+    "Hello CURRYS N CHUTNEY! I would like to book a table.",
+    `Name: ${name}`,
+    `Phone: ${phone}`,
+    `Date: ${dateVal}`,
+    `Guests: ${guests}`,
+  ];
+  if (notes) {
+    lines.push(`Special Request: ${notes}`);
   }
+
+  const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`;
+  window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+
+  const fallbackLink = document.createElement("a");
+  fallbackLink.href = whatsappUrl;
+  fallbackLink.target = "_blank";
+  fallbackLink.rel = "noopener noreferrer";
+  fallbackLink.style.textDecoration = "underline";
+  fallbackLink.textContent = "tap here to send your booking";
+
+  formStatus.append(`Opening WhatsApp for ${name}... If it didn't open, `, fallbackLink, ".");
+  formStatus.classList.add("success");
 });

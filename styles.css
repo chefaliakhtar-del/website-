@@ -208,6 +208,25 @@ a {
   border-color: var(--primary);
 }
 
+.btn-whatsapp {
+  background: #1ea952;
+  color: #fff;
+}
+
+.btn-whatsapp:hover {
+  background: #168c43;
+}
+
+.whatsapp-link {
+  color: #86efac;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.whatsapp-link:hover {
+  color: #fff;
+}
+
 .full-width {
   width: 100%;
 }
@@ -216,7 +235,41 @@ a {
 .hero {
   position: relative;
   overflow: hidden;
-  padding: 5.25rem 0 4.5rem;
+  padding: 5.5rem 0 4.75rem;
+  background:
+    linear-gradient(120deg, rgba(22, 14, 10, 0.84), rgba(34, 20, 12, 0.62)),
+    url("images/hero-feast.jpg") center / cover no-repeat;
+  color: #fffaf3;
+}
+
+.hero .eyebrow {
+  background: rgba(240, 168, 58, 0.22);
+  color: #ffd38c;
+  border: 1px solid rgba(255, 211, 140, 0.35);
+}
+
+.hero .hero-lead {
+  color: rgba(255, 248, 238, 0.88);
+}
+
+.hero .btn-ghost {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.35);
+  color: #fffaf3;
+  backdrop-filter: blur(6px);
+}
+
+.hero .btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.22);
+  border-color: #ffd38c;
+}
+
+.hero .hero-metrics {
+  border-top-color: rgba(255, 255, 255, 0.22);
+}
+
+.hero .metric span {
+  color: rgba(255, 248, 238, 0.78);
 }
 
 .hero-glow {
@@ -226,7 +279,7 @@ a {
   width: 820px;
   height: 440px;
   border-radius: 50%;
-  background: radial-gradient(circle, var(--primary-soft), transparent 68%);
+  background: radial-gradient(circle, rgba(224, 106, 59, 0.24), transparent 68%);
   pointer-events: none;
 }
 
@@ -293,10 +346,12 @@ h1 {
 
 /* Chef Special Card */
 .special-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
+  background: color-mix(in srgb, var(--surface) 94%, transparent);
+  color: var(--text);
+  border: 1px solid color-mix(in srgb, var(--border) 70%, transparent);
   border-radius: var(--radius);
-  box-shadow: var(--shadow);
+  box-shadow: 0 24px 60px -18px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(10px);
   padding: 1.85rem;
 }
 
@@ -369,6 +424,79 @@ h1 {
 
 .alt-bg {
   background: var(--bg-alt);
+}
+
+/* Food Photo Section Backgrounds */
+#menu {
+  background:
+    linear-gradient(180deg, rgba(20, 14, 11, 0.8), rgba(20, 14, 11, 0.72)),
+    url("images/bg-spices.jpg") center / cover no-repeat;
+  color: #fffaf3;
+}
+
+#menu .eyebrow {
+  background: rgba(240, 168, 58, 0.22);
+  color: #ffd38c;
+  border: 1px solid rgba(255, 211, 140, 0.35);
+}
+
+#menu .section-head p {
+  color: rgba(255, 248, 238, 0.84);
+}
+
+#menu .filter-btn {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.28);
+  color: #fffaf3;
+  backdrop-filter: blur(6px);
+}
+
+#menu .filter-btn:hover {
+  border-color: #ffd38c;
+  color: #fff;
+}
+
+#menu .filter-btn.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+
+#menu .menu-card {
+  color: var(--text);
+  box-shadow: 0 20px 44px -20px rgba(0, 0, 0, 0.45);
+}
+
+#reserve {
+  background:
+    linear-gradient(115deg, rgba(18, 12, 9, 0.84), rgba(26, 17, 12, 0.66)),
+    url("images/bg-tandoor.jpg") center / cover no-repeat;
+  color: #fffaf3;
+}
+
+#reserve .eyebrow {
+  background: rgba(240, 168, 58, 0.22);
+  color: #ffd38c;
+  border: 1px solid rgba(255, 211, 140, 0.35);
+}
+
+#reserve .contact-info p {
+  color: rgba(255, 248, 238, 0.88);
+}
+
+#reserve .contact-form {
+  color: var(--text);
+  background: color-mix(in srgb, var(--surface) 95%, transparent);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 24px 60px -18px rgba(0, 0, 0, 0.48);
+}
+
+@media (min-width: 901px) {
+  .hero,
+  #menu,
+  #reserve {
+    background-attachment: fixed;
+  }
 }
 
 .section-head {
