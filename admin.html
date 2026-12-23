@@ -108,10 +108,18 @@
                   <label for="rCategory">Category</label>
                   <select id="rCategory">
                     <option value="curries">Curries</option>
+                    <option value="biryani-rice">Biryani &amp; Rice</option>
                     <option value="chutneys">Chutneys</option>
-                    <option value="starters">Starters</option>
-                    <option value="rice">Breads &amp; Rice</option>
-                    <option value="desserts">Desserts</option>
+                    <option value="starters">Starters &amp; Kebabs</option>
+                    <option value="breads">Breads &amp; Roti</option>
+                    <option value="dal">Dal &amp; Lentils</option>
+                    <option value="tandoor">Tandoor</option>
+                    <option value="snacks">Snacks &amp; Street Food</option>
+                    <option value="soups">Soups</option>
+                    <option value="salads">Salads</option>
+                    <option value="desserts">Desserts &amp; Sweets</option>
+                    <option value="drinks">Drinks &amp; Chai</option>
+                    <option value="__custom__">+ Add Custom Category...</option>
                   </select>
                 </div>
                 <div class="field">
@@ -121,6 +129,11 @@
                     <option value="veg">Veg</option>
                   </select>
                 </div>
+              </div>
+
+              <div class="field hidden" id="customCategoryField">
+                <label for="rCustomCategory">Custom Category Name *</label>
+                <input type="text" id="rCustomCategory" placeholder="e.g. Seafood, South Indian, Pickles..." />
               </div>
 
               <div class="form-row">

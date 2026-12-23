@@ -223,15 +223,44 @@ document.addEventListener("keydown", (e) => {
   if (e.key === "Escape") closeRecipeModal();
 });
 
-// Category filters
-const filterButtons = document.querySelectorAll(".filter-btn");
-filterButtons.forEach((btn) => {
-  btn.addEventListener("click", () => {
-    filterButtons.forEach((b) => b.classList.remove("active"));
-    btn.classList.add("active");
-    renderRecipes(btn.dataset.filter || "all");
+// Dynamic Category Filters (auto-includes any custom category added in Admin Panel)
+const categoryFilterBar = document.getElementById("categoryFilterBar");
+let activeFilter = "all";
+
+function renderCategoryFilters() {
+  if (!categoryFilterBar) return;
+  const seen = new Map();
+  recipes.forEach((r) => {
+    const key = r.category || "other";
+    if (!seen.has(key)) {
+      seen.set(key, r.categoryLabel || key);
+    }
   });
-});
+
+  if (activeFilter !== "all" && !seen.has(activeFilter)) {
+    activeFilter = "all";
+  }
+
+  categoryFilterBar.replaceChildren();
+  const makeBtn = (key, label) => {
+    const btn = el("button", key === activeFilter ? "filter-btn active" : "filter-btn", label);
+    btn.type = "button";
+    btn.dataset.filter = key;
+    btn.addEventListener("click", () => {
+      activeFilter = key;
+      categoryFilterBar.querySelectorAll(".filter-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.filter === key);
+      });
+      renderRecipes(activeFilter);
+    });
+    return btn;
+  };
+
+  categoryFilterBar.append(makeBtn("all", "All"));
+  seen.forEach((label, key) => {
+    categoryFilterBar.append(makeBtn(key, label));
+  });
+}
 
 // Render Complete All Recipes Directory with Search
 function renderAllRecipes(query = "") {
@@ -304,7 +333,8 @@ recipeSearch?.addEventListener("input", () => {
 
 // Initial render (uses Firebase if configured, falls back to recipes.js)
 renderFeaturedRecipe();
-renderRecipes("all");
+renderCategoryFilters();
+renderRecipes(activeFilter);
 renderAllRecipes("");
 
 if (window.loadAllRecipes) {
@@ -313,9 +343,9 @@ if (window.loadAllRecipes) {
     if (recipeCountEl) {
       recipeCountEl.textContent = String(recipes.length);
     }
-    const activeBtn = document.querySelector(".filter-btn.active");
     renderFeaturedRecipe();
-    renderRecipes(activeBtn?.dataset.filter || "all");
+    renderCategoryFilters();
+    renderRecipes(activeFilter);
     renderAllRecipes(recipeSearch?.value || "");
   });
 }

@@ -149,13 +149,8 @@
           <p>Filter by category and tap any recipe card to read full ingredients, steps, and chef tips.</p>
         </div>
 
-        <div class="filter-bar reveal" role="tablist" aria-label="Filter recipes by category">
+        <div class="filter-bar reveal" id="categoryFilterBar" role="tablist" aria-label="Filter recipes by category">
           <button class="filter-btn active" type="button" data-filter="all">All</button>
-          <button class="filter-btn" type="button" data-filter="curries">Curries</button>
-          <button class="filter-btn" type="button" data-filter="chutneys">Chutneys</button>
-          <button class="filter-btn" type="button" data-filter="starters">Starters</button>
-          <button class="filter-btn" type="button" data-filter="rice">Breads &amp; Rice</button>
-          <button class="filter-btn" type="button" data-filter="desserts">Desserts</button>
         </div>
 
         <div class="cards-grid three" id="recipesGrid">
@@ -246,10 +241,18 @@
               <label for="reqCategory">Category</label>
               <select id="reqCategory" name="reqCategory">
                 <option value="Curries">Curries</option>
+                <option value="Biryani & Rice">Biryani &amp; Rice</option>
                 <option value="Chutneys">Chutneys</option>
-                <option value="Starters">Starters</option>
-                <option value="Breads & Rice">Breads &amp; Rice</option>
-                <option value="Desserts">Desserts</option>
+                <option value="Starters & Kebabs">Starters &amp; Kebabs</option>
+                <option value="Breads & Roti">Breads &amp; Roti</option>
+                <option value="Dal & Lentils">Dal &amp; Lentils</option>
+                <option value="Tandoor">Tandoor</option>
+                <option value="Snacks & Street Food">Snacks &amp; Street Food</option>
+                <option value="Soups">Soups</option>
+                <option value="Salads">Salads</option>
+                <option value="Desserts & Sweets">Desserts &amp; Sweets</option>
+                <option value="Drinks & Chai">Drinks &amp; Chai</option>
+                <option value="Other">Other</option>
               </select>
             </div>
           </div>

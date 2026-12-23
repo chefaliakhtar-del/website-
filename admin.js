@@ -31,13 +31,54 @@ const bulkUploadBtn = document.getElementById("bulkUploadBtn");
 const bulkClearBtn = document.getElementById("bulkClearBtn");
 const bulkStatus = document.getElementById("bulkStatus");
 
+const rCategorySelect = document.getElementById("rCategory");
+const customCategoryField = document.getElementById("customCategoryField");
+const rCustomCategory = document.getElementById("rCustomCategory");
+
 const CATEGORY_MAP = {
   curries: { label: "Curries", thumb: "thumb-kebab" },
-  chutneys: { label: "Chutneys", thumb: "thumb-dal" },
-  starters: { label: "Starters", thumb: "thumb-starter" },
+  "biryani-rice": { label: "Biryani & Rice", thumb: "thumb-rice" },
   rice: { label: "Breads & Rice", thumb: "thumb-rice" },
-  desserts: { label: "Desserts", thumb: "thumb-dessert" },
+  chutneys: { label: "Chutneys", thumb: "thumb-dal" },
+  starters: { label: "Starters & Kebabs", thumb: "thumb-starter" },
+  breads: { label: "Breads & Roti", thumb: "thumb-rice" },
+  dal: { label: "Dal & Lentils", thumb: "thumb-dal" },
+  tandoor: { label: "Tandoor", thumb: "thumb-starter" },
+  snacks: { label: "Snacks & Street Food", thumb: "thumb-starter" },
+  soups: { label: "Soups", thumb: "thumb-curry" },
+  salads: { label: "Salads", thumb: "thumb-dal" },
+  desserts: { label: "Desserts & Sweets", thumb: "thumb-dessert" },
+  drinks: { label: "Drinks & Chai", thumb: "thumb-dessert" },
 };
+
+const THUMB_CLASSES = [
+  "thumb-kebab",
+  "thumb-curry",
+  "thumb-dal",
+  "thumb-starter",
+  "thumb-rice",
+  "thumb-dessert",
+];
+
+function getCategoryInfo(key, customLabel = "") {
+  if (CATEGORY_MAP[key]) {
+    return { category: key, label: customLabel || CATEGORY_MAP[key].label, thumb: CATEGORY_MAP[key].thumb };
+  }
+  const slug = slugify(customLabel || key) || "other";
+  const label =
+    customLabel ||
+    String(key || "Other")
+      .replace(/[-_]+/g, " ")
+      .replace(/\b\w/g, (c) => c.toUpperCase());
+  const thumb = THUMB_CLASSES[slug.length % THUMB_CLASSES.length];
+  return { category: slug, label, thumb };
+}
+
+rCategorySelect?.addEventListener("change", () => {
+  const isCustom = rCategorySelect.value === "__custom__";
+  customCategoryField?.classList.toggle("hidden", !isCustom);
+  if (isCustom) rCustomCategory?.focus();
+});
 
 function slugify(text) {
   return text
@@ -67,13 +108,27 @@ function resetRecipeForm() {
   formHeading.textContent = "Add New Recipe";
   saveRecipeBtn.textContent = "Publish Recipe";
   cancelEditBtn.classList.add("hidden");
+  customCategoryField?.classList.add("hidden");
+  if (rCustomCategory) rCustomCategory.value = "";
   document.getElementById("rDate").value = todayLabel();
 }
 
 function fillFormForEdit(recipe) {
   editingIdInput.value = recipe.id;
   document.getElementById("rTitle").value = recipe.title || "";
-  document.getElementById("rCategory").value = recipe.category || "curries";
+  const catVal = recipe.category || "curries";
+  const hasOption = Array.from(rCategorySelect.options).some(
+    (opt) => opt.value === catVal && opt.value !== "__custom__"
+  );
+  if (hasOption) {
+    rCategorySelect.value = catVal;
+    customCategoryField?.classList.add("hidden");
+    if (rCustomCategory) rCustomCategory.value = "";
+  } else {
+    rCategorySelect.value = "__custom__";
+    customCategoryField?.classList.remove("hidden");
+    if (rCustomCategory) rCustomCategory.value = recipe.categoryLabel || catVal;
+  }
   document.getElementById("rDiet").value = recipe.diet || "nonveg";
   document.getElementById("rPrep").value = recipe.prepTime || "";
   document.getElementById("rCook").value = recipe.cookTime || "";
@@ -207,7 +262,18 @@ if (!window.isFirebaseConfigured || !window.isFirebaseConfigured()) {
   recipeForm.addEventListener("submit", async (e) => {
     e.preventDefault();
     const title = document.getElementById("rTitle").value.trim();
-    const category = document.getElementById("rCategory").value;
+    const selectedCat = rCategorySelect.value;
+    const customCatText = (rCustomCategory?.value || "").trim();
+    if (selectedCat === "__custom__" && !customCatText) {
+      setStatus(recipeStatus, "Please enter a custom category name.", "error");
+      rCustomCategory?.focus();
+      return;
+    }
+    const catInfo =
+      selectedCat === "__custom__"
+        ? getCategoryInfo(customCatText, customCatText)
+        : getCategoryInfo(selectedCat);
+    const category = catInfo.category;
     const diet = document.getElementById("rDiet").value;
     const prepTime = document.getElementById("rPrep").value.trim();
     const cookTime = document.getElementById("rCook").value.trim();
@@ -235,7 +301,6 @@ if (!window.isFirebaseConfigured || !window.isFirebaseConfigured()) {
 
     const editingId = editingIdInput.value;
     const id = editingId || slugify(title) || `recipe-${Date.now()}`;
-    const catInfo = CATEGORY_MAP[category] || CATEGORY_MAP.curries;
 
     const payload = {
       id,
@@ -314,8 +379,9 @@ if (!window.isFirebaseConfigured || !window.isFirebaseConfigured()) {
         const title = String(item.title || "").trim();
         if (!title) continue;
 
-        const category = CATEGORY_MAP[item.category] ? item.category : "curries";
-        const catInfo = CATEGORY_MAP[category];
+        const rawCat = String(item.category || "curries").trim();
+        const catInfo = getCategoryInfo(rawCat, String(item.categoryLabel || "").trim());
+        const category = catInfo.category;
         const diet = item.diet === "veg" ? "veg" : "nonveg";
         const id = item.id ? slugify(String(item.id)) : slugify(title) || `recipe-${baseTime + i}`;
 
