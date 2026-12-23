@@ -251,7 +251,7 @@ a {
   display: block;
 }
 
-.menu-toggle {
+.site-header .menu-toggle {
   display: none;
 }
 
@@ -1686,7 +1686,7 @@ h1 {
     display: none;
   }
 
-  .menu-toggle {
+  .site-header .menu-toggle {
     display: grid;
   }
 
