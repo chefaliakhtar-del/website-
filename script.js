@@ -1,27 +1,28 @@
+const WHATSAPP_NUMBER = "919444729786";
+const recipes = Array.isArray(window.RECIPES) ? window.RECIPES : [];
+
 const root = document.documentElement;
 const themeToggle = document.getElementById("themeToggle");
 const menuToggle = document.getElementById("menuToggle");
 const navLinks = document.getElementById("navLinks");
 const yearEl = document.getElementById("year");
-const dateInput = document.getElementById("date");
+const recipeCountEl = document.getElementById("recipeCount");
+const featuredCard = document.getElementById("featuredRecipeCard");
+const recipesGrid = document.getElementById("recipesGrid");
+const allRecipesList = document.getElementById("allRecipesList");
+const allRecipesCount = document.getElementById("allRecipesCount");
+const recipeSearch = document.getElementById("recipeSearch");
 
-// Footer year
+// Footer year & count
 if (yearEl) {
   yearEl.textContent = new Date().getFullYear();
 }
-
-// Default reservation date to today
-if (dateInput) {
-  const today = new Date();
-  const iso = today.toISOString().split("T")[0];
-  dateInput.min = iso;
-  if (!dateInput.value) {
-    dateInput.value = iso;
-  }
+if (recipeCountEl && recipes.length > 0) {
+  recipeCountEl.textContent = String(recipes.length);
 }
 
 // Theme toggle with persistence
-const savedTheme = localStorage.getItem("saffron-theme");
+const savedTheme = localStorage.getItem("cnc-theme");
 if (savedTheme === "dark" || savedTheme === "light") {
   root.setAttribute("data-theme", savedTheme);
 } else if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
@@ -31,7 +32,7 @@ if (savedTheme === "dark" || savedTheme === "light") {
 themeToggle?.addEventListener("click", () => {
   const nextTheme = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
   root.setAttribute("data-theme", nextTheme);
-  localStorage.setItem("saffron-theme", nextTheme);
+  localStorage.setItem("cnc-theme", nextTheme);
 });
 
 // Mobile menu toggle
@@ -47,23 +48,264 @@ navLinks?.querySelectorAll("a").forEach((link) => {
   });
 });
 
-// Menu category filter
-const filterButtons = document.querySelectorAll(".filter-btn");
-const menuCards = document.querySelectorAll(".menu-card");
+// Helper: Escape text safely
+function el(tag, className, text) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
 
+// Render Today's Featured Recipe in Hero
+function renderFeaturedRecipe() {
+  if (!featuredCard || recipes.length === 0) return;
+  const latest = recipes[0];
+  featuredCard.replaceChildren();
+
+  const header = el("div", "special-header");
+  header.append(
+    el("span", "special-kicker", latest.dayLabel || "Today's Recipe"),
+    el("span", `diet ${latest.diet}`, latest.dietLabel || latest.diet)
+  );
+
+  const title = el("h3", "", latest.title);
+  const summary = el("p", "", latest.summary);
+  const divider = el("div", "special-divider");
+
+  const list = el("div", "special-list");
+  [
+    ["Prep Time", latest.prepTime],
+    ["Cook Time", latest.cookTime],
+    ["Difficulty", latest.difficulty],
+  ].forEach(([label, value]) => {
+    const row = el("div", "special-row");
+    row.append(el("span", "", label), el("strong", "", value));
+    list.append(row);
+  });
+
+  const btn = el("a", "btn btn-primary full-width", "Open Full Recipe Page");
+  btn.href = `recipe.html?id=${encodeURIComponent(latest.id)}`;
+
+  featuredCard.append(header, title, summary, divider, list, btn);
+}
+
+// Render Recipe Cards Grid
+function renderRecipes(filter = "all") {
+  if (!recipesGrid) return;
+  recipesGrid.replaceChildren();
+
+  const filtered =
+    filter === "all" ? recipes : recipes.filter((r) => r.category === filter);
+
+  filtered.forEach((recipe) => {
+    const card = el("article", "menu-card reveal visible");
+    card.dataset.category = recipe.category;
+
+    const thumb = el("div", `menu-thumb ${recipe.thumbClass || "thumb-curry"}`);
+    thumb.append(el("span", "", recipe.categoryLabel || recipe.category));
+
+    const info = el("div", "menu-info");
+    const top = el("div", "menu-top");
+    top.append(
+      el("span", `diet ${recipe.diet}`, recipe.dietLabel || recipe.diet),
+      el("strong", "price", recipe.cookTime)
+    );
+
+    const day = el("span", "recipe-day", recipe.dayLabel || "");
+    const title = el("h3", "", recipe.title);
+    const summary = el("p", "", recipe.summary);
+
+    const meta = el("div", "recipe-meta-line");
+    meta.append(
+      el("span", "", `Prep: ${recipe.prepTime}`),
+      el("span", "", `Serves: ${recipe.servings}`)
+    );
+
+    const readBtn = el("a", "btn btn-primary full-width read-more-btn", "Open Recipe Page");
+    readBtn.href = `recipe.html?id=${encodeURIComponent(recipe.id)}`;
+    readBtn.addEventListener("click", (e) => e.stopPropagation());
+
+    info.append(top, day, title, summary, meta, readBtn);
+    card.append(thumb, info);
+    card.addEventListener("click", () => {
+      window.location.href = `recipe.html?id=${encodeURIComponent(recipe.id)}`;
+    });
+    recipesGrid.append(card);
+  });
+}
+
+// Recipe Modal
+const modal = document.getElementById("recipeModal");
+const modalBody = document.getElementById("modalBody");
+const modalClose = document.getElementById("modalClose");
+
+function openRecipeModal(recipe) {
+  if (!modal || !modalBody) return;
+  modalBody.replaceChildren();
+
+  const tags = el("div", "modal-header-tags");
+  tags.append(
+    el("span", "special-kicker", recipe.dayLabel || recipe.categoryLabel),
+    el("span", `diet ${recipe.diet}`, recipe.dietLabel || recipe.diet)
+  );
+
+  const title = el("h2", "", recipe.title);
+  title.id = "modalTitle";
+  const summary = el("p", "modal-summary", recipe.summary);
+
+  const stats = el("div", "modal-stats");
+  [
+    ["Prep", recipe.prepTime],
+    ["Cook", recipe.cookTime],
+    ["Serves", recipe.servings],
+    ["Level", recipe.difficulty],
+  ].forEach(([k, v]) => {
+    const box = el("div", "modal-stat");
+    box.append(el("span", "", k), el("strong", "", v));
+    stats.append(box);
+  });
+
+  const ingSection = el("div", "modal-section");
+  ingSection.append(el("h3", "", "Ingredients"));
+  const ingList = el("ul", "modal-list");
+  recipe.ingredients.forEach((item) => ingList.append(el("li", "", item)));
+  ingSection.append(ingList);
+
+  const stepSection = el("div", "modal-section");
+  stepSection.append(el("h3", "", "Method"));
+  const stepList = el("ol", "modal-steps");
+  recipe.steps.forEach((step) => stepList.append(el("li", "", step)));
+  stepSection.append(stepList);
+
+  modalBody.append(tags, title, summary, stats, ingSection, stepSection);
+
+  if (recipe.chefTip) {
+    const tipBox = el("div", "chef-tip-box");
+    const strong = el("strong", "", "Chef's Secret Tip: ");
+    tipBox.append(strong, document.createTextNode(recipe.chefTip));
+    modalBody.append(tipBox);
+  }
+
+  const shareText = [
+    `*${recipe.title}* — CURRYS 'N' CHUTNEY`,
+    recipe.dayLabel,
+    `Prep: ${recipe.prepTime} | Cook: ${recipe.cookTime} | Serves: ${recipe.servings}`,
+    "",
+    "Ingredients:",
+    ...recipe.ingredients.map((i) => `• ${i}`),
+    "",
+    `Chef's Tip: ${recipe.chefTip || ""}`,
+  ].join("\n");
+
+  const shareBtn = el("a", "btn btn-whatsapp full-width", "Share Recipe on WhatsApp");
+  shareBtn.href = `https://wa.me/?text=${encodeURIComponent(shareText)}`;
+  shareBtn.target = "_blank";
+  shareBtn.rel = "noopener noreferrer";
+  modalBody.append(shareBtn);
+
+  modal.classList.add("open");
+  modal.setAttribute("aria-hidden", "false");
+  document.body.style.overflow = "hidden";
+}
+
+function closeRecipeModal() {
+  if (!modal) return;
+  modal.classList.remove("open");
+  modal.setAttribute("aria-hidden", "true");
+  document.body.style.overflow = "";
+}
+
+modalClose?.addEventListener("click", closeRecipeModal);
+modal?.addEventListener("click", (e) => {
+  if (e.target === modal) closeRecipeModal();
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") closeRecipeModal();
+});
+
+// Category filters
+const filterButtons = document.querySelectorAll(".filter-btn");
 filterButtons.forEach((btn) => {
   btn.addEventListener("click", () => {
-    const filter = btn.dataset.filter;
-
     filterButtons.forEach((b) => b.classList.remove("active"));
     btn.classList.add("active");
-
-    menuCards.forEach((card) => {
-      const match = filter === "all" || card.dataset.category === filter;
-      card.classList.toggle("hidden", !match);
-    });
+    renderRecipes(btn.dataset.filter || "all");
   });
 });
+
+// Render Complete All Recipes Directory with Search
+function renderAllRecipes(query = "") {
+  if (!allRecipesList) return;
+  allRecipesList.replaceChildren();
+
+  const q = query.trim().toLowerCase();
+  const matches = !q
+    ? recipes
+    : recipes.filter((r) => {
+        const haystack = [
+          r.title,
+          r.categoryLabel,
+          r.dietLabel,
+          r.summary,
+          r.dayLabel,
+          ...(r.ingredients || []),
+        ]
+          .join(" ")
+          .toLowerCase();
+        return haystack.includes(q);
+      });
+
+  if (allRecipesCount) {
+    allRecipesCount.textContent = `Showing ${matches.length} of ${recipes.length} recipes`;
+  }
+
+  if (matches.length === 0) {
+    allRecipesList.append(
+      el("div", "all-recipe-empty", "No matching recipes found. Try another keyword!")
+    );
+    return;
+  }
+
+  matches.forEach((recipe) => {
+    const row = el("article", "all-recipe-row");
+
+    const main = el("div", "all-recipe-main");
+    const badges = el("div", "all-recipe-badges");
+    badges.append(
+      el("span", `diet ${recipe.diet}`, recipe.dietLabel || recipe.diet),
+      el("span", "all-recipe-cat", recipe.categoryLabel || recipe.category),
+      el("span", "all-recipe-date", recipe.dayLabel || "")
+    );
+
+    const title = el("h3", "", recipe.title);
+    const meta = el(
+      "div",
+      "all-recipe-meta",
+      `Prep: ${recipe.prepTime}  •  Cook: ${recipe.cookTime}  •  Serves: ${recipe.servings}  •  ${recipe.difficulty}`
+    );
+
+    main.append(badges, title, meta);
+
+    const viewBtn = el("a", "btn btn-primary btn-sm", "Open Recipe →");
+    viewBtn.href = `recipe.html?id=${encodeURIComponent(recipe.id)}`;
+    viewBtn.addEventListener("click", (e) => e.stopPropagation());
+
+    row.append(main, viewBtn);
+    row.addEventListener("click", () => {
+      window.location.href = `recipe.html?id=${encodeURIComponent(recipe.id)}`;
+    });
+    allRecipesList.append(row);
+  });
+}
+
+recipeSearch?.addEventListener("input", () => {
+  renderAllRecipes(recipeSearch.value);
+});
+
+// Initial render
+renderFeaturedRecipe();
+renderRecipes("all");
+renderAllRecipes("");
 
 // Scroll reveal animation
 const revealItems = document.querySelectorAll(".reveal");
@@ -84,61 +326,50 @@ if ("IntersectionObserver" in window) {
   revealItems.forEach((el) => el.classList.add("visible"));
 }
 
-// Reservation form -> WhatsApp booking
-const WHATSAPP_NUMBER = "919444729786"; // Country code + number, no + or spaces
-const reserveForm = document.getElementById("reserveForm");
-const nameInput = document.getElementById("name");
-const phoneInput = document.getElementById("phone");
-const guestsSelect = document.getElementById("guests");
-const notesInput = document.getElementById("notes");
+// WhatsApp Recipe Request Form
+const requestForm = document.getElementById("requestForm");
+const reqName = document.getElementById("reqName");
+const reqCategory = document.getElementById("reqCategory");
+const reqDish = document.getElementById("reqDish");
+const reqNotes = document.getElementById("reqNotes");
 const nameError = document.getElementById("nameError");
-const phoneError = document.getElementById("phoneError");
-const dateError = document.getElementById("dateError");
+const dishError = document.getElementById("dishError");
 const formStatus = document.getElementById("formStatus");
 
-reserveForm?.addEventListener("submit", (event) => {
+requestForm?.addEventListener("submit", (event) => {
   event.preventDefault();
 
   let valid = true;
   nameError.textContent = "";
-  phoneError.textContent = "";
-  dateError.textContent = "";
+  dishError.textContent = "";
   formStatus.textContent = "";
   formStatus.className = "form-status";
 
-  const name = nameInput.value.trim();
-  const phone = phoneInput.value.trim();
-  const dateVal = dateInput?.value || "";
-  const guests = guestsSelect?.value || "2";
-  const notes = notesInput?.value.trim() || "";
-  const digits = phone.replace(/\D/g, "");
+  const name = reqName.value.trim();
+  const category = reqCategory.value;
+  const dish = reqDish.value.trim();
+  const notes = reqNotes.value.trim();
 
   if (name.length < 2) {
     nameError.textContent = "Please enter your name.";
     valid = false;
   }
 
-  if (digits.length < 10) {
-    phoneError.textContent = "Please enter a valid 10-digit phone number.";
-    valid = false;
-  }
-
-  if (!dateVal) {
-    dateError.textContent = "Please choose a reservation date.";
+  if (dish.length < 2) {
+    dishError.textContent = "Please enter the dish name.";
     valid = false;
   }
 
   if (!valid) return;
 
   const lines = [
-    "Hello CURRYS N CHUTNEY! I would like to book a table.",
+    "Hello CURRYS 'N' CHUTNEY! I would like to request a recipe.",
     `Name: ${name}`,
-    `Phone: ${phone}`,
-    `Date: ${dateVal}`,
-    `Guests: ${guests}`,
+    `Category: ${category}`,
+    `Dish: ${dish}`,
   ];
   if (notes) {
-    lines.push(`Special Request: ${notes}`);
+    lines.push(`Note: ${notes}`);
   }
 
   const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`;
@@ -149,7 +380,7 @@ reserveForm?.addEventListener("submit", (event) => {
   fallbackLink.target = "_blank";
   fallbackLink.rel = "noopener noreferrer";
   fallbackLink.style.textDecoration = "underline";
-  fallbackLink.textContent = "tap here to send your booking";
+  fallbackLink.textContent = "tap here to send on WhatsApp";
 
   formStatus.append(`Opening WhatsApp for ${name}... If it didn't open, `, fallbackLink, ".");
   formStatus.classList.add("success");

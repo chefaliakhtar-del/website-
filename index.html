@@ -3,44 +3,57 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CURRYS N CHUTNEY — Modern Indian Kitchen</title>
+  <title>CURRYS &lsquo;N&rsquo; CHUTNEY — Daily Food Recipes &amp; Chef Secrets</title>
+  <link rel="icon" type="image/jpeg" href="images/logo.jpeg" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <header class="site-header" id="top">
-    <div class="container nav-wrapper">
-      <a href="#top" class="brand" aria-label="CURRYS N CHUTNEY Home">
-        <span class="brand-mark" aria-hidden="true">C</span>
-        <span class="brand-name">CURRYS N CHUTNEY</span>
-      </a>
+    <div class="header-top-band" aria-hidden="true"></div>
+    <div class="header-black-band">
+      <div class="container nav-wrapper">
+        <a href="#top" class="brand" aria-label="CURRYS 'N' CHUTNEY Home">
+          <span class="brand-logo-wrap" aria-hidden="true">
+            <img src="images/logo.jpeg" alt="" class="brand-logo" />
+          </span>
+          <span class="brand-text">
+            <span class="brand-name">CURRYS &lsquo;N&rsquo; CHUTNEY</span>
+            <span class="brand-tagline">
+              <span class="tagline-line" aria-hidden="true"></span>
+              <span>PROFESSIONAL CHEF TECHNIQUES</span>
+            </span>
+          </span>
+        </a>
 
-      <nav class="nav-links" id="navLinks" aria-label="Primary navigation">
-        <a href="#highlights">Highlights</a>
-        <a href="#menu">Menu</a>
-        <a href="#story">Our Story</a>
-        <a href="#reserve">Reserve</a>
-      </nav>
+        <nav class="nav-links" id="navLinks" aria-label="Primary navigation">
+          <a href="#recipes">Daily Recipes</a>
+          <a href="#all-recipes">All Recipes</a>
+          <a href="#about">About</a>
+          <a href="#request">Request Recipe</a>
+        </nav>
 
-      <div class="nav-actions">
-        <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle dark mode" title="Toggle theme">
-          <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="4"></circle>
-            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
-          </svg>
-          <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
-          </svg>
-        </button>
+        <div class="nav-actions">
+          <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle dark mode" title="Toggle theme">
+            <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            </svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+            </svg>
+          </button>
 
-        <a href="#reserve" class="btn btn-primary btn-sm nav-cta">Book a Table</a>
+          <a href="#request" class="btn btn-gold btn-sm nav-cta">Ask Chef</a>
 
-        <button class="icon-btn menu-toggle" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
-          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-            <path d="M4 6h16M4 12h16M4 18h16"></path>
-          </svg>
-        </button>
+          <button class="icon-btn menu-toggle" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <path d="M4 6h16M4 12h16M4 18h16"></path>
+            </svg>
+          </button>
+        </div>
       </div>
     </div>
+    <div class="header-bottom-band" aria-hidden="true"></div>
   </header>
 
   <main>
@@ -48,59 +61,36 @@
       <div class="hero-glow" aria-hidden="true"></div>
       <div class="container hero-grid">
         <div class="hero-content reveal">
-          <span class="eyebrow">Est. 2018 &bull; Indiranagar, Bengaluru</span>
-          <h1>Bold spices, slow-cooked warmth, unforgettable evenings.</h1>
+          <span class="eyebrow">1 New Recipe Every Day</span>
+          <h1>Restaurant secrets, cooked simply at home.</h1>
           <p class="hero-lead">
-            CURRYS N CHUTNEY brings together heirloom recipes, charcoal-kissed tandoor plates,
-            and fresh seasonal produce in a cozy neighborhood dining room.
+            Welcome to <strong>CURRYS &lsquo;N&rsquo; CHUTNEY</strong> — your daily destination for
+            tested curries, bright chutneys, tandoor starters, and professional chef techniques
+            made easy for every home kitchen.
           </p>
           <div class="hero-actions">
-            <a href="#menu" class="btn btn-primary">Explore Menu</a>
-            <a href="#reserve" class="btn btn-ghost">Reserve a Table</a>
+            <a href="#recipes" class="btn btn-primary">Browse Recipes</a>
+            <a href="#request" class="btn btn-ghost">Request a Recipe</a>
           </div>
           <div class="hero-metrics">
             <div class="metric">
-              <strong>4.8/5</strong>
-              <span>Guest Rating</span>
+              <strong>1 Daily</strong>
+              <span>Fresh Recipe</span>
             </div>
             <div class="metric">
-              <strong>12–11 PM</strong>
-              <span>Open Daily</span>
+              <strong id="recipeCount">5+</strong>
+              <span>Recipes Posted</span>
             </div>
             <div class="metric">
-              <strong>45+</strong>
-              <span>Signature Dishes</span>
+              <strong>100%</strong>
+              <span>Step-by-Step</span>
             </div>
           </div>
         </div>
 
         <div class="hero-visual reveal">
-          <div class="special-card">
-            <div class="special-header">
-              <span class="special-kicker">Chef’s Evening Special</span>
-              <span class="special-price">&#8377;540</span>
-            </div>
-            <h3>Smoked Butter Chicken &amp; Truffle Garlic Naan</h3>
-            <p>
-              Char-grilled chicken simmered in velvety heirloom tomato gravy, finished with
-              kasuri methi butter and served with blistered tandoori garlic naan.
-            </p>
-            <div class="special-divider"></div>
-            <div class="special-list">
-              <div class="special-row">
-                <span>Charred Paneer Tikka</span>
-                <strong>&#8377;360</strong>
-              </div>
-              <div class="special-row">
-                <span>Awadhi Dum Biryani</span>
-                <strong>&#8377;480</strong>
-              </div>
-              <div class="special-row">
-                <span>Saffron Pistachio Kulfi</span>
-                <strong>&#8377;220</strong>
-              </div>
-            </div>
-            <a href="#reserve" class="btn btn-primary full-width">Book Tonight’s Dinner</a>
+          <div class="special-card" id="featuredRecipeCard">
+            <!-- Populated dynamically with the latest daily recipe from recipes.js -->
           </div>
         </div>
       </div>
@@ -109,21 +99,21 @@
     <section class="section" id="highlights">
       <div class="container">
         <div class="section-head reveal">
-          <span class="eyebrow">The Experience</span>
-          <h2>Crafted with fire, patience &amp; hospitality</h2>
-          <p>Every plate leaves our kitchen fresh, aromatic, and meant to be shared around the table.</p>
+          <span class="eyebrow">Chef Techniques</span>
+          <h2>Simple steps, authentic restaurant flavor</h2>
+          <p>Every daily recipe is written to help you nail texture, color, and spice balance on the first try.</p>
         </div>
 
         <div class="cards-grid three">
           <article class="card reveal">
             <div class="card-icon">
               <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M12 2c.5 3.5 3.5 5 3.5 9a3.5 3.5 0 0 1-7 0c0-1.5.5-2.8 1.5-4-.1 1.6.7 2.2 1.2 2.5C11.4 7 11.2 4.5 12 2z"></path>
-                <path d="M5 19h14"></path>
+                <rect x="3" y="4" width="18" height="18" rx="2"></rect>
+                <path d="M16 2v4M8 2v4M3 10h18"></path>
               </svg>
             </div>
-            <h3>Clay-Oven Tandoor</h3>
-            <p>Marinades rested overnight and roasted over glowing charcoal for that unmistakable smoky crust.</p>
+            <h3>1 Fresh Recipe Daily</h3>
+            <p>Check back every day for a brand-new recipe—from rich curries and chutneys to snacks and sweets.</p>
           </article>
 
           <article class="card reveal">
@@ -133,221 +123,154 @@
                 <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path>
               </svg>
             </div>
-            <h3>House-Ground Spices</h3>
-            <p>Whole spices dry-roasted and stone-ground every morning for vibrant aroma and layered warmth.</p>
+            <h3>Exact Measurements</h3>
+            <p>Clear ingredient lists with everyday kitchen measurements—no guesswork, no confusing shortcuts.</p>
           </article>
 
           <article class="card reveal">
             <div class="card-icon">
               <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"></path>
-                <path d="M7 2v20"></path>
-                <path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"></path>
+                <path d="M12 2c.5 3.5 3.5 5 3.5 9a3.5 3.5 0 0 1-7 0c0-1.5.5-2.8 1.5-4-.1 1.6.7 2.2 1.2 2.5C11.4 7 11.2 4.5 12 2z"></path>
+                <path d="M5 19h14"></path>
               </svg>
             </div>
-            <h3>Family-Style Dining</h3>
-            <p>Generous platters, warm breads straight from the oven, and an inviting ambiance for every occasion.</p>
+            <h3>Secret Chef Tips</h3>
+            <p>Every post includes an insider restaurant tip so your dishes look and taste like a pro made them.</p>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="section alt-bg" id="menu">
+    <section class="section alt-bg" id="recipes">
       <div class="container">
         <div class="section-head reveal">
-          <span class="eyebrow">Our Menu</span>
-          <h2>Popular dishes from the kitchen</h2>
-          <p>Filter by course to browse our starters, mains, tandoori breads, and desserts.</p>
+          <span class="eyebrow">Daily Recipe Feed</span>
+          <h2>Latest recipes &amp; kitchen archive</h2>
+          <p>Filter by category and tap any recipe card to read full ingredients, steps, and chef tips.</p>
         </div>
 
-        <div class="filter-bar reveal" role="tablist" aria-label="Filter menu by category">
+        <div class="filter-bar reveal" role="tablist" aria-label="Filter recipes by category">
           <button class="filter-btn active" type="button" data-filter="all">All</button>
+          <button class="filter-btn" type="button" data-filter="curries">Curries</button>
+          <button class="filter-btn" type="button" data-filter="chutneys">Chutneys</button>
           <button class="filter-btn" type="button" data-filter="starters">Starters</button>
-          <button class="filter-btn" type="button" data-filter="mains">Mains</button>
-          <button class="filter-btn" type="button" data-filter="breads">Breads &amp; Rice</button>
+          <button class="filter-btn" type="button" data-filter="rice">Breads &amp; Rice</button>
           <button class="filter-btn" type="button" data-filter="desserts">Desserts</button>
         </div>
 
-        <div class="cards-grid three" id="menuGrid">
-          <article class="menu-card reveal" data-category="starters">
-            <div class="menu-thumb thumb-starter">
-              <span>Tandoor Starter</span>
-            </div>
-            <div class="menu-info">
-              <div class="menu-top">
-                <span class="diet veg" title="Vegetarian">Veg</span>
-                <strong class="price">&#8377;360</strong>
-              </div>
-              <h3>Paneer Tikka Angara</h3>
-              <p>Cottage cheese cubes marinated in hung curd, Kashmiri chilli, and roasted ajwain.</p>
-            </div>
-          </article>
-
-          <article class="menu-card reveal" data-category="starters">
-            <div class="menu-thumb thumb-kebab">
-              <span>Small Plate</span>
-            </div>
-            <div class="menu-info">
-              <div class="menu-top">
-                <span class="diet nonveg" title="Non-Vegetarian">Non-Veg</span>
-                <strong class="price">&#8377;420</strong>
-              </div>
-              <h3>Galouti Kebab</h3>
-              <p>Melt-in-mouth spiced lamb patties served over crisp saffron mini parathas.</p>
-            </div>
-          </article>
-
-          <article class="menu-card reveal" data-category="mains">
-            <div class="menu-thumb thumb-curry">
-              <span>Signature Main</span>
-            </div>
-            <div class="menu-info">
-              <div class="menu-top">
-                <span class="diet nonveg" title="Non-Vegetarian">Non-Veg</span>
-                <strong class="price">&#8377;540</strong>
-              </div>
-              <h3>Smoked Butter Chicken</h3>
-              <p>Tandoor-charred chicken simmered in rich tomato-cashew gravy with fenugreek butter.</p>
-            </div>
-          </article>
-
-          <article class="menu-card reveal" data-category="mains">
-            <div class="menu-thumb thumb-dal">
-              <span>Slow-Cooked</span>
-            </div>
-            <div class="menu-info">
-              <div class="menu-top">
-                <span class="diet veg" title="Vegetarian">Veg</span>
-                <strong class="price">&#8377;390</strong>
-              </div>
-              <h3>Dal Saffronia</h3>
-              <p>Black urad lentils slow-simmered for 24 hours with white butter and mild smoke.</p>
-            </div>
-          </article>
-
-          <article class="menu-card reveal" data-category="breads">
-            <div class="menu-thumb thumb-rice">
-              <span>Dum Cooked</span>
-            </div>
-            <div class="menu-info">
-              <div class="menu-top">
-                <span class="diet veg" title="Vegetarian">Veg</span>
-                <strong class="price">&#8377;440</strong>
-              </div>
-              <h3>Subz Dum Biryani</h3>
-              <p>Fragrant basmati rice layered with spiced seasonal vegetables, saffron, and mint raita.</p>
-            </div>
-          </article>
-
-          <article class="menu-card reveal" data-category="desserts">
-            <div class="menu-thumb thumb-dessert">
-              <span>Sweet Finish</span>
-            </div>
-            <div class="menu-info">
-              <div class="menu-top">
-                <span class="diet veg" title="Vegetarian">Veg</span>
-                <strong class="price">&#8377;220</strong>
-              </div>
-              <h3>Kesar Pista Kulfi</h3>
-              <p>Creamy slow-reduced milk popsicle studded with roasted pistachios and cardamom.</p>
-            </div>
-          </article>
+        <div class="cards-grid three" id="recipesGrid">
+          <!-- Populated dynamically from recipes.js -->
         </div>
       </div>
     </section>
 
-    <section class="section" id="story">
+    <section class="section" id="all-recipes">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Complete Collection</span>
+          <h2>All Recipes</h2>
+          <p>Browse every recipe posted so far in one place. Search by dish name, ingredient, or category.</p>
+        </div>
+
+        <div class="all-recipes-toolbar reveal">
+          <input
+            type="search"
+            id="recipeSearch"
+            class="recipe-search-input"
+            placeholder="Search recipes or ingredients (e.g. paneer, chutney, biryani)..."
+            aria-label="Search all recipes"
+          />
+          <span class="all-recipes-count" id="allRecipesCount">Showing 0 recipes</span>
+        </div>
+
+        <div class="all-recipes-list reveal" id="allRecipesList">
+          <!-- Populated dynamically with ALL recipes from recipes.js -->
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
       <div class="container about-grid">
         <div class="about-text reveal">
-          <span class="eyebrow">Our Story</span>
-          <h2>Tradition on the plate, warmth at the table</h2>
+          <span class="eyebrow">About This Page</span>
+          <h2>Real kitchen wisdom, shared one recipe a day</h2>
           <p>
-            Started as a family supper club in 2018, CURRYS N CHUTNEY celebrates regional
-            Indian kitchens—from Lucknowi dum cooking to vibrant Punjabi tandoors—served in
-            a relaxed, contemporary setting.
+            <strong>CURRYS &lsquo;N&rsquo; CHUTNEY</strong> is a dedicated food recipe hub built to share
+            professional chef techniques without the fuss. Every day, one new dish is added with
+            complete ingredients, step-by-step instructions, and a practical chef secret.
           </p>
           <ul class="check-list">
-            <li>Fresh local produce delivered every morning</li>
-            <li>Dedicated vegetarian &amp; gluten-friendly choices</li>
-            <li>Private dining space for family celebrations</li>
-            <li>Curated masala chai &amp; craft mocktail bar</li>
+            <li>Updated daily with 1 fresh recipe</li>
+            <li>Easy to read on mobile while cooking</li>
+            <li>Share any recipe directly on WhatsApp</li>
+            <li>Request dishes you want to learn next</li>
           </ul>
         </div>
 
         <div class="quote-card reveal">
           <p class="quote-text">
-            “Easily our favorite weekend spot. The Dal Saffronia and garlic naan are pure comfort,
-            and the staff make you feel right at home.”
+            &ldquo;Great cooking isn&rsquo;t about complicated ingredients—it&rsquo;s about timing,
+            heat control, and a few smart chef techniques.&rdquo;
           </p>
           <div class="quote-author">
-            <div class="avatar" aria-hidden="true">PM</div>
+            <div class="avatar" aria-hidden="true">CA</div>
             <div>
-              <strong>Priya Menon</strong>
-              <span>Regular Guest &bull; Bengaluru</span>
+              <strong>Chef Ali Akhtar</strong>
+              <span>CURRYS &lsquo;N&rsquo; CHUTNEY</span>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="section alt-bg" id="reserve">
+    <section class="section alt-bg" id="request">
       <div class="container contact-grid">
         <div class="contact-info reveal">
-          <span class="eyebrow">Reservations</span>
-          <h2>Book your table</h2>
-          <p>Planning a family dinner or casual catch-up? Fill in your details and send your booking directly on WhatsApp.</p>
+          <span class="eyebrow">WhatsApp Community</span>
+          <h2>Request tomorrow&rsquo;s recipe</h2>
+          <p>Want to learn a specific curry, chutney, biryani, or starter? Send your request straight on WhatsApp!</p>
           <div class="contact-details">
-            <p><strong>Address:</strong> 42, 12th Main Road, Indiranagar, Bengaluru</p>
-            <p><strong>Hours:</strong> Mon – Sun, 12:00 PM – 11:00 PM</p>
+            <p><strong>Daily Update:</strong> 1 new recipe every day</p>
             <p><strong>WhatsApp:</strong> <a class="whatsapp-link" href="https://wa.me/919444729786" target="_blank" rel="noopener">+91 94447 29786</a></p>
           </div>
         </div>
 
-        <form class="contact-form reveal" id="reserveForm" novalidate>
+        <form class="contact-form reveal" id="requestForm" novalidate>
           <div class="form-row">
             <div class="field">
-              <label for="name">Full Name</label>
-              <input type="text" id="name" name="name" placeholder="Your name" required />
+              <label for="reqName">Your Name</label>
+              <input type="text" id="reqName" name="reqName" placeholder="Your name" required />
               <small class="error-msg" id="nameError"></small>
             </div>
 
             <div class="field">
-              <label for="phone">Phone</label>
-              <input type="tel" id="phone" name="phone" placeholder="+91 98765 43210" required />
-              <small class="error-msg" id="phoneError"></small>
-            </div>
-          </div>
-
-          <div class="form-row">
-            <div class="field">
-              <label for="date">Date</label>
-              <input type="date" id="date" name="date" required />
-              <small class="error-msg" id="dateError"></small>
-            </div>
-
-            <div class="field">
-              <label for="guests">Guests</label>
-              <select id="guests" name="guests">
-                <option value="2">2 Guests</option>
-                <option value="3">3 Guests</option>
-                <option value="4" selected>4 Guests</option>
-                <option value="6">6 Guests</option>
-                <option value="8">8+ Guests</option>
+              <label for="reqCategory">Category</label>
+              <select id="reqCategory" name="reqCategory">
+                <option value="Curries">Curries</option>
+                <option value="Chutneys">Chutneys</option>
+                <option value="Starters">Starters</option>
+                <option value="Breads & Rice">Breads &amp; Rice</option>
+                <option value="Desserts">Desserts</option>
               </select>
-              <small class="error-msg"></small>
             </div>
           </div>
 
           <div class="field">
-            <label for="notes">Special Request (Optional)</label>
-            <textarea id="notes" name="notes" rows="3" placeholder="Birthday table, window seat, spice preference..."></textarea>
+            <label for="reqDish">Dish / Recipe Name</label>
+            <input type="text" id="reqDish" name="reqDish" placeholder="e.g. Hyderabadi Chicken Biryani" required />
+            <small class="error-msg" id="dishError"></small>
+          </div>
+
+          <div class="field">
+            <label for="reqNotes">Extra Note (Optional)</label>
+            <textarea id="reqNotes" name="reqNotes" rows="3" placeholder="Veg version, less spicy, restaurant style..."></textarea>
           </div>
 
           <button type="submit" class="btn btn-whatsapp full-width">
             <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
               <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.59 5.95L0 24l6.3-1.65a11.9 11.9 0 0 0 5.76 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42ZM12.07 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.87 9.87 0 0 1-1.51-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 6.99 2.9a9.83 9.83 0 0 1 2.9 6.99c0 5.45-4.44 9.88-9.9 9.88Zm5.42-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35Z"/>
             </svg>
-            Book Table on WhatsApp
+            Send Recipe Request on WhatsApp
           </button>
           <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
         </form>
@@ -357,11 +280,36 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p>&copy; <span id="year">2026</span> CURRYS N CHUTNEY. All rights reserved.</p>
+      <div class="footer-brand">
+        <span class="brand-logo-wrap small" aria-hidden="true">
+          <img src="images/logo.jpeg" alt="" class="brand-logo" />
+        </span>
+        <p>&copy; <span id="year">2026</span> CURRYS &lsquo;N&rsquo; CHUTNEY. Daily food recipes &amp; chef secrets.</p>
+      </div>
       <a href="#top" class="back-top">Back to top &uarr;</a>
     </div>
   </footer>
 
+  <!-- Full Recipe Modal -->
+  <div class="modal-backdrop" id="recipeModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-panel">
+      <button class="modal-close" id="modalClose" type="button" aria-label="Close recipe">&times;</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Mobile Sticky Bottom Bar -->
+  <nav class="mobile-bottom-bar" aria-label="Quick mobile actions">
+    <a href="#recipes" class="mobile-bar-btn menu-btn">Daily Recipes</a>
+    <a href="#request" class="mobile-bar-btn whatsapp-btn">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+        <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.59 5.95L0 24l6.3-1.65a11.9 11.9 0 0 0 5.76 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42ZM12.07 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.87 9.87 0 0 1-1.51-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 6.99 2.9a9.83 9.83 0 0 1 2.9 6.99c0 5.45-4.44 9.88-9.9 9.88Zm5.42-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35Z"/>
+      </svg>
+      Request Recipe
+    </a>
+  </nav>
+
+  <script src="recipes.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
