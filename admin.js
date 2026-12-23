@@ -27,6 +27,7 @@ const editingIdInput = document.getElementById("editingId");
 const adminRecipeList = document.getElementById("adminRecipeList");
 const adminRecipeCount = document.getElementById("adminRecipeCount");
 const bulkJsonInput = document.getElementById("bulkJsonInput");
+const bulkLoadFormBtn = document.getElementById("bulkLoadFormBtn");
 const bulkUploadBtn = document.getElementById("bulkUploadBtn");
 const bulkClearBtn = document.getElementById("bulkClearBtn");
 const bulkStatus = document.getElementById("bulkStatus");
@@ -340,6 +341,42 @@ if (!window.isFirebaseConfigured || !window.isFirebaseConfigured()) {
     } finally {
       saveRecipeBtn.disabled = false;
     }
+  });
+
+  bulkLoadFormBtn?.addEventListener("click", () => {
+    const raw = (bulkJsonInput?.value || "").trim();
+    if (!raw) {
+      setStatus(bulkStatus, "Please paste recipes JSON first.", "error");
+      return;
+    }
+
+    let parsed;
+    try {
+      parsed = JSON.parse(raw);
+    } catch (err) {
+      setStatus(bulkStatus, "Invalid JSON format. Please check commas/brackets.", "error");
+      return;
+    }
+
+    const list = Array.isArray(parsed) ? parsed : [parsed];
+    if (list.length === 0 || !list[0] || typeof list[0] !== "object") {
+      setStatus(bulkStatus, "JSON list is empty.", "error");
+      return;
+    }
+
+    const first = list[0];
+    fillFormForEdit({ ...first, id: "" });
+    formHeading.textContent = `Review & Publish: ${first.title || "New Recipe"}`;
+    saveRecipeBtn.textContent = "Publish Recipe";
+    cancelEditBtn.classList.remove("hidden");
+    setStatus(
+      recipeStatus,
+      list.length > 1
+        ? `Loaded "${first.title || "Recipe"}" (1 of ${list.length}). Edit anything and click Publish Recipe!`
+        : `Loaded "${first.title || "Recipe"}" into form. Edit anything and click Publish Recipe!`,
+      "success"
+    );
+    setStatus(bulkStatus, "Loaded into form above — review/edit and click Publish Recipe.", "success");
   });
 
   bulkClearBtn?.addEventListener("click", () => {
