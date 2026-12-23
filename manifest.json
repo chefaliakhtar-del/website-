@@ -1,0 +1,27 @@
+{
+  "id": "/",
+  "name": "CURRYS 'N' CHUTNEY",
+  "short_name": "Currys N Chutney",
+  "description": "Authentic food recipes, professional chef techniques, and recipe videos by CURRYS 'N' CHUTNEY.",
+  "start_url": "/index.html",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#050505",
+  "theme_color": "#050505",
+  "categories": ["food", "lifestyle"],
+  "icons": [
+    {
+      "src": "images/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "images/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

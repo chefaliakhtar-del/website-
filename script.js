@@ -6,6 +6,34 @@ const themeToggle = document.getElementById("themeToggle");
 const menuToggle = document.getElementById("menuToggle");
 const navLinks = document.getElementById("navLinks");
 const yearEl = document.getElementById("year");
+const installMainAppBtn = document.getElementById("installMainAppBtn");
+
+// PWA Service Worker & Install Prompt
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("sw.js").catch(() => {});
+  });
+}
+
+let deferredMainInstallPrompt = null;
+window.addEventListener("beforeinstallprompt", (e) => {
+  e.preventDefault();
+  deferredMainInstallPrompt = e;
+  installMainAppBtn?.classList.remove("hidden");
+});
+
+installMainAppBtn?.addEventListener("click", async () => {
+  if (!deferredMainInstallPrompt) return;
+  deferredMainInstallPrompt.prompt();
+  await deferredMainInstallPrompt.userChoice;
+  deferredMainInstallPrompt = null;
+  installMainAppBtn.classList.add("hidden");
+});
+
+window.addEventListener("appinstalled", () => {
+  deferredMainInstallPrompt = null;
+  installMainAppBtn?.classList.add("hidden");
+});
 const recipeCountEl = document.getElementById("recipeCount");
 const featuredCard = document.getElementById("featuredRecipeCard");
 const recipesGrid = document.getElementById("recipesGrid");
