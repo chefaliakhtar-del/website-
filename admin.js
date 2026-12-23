@@ -26,7 +26,6 @@ const cancelEditBtn = document.getElementById("cancelEditBtn");
 const editingIdInput = document.getElementById("editingId");
 const adminRecipeList = document.getElementById("adminRecipeList");
 const adminRecipeCount = document.getElementById("adminRecipeCount");
-const importBtn = document.getElementById("importBtn");
 
 const CATEGORY_MAP = {
   curries: { label: "Curries", thumb: "thumb-kebab" },
@@ -116,8 +115,7 @@ if (!window.isFirebaseConfigured || !window.isFirebaseConfigured()) {
     if (snap.empty) {
       const empty = document.createElement("p");
       empty.className = "admin-muted";
-      empty.textContent =
-        "No recipes in cloud database yet. Click 'Import Starter Recipes (2)' or add your first recipe!";
+      empty.textContent = "No recipes published yet. Add your first recipe using the form!";
       adminRecipeList.append(empty);
       return;
     }
@@ -272,31 +270,6 @@ if (!window.isFirebaseConfigured || !window.isFirebaseConfigured()) {
       setStatus(recipeStatus, "Failed to save. Check Firestore rules.", "error");
     } finally {
       saveRecipeBtn.disabled = false;
-    }
-  });
-
-  importBtn.addEventListener("click", async () => {
-    const starter = Array.isArray(window.RECIPES) ? window.RECIPES : [];
-    if (!starter.length) return;
-    importBtn.disabled = true;
-    setStatus(recipeStatus, "Importing starter recipes...");
-    try {
-      const baseTime = Date.now();
-      for (let i = 0; i < starter.length; i++) {
-        const r = starter[i];
-        await setDoc(
-          doc(db, "recipes", r.id),
-          { ...r, createdAt: baseTime - i * 1000 },
-          { merge: true }
-        );
-      }
-      setStatus(recipeStatus, `Imported ${starter.length} starter recipes!`, "success");
-      await refreshList();
-    } catch (err) {
-      console.error(err);
-      setStatus(recipeStatus, "Import failed. Check Firestore rules.", "error");
-    } finally {
-      importBtn.disabled = false;
     }
   });
 }
