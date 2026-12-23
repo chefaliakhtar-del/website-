@@ -155,7 +155,7 @@ if (!window.isFirebaseConfigured || !window.isFirebaseConfigured()) {
   const [
     { initializeApp, getApps },
     { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut },
-    { getFirestore, collection, getDocs, doc, setDoc, deleteDoc, query, orderBy },
+    { getFirestore, collection, getDocs, getDoc, doc, setDoc, deleteDoc, query, orderBy },
   ] = await Promise.all([
     import("https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js"),
     import("https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js"),
@@ -325,8 +325,21 @@ if (!window.isFirebaseConfigured || !window.isFirebaseConfigured()) {
     };
 
     saveRecipeBtn.disabled = true;
-    setStatus(recipeStatus, editingId ? "Updating..." : "Publishing...");
     try {
+      // Prevent silently overwriting an existing recipe when adding a new one
+      if (!editingId) {
+        const existingSnap = await getDoc(doc(db, "recipes", id));
+        if (existingSnap.exists()) {
+          setStatus(
+            recipeStatus,
+            `"${title}" already exists! Click Edit in Published Recipes to update it, or change the title slightly to publish a new copy.`,
+            "error"
+          );
+          saveRecipeBtn.disabled = false;
+          return;
+        }
+      }
+      setStatus(recipeStatus, editingId ? "Updating..." : "Publishing...");
       await setDoc(doc(db, "recipes", id), payload, { merge: true });
       resetRecipeForm();
       setStatus(
