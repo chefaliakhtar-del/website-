@@ -67,8 +67,10 @@ const rCustomCategory = document.getElementById("rCustomCategory");
 const CATEGORY_MAP = {
   curries: { label: "Curries", thumb: "thumb-kebab" },
   "biryani-rice": { label: "Biryani & Rice", thumb: "thumb-rice" },
+  "south-indian": { label: "South Indian Food", thumb: "thumb-dal" },
   rice: { label: "Breads & Rice", thumb: "thumb-rice" },
   chutneys: { label: "Chutneys", thumb: "thumb-dal" },
+  ingredients: { label: "Ingredients", thumb: "thumb-curry" },
   starters: { label: "Starters", thumb: "thumb-starter" },
   kebabs: { label: "Kebabs", thumb: "thumb-kebab" },
   breads: { label: "Breads & Roti", thumb: "thumb-rice" },

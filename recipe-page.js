@@ -94,6 +94,40 @@ const pageContent = document.getElementById("recipePageContent");
 const pageNav = document.getElementById("recipePageNav");
 const mobileShareBtn = document.getElementById("mobileShareBtn");
 
+const recipePageHero = document.getElementById("recipePageHero");
+const recipePageSection = document.querySelector(".recipe-page-section");
+
+function getRecipeBgTheme(recipe) {
+  const cat = String(recipe?.category || "").toLowerCase();
+  const label = String(recipe?.categoryLabel || "").toLowerCase();
+  if (
+    cat.includes("kebab") ||
+    cat.includes("starter") ||
+    cat.includes("tandoor") ||
+    cat.includes("snack") ||
+    cat.includes("bread") ||
+    label.includes("kebab") ||
+    label.includes("starter") ||
+    label.includes("tandoor")
+  ) {
+    return "bg-theme-tandoor";
+  }
+  if (
+    cat.includes("ingredient") ||
+    cat.includes("chutney") ||
+    cat.includes("south-indian") ||
+    cat.includes("dal") ||
+    cat.includes("salad") ||
+    cat.includes("soup") ||
+    label.includes("south indian") ||
+    label.includes("ingredient") ||
+    label.includes("chutney")
+  ) {
+    return "bg-theme-spices";
+  }
+  return "bg-theme-feast";
+}
+
 function renderRecipePage(allRecipes) {
   if (!heroContent || !pageContent) return;
   heroContent.replaceChildren();
@@ -109,6 +143,16 @@ function renderRecipePage(allRecipes) {
     back.href = "index.html#all-recipes";
     pageContent.append(el("p", "", "This recipe could not be found."), back);
     return;
+  }
+
+  const bgTheme = getRecipeBgTheme(recipe);
+  if (recipePageHero) {
+    recipePageHero.classList.remove("bg-theme-feast", "bg-theme-spices", "bg-theme-tandoor");
+    recipePageHero.classList.add(bgTheme);
+  }
+  if (recipePageSection) {
+    recipePageSection.classList.remove("bg-theme-feast", "bg-theme-spices", "bg-theme-tandoor");
+    recipePageSection.classList.add(bgTheme);
   }
 
   const currentIdx = index >= 0 ? index : 0;

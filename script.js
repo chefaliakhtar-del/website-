@@ -173,7 +173,21 @@ function getSectionBaseRecipes() {
   if (activeSection === "nonveg") return recipes.filter((r) => r.diet === "nonveg");
   if (activeSection === "starters") return recipes.filter(isStarterRecipe);
   if (activeSection === "kebabs") return recipes.filter(isKebabRecipe);
-  return recipes;
+  if (activeSection === "all") return recipes;
+  return recipes.filter((r) => {
+    const cat = String(r.category || "").toLowerCase();
+    const label = String(r.categoryLabel || "").toLowerCase();
+    if (activeSection === "biryani-rice") {
+      return cat === "biryani-rice" || cat === "rice" || label.includes("biryani") || label.includes("rice");
+    }
+    if (activeSection === "south-indian") {
+      return cat === "south-indian" || label.includes("south indian");
+    }
+    if (activeSection === "ingredients") {
+      return cat === "ingredients" || label.includes("ingredient");
+    }
+    return cat === activeSection || label.includes(activeSection.replace(/-/g, " "));
+  });
 }
 
 function renderSplitDietGroups(container, items, vegHeading, nonVegHeading) {
