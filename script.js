@@ -411,7 +411,12 @@ function renderCategoryFilters() {
       ? "All Non-Veg"
       : "All";
   categoryFilterBar.append(makeBtn("all", allLabel));
-  seen.forEach((label, key) => {
+  const sortedEntries = Array.from(seen.entries()).sort(([a], [b]) => {
+    if (a === "ingredients") return -1;
+    if (b === "ingredients") return 1;
+    return 0;
+  });
+  sortedEntries.forEach(([key, label]) => {
     categoryFilterBar.append(makeBtn(key, label));
   });
 }

@@ -100,6 +100,21 @@ const recipePageSection = document.querySelector(".recipe-page-section");
 function getRecipeBgTheme(recipe) {
   const cat = String(recipe?.category || "").toLowerCase();
   const label = String(recipe?.categoryLabel || "").toLowerCase();
+  if (cat.includes("south-indian") || label.includes("south indian")) {
+    return "bg-theme-south-indian";
+  }
+  if (
+    cat.includes("curry") ||
+    cat.includes("curries") ||
+    cat.includes("biryani") ||
+    cat.includes("rice") ||
+    cat.includes("dessert") ||
+    label.includes("curry") ||
+    label.includes("biryani") ||
+    label.includes("rice")
+  ) {
+    return "bg-theme-curry";
+  }
   if (
     cat.includes("kebab") ||
     cat.includes("starter") ||
@@ -115,17 +130,15 @@ function getRecipeBgTheme(recipe) {
   if (
     cat.includes("ingredient") ||
     cat.includes("chutney") ||
-    cat.includes("south-indian") ||
     cat.includes("dal") ||
     cat.includes("salad") ||
     cat.includes("soup") ||
-    label.includes("south indian") ||
     label.includes("ingredient") ||
     label.includes("chutney")
   ) {
     return "bg-theme-spices";
   }
-  return "bg-theme-feast";
+  return "bg-theme-curry";
 }
 
 function renderRecipePage(allRecipes) {
@@ -145,13 +158,20 @@ function renderRecipePage(allRecipes) {
     return;
   }
 
+  const allThemes = [
+    "bg-theme-curry",
+    "bg-theme-south-indian",
+    "bg-theme-feast",
+    "bg-theme-spices",
+    "bg-theme-tandoor",
+  ];
   const bgTheme = getRecipeBgTheme(recipe);
   if (recipePageHero) {
-    recipePageHero.classList.remove("bg-theme-feast", "bg-theme-spices", "bg-theme-tandoor");
+    recipePageHero.classList.remove(...allThemes);
     recipePageHero.classList.add(bgTheme);
   }
   if (recipePageSection) {
-    recipePageSection.classList.remove("bg-theme-feast", "bg-theme-spices", "bg-theme-tandoor");
+    recipePageSection.classList.remove(...allThemes);
     recipePageSection.classList.add(bgTheme);
   }
 
