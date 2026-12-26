@@ -36,8 +36,6 @@ window.addEventListener("appinstalled", () => {
 });
 const recipeCountEl = document.getElementById("recipeCount");
 const featuredCard = document.getElementById("featuredRecipeCard");
-const recipesGrid = document.getElementById("recipesGrid");
-const allRecipesList = document.getElementById("allRecipesList");
 const allRecipesCount = document.getElementById("allRecipesCount");
 const recipeSearch = document.getElementById("recipeSearch");
 
@@ -225,12 +223,33 @@ function renderSplitDietGroups(container, items, vegHeading, nonVegHeading) {
   }
 }
 
-// Render Recipe Cards Grid (supports separate Veg & Non-Veg sections for Kebabs / Starters)
+function matchesSearchQuery(recipe, query) {
+  const q = query.trim().toLowerCase();
+  if (!q) return true;
+  const haystack = [
+    recipe.title,
+    recipe.categoryLabel,
+    recipe.dietLabel,
+    recipe.summary,
+    recipe.dayLabel,
+    ...(recipe.ingredients || []),
+  ]
+    .join(" ")
+    .toLowerCase();
+  return haystack.includes(q);
+}
+
+// Render Recipe Cards Grid (unified catalog + search + separate Veg & Non-Veg groups)
 function renderRecipes(filter = "all") {
   if (!recipesContainer) return;
   recipesContainer.replaceChildren();
 
-  const base = getSectionBaseRecipes();
+  const query = recipeSearch?.value || "";
+  const base = getSectionBaseRecipes().filter((r) => matchesSearchQuery(r, query));
+
+  if (allRecipesCount) {
+    allRecipesCount.textContent = `Showing ${base.length} of ${recipes.length} recipes`;
+  }
 
   if (activeSection === "kebabs") {
     renderSplitDietGroups(recipesContainer, base, "Veg Kebabs", "Non-Veg Kebabs");
@@ -245,9 +264,19 @@ function renderRecipes(filter = "all") {
   const filtered =
     filter === "all" ? base : base.filter((r) => r.category === filter);
 
+  if (allRecipesCount) {
+    allRecipesCount.textContent = `Showing ${filtered.length} of ${recipes.length} recipes`;
+  }
+
   if (filtered.length === 0) {
     recipesContainer.append(
-      el("div", "collection-empty-card", "No Recipes In This Section Yet. Add One From Admin Panel!")
+      el(
+        "div",
+        "collection-empty-card",
+        query.trim()
+          ? "No matching recipes found. Try another keyword!"
+          : "No Recipes In This Section Yet. Add One From Admin Panel!"
+      )
     );
     return;
   }
@@ -428,90 +457,14 @@ function renderCategoryFilters() {
   });
 }
 
-// Render Complete All Recipes Directory with Search
-function renderAllRecipes(query = "") {
-  if (!allRecipesList) return;
-  allRecipesList.replaceChildren();
-
-  const q = query.trim().toLowerCase();
-  const matches = !q
-    ? recipes
-    : recipes.filter((r) => {
-        const haystack = [
-          r.title,
-          r.categoryLabel,
-          r.dietLabel,
-          r.summary,
-          r.dayLabel,
-          ...(r.ingredients || []),
-        ]
-          .join(" ")
-          .toLowerCase();
-        return haystack.includes(q);
-      });
-
-  if (allRecipesCount) {
-    allRecipesCount.textContent = `Showing ${matches.length} of ${recipes.length} recipes`;
-  }
-
-  if (matches.length === 0) {
-    allRecipesList.append(
-      el("div", "all-recipe-empty", "No matching recipes found. Try another keyword!")
-    );
-    return;
-  }
-
-  matches.forEach((recipe, idx) => {
-    const themeIdx = getRecipeThemeIndex(recipe, idx);
-    const row = el("article", `all-recipe-row recipe-accent-${themeIdx}`);
-
-    const numTile = el(
-      "div",
-      `all-recipe-num thumb-theme-${themeIdx}`,
-      String(idx + 1).padStart(2, "0")
-    );
-
-    const main = el("div", "all-recipe-main");
-    const badges = el("div", "all-recipe-badges");
-    badges.append(
-      el("span", `diet ${recipe.diet}`, recipe.dietLabel || recipe.diet),
-      el("span", "all-recipe-cat", recipe.categoryLabel || recipe.category),
-      el("span", "all-recipe-date", recipe.dayLabel || "")
-    );
-
-    const title = el("h3", "", recipe.title);
-    const snippet = recipe.summary ? el("p", "all-recipe-summary", recipe.summary) : null;
-    const meta = el(
-      "div",
-      "all-recipe-meta",
-      `Prep: ${recipe.prepTime}  •  Cook: ${recipe.cookTime}  •  Serves: ${recipe.servings}  •  ${recipe.difficulty}`
-    );
-
-    main.append(badges, title);
-    if (snippet) main.append(snippet);
-    main.append(meta);
-
-    const viewBtn = el("a", "btn btn-primary btn-sm all-recipe-btn", "Open Recipe →");
-    viewBtn.href = `recipe.html?id=${encodeURIComponent(recipe.id)}`;
-    viewBtn.addEventListener("click", (e) => e.stopPropagation());
-
-    row.append(numTile, main, viewBtn);
-    row.addEventListener("click", () => {
-      window.location.href = `recipe.html?id=${encodeURIComponent(recipe.id)}`;
-    });
-    allRecipesList.append(row);
-  });
-}
-
 recipeSearch?.addEventListener("input", () => {
-  renderAllRecipes(recipeSearch.value);
+  renderRecipes(activeFilter);
 });
 
 // Initial render (uses Firebase if configured, falls back to recipes.js)
 renderFeaturedRecipe();
 renderCategoryFilters();
 renderRecipes(activeFilter);
-renderAllRecipes("");
 
 if (window.loadAllRecipes) {
   window.loadAllRecipes().then((loaded) => {
@@ -522,7 +475,6 @@ if (window.loadAllRecipes) {
     renderFeaturedRecipe();
     renderCategoryFilters();
     renderRecipes(activeFilter);
-    renderAllRecipes(recipeSearch?.value || "");
   });
 }
 

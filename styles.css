@@ -573,6 +573,28 @@ h1 {
   margin-bottom: 2rem;
 }
 
+.catalog-search-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  padding-bottom: 0.9rem;
+  margin-bottom: 0.9rem;
+  border-bottom: 1px solid rgba(255, 211, 140, 0.16);
+}
+
+.catalog-search-row .recipe-search-input {
+  background: rgba(255, 255, 255, 0.95);
+  color: #1e1510;
+  border-color: rgba(255, 211, 140, 0.45);
+}
+
+.catalog-search-row .all-recipes-count {
+  color: #ffd38c;
+  font-size: 0.86rem;
+}
+
 .section-tabs {
   display: flex;
   flex-wrap: wrap;
