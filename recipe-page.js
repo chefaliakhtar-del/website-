@@ -225,8 +225,13 @@ function renderRecipePage(allRecipes) {
   const layout = el("div", "recipe-detail-grid");
 
   // Ingredients with interactive checkboxes
-  const ingSec = el("div", "recipe-detail-box");
-  ingSec.append(el("h2", "", "Ingredients"));
+  const ingSec = el("div", "recipe-detail-box recipe-ing-panel");
+  const ingHead = el("div", "detail-box-head");
+  ingHead.append(
+    el("h2", "", "Ingredients"),
+    el("span", "detail-count-pill", `${recipe.ingredients.length} Items`)
+  );
+  ingSec.append(ingHead);
   ingSec.append(el("p", "ing-hint", "Tap items to tick them off as you cook."));
   const ingList = el("ul", "ing-check-list");
   recipe.ingredients.forEach((item, i) => {
@@ -241,12 +246,23 @@ function renderRecipePage(allRecipes) {
   });
   ingSec.append(ingList);
 
-  // Method Steps
-  const stepSec = el("div", "recipe-detail-box");
-  stepSec.append(el("h2", "", "Method"));
+  // Method Steps as interactive step cards
+  const stepSec = el("div", "recipe-detail-box recipe-method-panel");
+  const stepHead = el("div", "detail-box-head");
+  stepHead.append(
+    el("h2", "", "Method"),
+    el("span", "detail-count-pill", `${recipe.steps.length} Steps`)
+  );
+  stepSec.append(stepHead);
+  stepSec.append(el("p", "ing-hint", "Tap a step to mark it done while cooking."));
   const stepList = el("ol", "recipe-steps-list");
-  recipe.steps.forEach((step) => {
-    stepList.append(el("li", "", step));
+  recipe.steps.forEach((step, i) => {
+    const li = el("li", "step-card");
+    const badge = el("span", "step-badge", `Step ${i + 1}`);
+    const body = el("p", "step-text", step);
+    li.append(badge, body);
+    li.addEventListener("click", () => li.classList.toggle("done"));
+    stepList.append(li);
   });
   stepSec.append(stepList);
 

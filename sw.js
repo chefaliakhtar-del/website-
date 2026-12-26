@@ -1,4 +1,4 @@
-const CACHE_NAME = "cnc-app-v4";
+const CACHE_NAME = "cnc-app-v5";
 const SHELL_ASSETS = [
   "/",
   "/index.html",
