@@ -461,8 +461,15 @@ function renderAllRecipes(query = "") {
     return;
   }
 
-  matches.forEach((recipe) => {
-    const row = el("article", "all-recipe-row");
+  matches.forEach((recipe, idx) => {
+    const themeIdx = getRecipeThemeIndex(recipe, idx);
+    const row = el("article", `all-recipe-row recipe-accent-${themeIdx}`);
+
+    const numTile = el(
+      "div",
+      `all-recipe-num thumb-theme-${themeIdx}`,
+      String(idx + 1).padStart(2, "0")
+    );
 
     const main = el("div", "all-recipe-main");
     const badges = el("div", "all-recipe-badges");
@@ -473,19 +480,22 @@ function renderAllRecipes(query = "") {
     );
 
     const title = el("h3", "", recipe.title);
+    const snippet = recipe.summary ? el("p", "all-recipe-summary", recipe.summary) : null;
     const meta = el(
       "div",
       "all-recipe-meta",
       `Prep: ${recipe.prepTime}  •  Cook: ${recipe.cookTime}  •  Serves: ${recipe.servings}  •  ${recipe.difficulty}`
     );
 
-    main.append(badges, title, meta);
+    main.append(badges, title);
+    if (snippet) main.append(snippet);
+    main.append(meta);
 
-    const viewBtn = el("a", "btn btn-primary btn-sm", "Open Recipe →");
+    const viewBtn = el("a", "btn btn-primary btn-sm all-recipe-btn", "Open Recipe →");
     viewBtn.href = `recipe.html?id=${encodeURIComponent(recipe.id)}`;
     viewBtn.addEventListener("click", (e) => e.stopPropagation());
 
-    row.append(main, viewBtn);
+    row.append(numTile, main, viewBtn);
     row.addEventListener("click", () => {
       window.location.href = `recipe.html?id=${encodeURIComponent(recipe.id)}`;
     });
