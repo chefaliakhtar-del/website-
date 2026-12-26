@@ -982,6 +982,7 @@ h1 {
 .recipe-page-card {
   background: color-mix(in srgb, var(--surface) 96%, transparent);
   border: 1px solid rgba(255, 211, 140, 0.25);
+  border-top: 4px solid var(--recipe-accent, var(--primary));
   border-radius: var(--radius);
   padding: 2rem;
   backdrop-filter: blur(10px);
@@ -989,6 +990,18 @@ h1 {
     0 30px 70px -18px rgba(0, 0, 0, 0.65),
     0 0 0 1px rgba(255, 255, 255, 0.05);
 }
+
+/* Unique accent themes for every recipe page */
+.recipe-accent-0 { --recipe-accent: #f59e0b; }
+.recipe-accent-1 { --recipe-accent: #ea580c; }
+.recipe-accent-2 { --recipe-accent: #16a34a; }
+.recipe-accent-3 { --recipe-accent: #c026d3; }
+.recipe-accent-4 { --recipe-accent: #0d9488; }
+.recipe-accent-5 { --recipe-accent: #eab308; }
+.recipe-accent-6 { --recipe-accent: #e11d48; }
+.recipe-accent-7 { --recipe-accent: #b45309; }
+.recipe-accent-8 { --recipe-accent: #6366f1; }
+.recipe-accent-9 { --recipe-accent: #65a30d; }
 
 .recipe-page-stats {
   margin-bottom: 1.75rem;
@@ -1707,6 +1720,18 @@ h1 {
 .thumb-dal     { background: linear-gradient(135deg, #3f6212, #65a30d); }
 .thumb-rice    { background: linear-gradient(135deg, #854d0e, #ca8a04); }
 .thumb-dessert { background: linear-gradient(135deg, #9d174d, #d97706); }
+
+/* Per-recipe unique card themes (so adjacent cards never repeat the same color) */
+.thumb-theme-0 { background: linear-gradient(135deg, #b45309, #f59e0b); }
+.thumb-theme-1 { background: linear-gradient(135deg, #991b1b, #ea580c); }
+.thumb-theme-2 { background: linear-gradient(135deg, #14532d, #16a34a); }
+.thumb-theme-3 { background: linear-gradient(135deg, #581c87, #c026d3); }
+.thumb-theme-4 { background: linear-gradient(135deg, #115e59, #0d9488); }
+.thumb-theme-5 { background: linear-gradient(135deg, #854d0e, #eab308); }
+.thumb-theme-6 { background: linear-gradient(135deg, #881337, #e11d48); }
+.thumb-theme-7 { background: linear-gradient(135deg, #451a03, #b45309); }
+.thumb-theme-8 { background: linear-gradient(135deg, #312e81, #4f46e5); }
+.thumb-theme-9 { background: linear-gradient(135deg, #365314, #65a30d); }
 
 .menu-info {
   padding: 1.35rem 1.45rem 1.5rem;

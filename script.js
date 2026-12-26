@@ -128,11 +128,18 @@ function isKebabRecipe(r) {
   return hay.includes("kebab") || hay.includes("kabab") || hay.includes("tikka");
 }
 
-function buildRecipeCard(recipe) {
+function getRecipeThemeIndex(recipe, fallbackIdx = 0) {
+  const idx = recipes.findIndex((r) => r.id === recipe.id);
+  const resolved = idx >= 0 ? idx : fallbackIdx;
+  return resolved % 10;
+}
+
+function buildRecipeCard(recipe, fallbackIdx = 0) {
   const card = el("article", "menu-card reveal visible");
   card.dataset.category = recipe.category;
 
-  const thumb = el("div", `menu-thumb ${recipe.thumbClass || "thumb-curry"}`);
+  const themeIdx = getRecipeThemeIndex(recipe, fallbackIdx);
+  const thumb = el("div", `menu-thumb thumb-theme-${themeIdx}`);
   thumb.append(el("span", "", recipe.categoryLabel || recipe.category));
 
   const info = el("div", "menu-info");

@@ -160,22 +160,27 @@ function renderRecipePage(allRecipes) {
 
   const allThemes = [
     "bg-theme-curry",
+    "bg-theme-tandoor",
+    "bg-theme-spices",
     "bg-theme-south-indian",
     "bg-theme-feast",
-    "bg-theme-spices",
-    "bg-theme-tandoor",
   ];
-  const bgTheme = getRecipeBgTheme(recipe);
+  const allAccents = Array.from({ length: 10 }, (_, i) => `recipe-accent-${i}`);
+  const currentIdx = index >= 0 ? index : 0;
+  const bgTheme = allThemes[currentIdx % allThemes.length];
+  const accentClass = allAccents[currentIdx % allAccents.length];
+
   if (recipePageHero) {
-    recipePageHero.classList.remove(...allThemes);
-    recipePageHero.classList.add(bgTheme);
+    recipePageHero.classList.remove(...allThemes, ...allAccents);
+    recipePageHero.classList.add(bgTheme, accentClass);
   }
   if (recipePageSection) {
-    recipePageSection.classList.remove(...allThemes);
-    recipePageSection.classList.add(bgTheme);
+    recipePageSection.classList.remove(...allThemes, ...allAccents);
+    recipePageSection.classList.add(bgTheme, accentClass);
   }
+  pageContent.classList.remove(...allAccents);
+  pageContent.classList.add(accentClass);
 
-  const currentIdx = index >= 0 ? index : 0;
   document.title = `${recipe.title} — CURRYS 'N' CHUTNEY`;
 
   const shareText = [
