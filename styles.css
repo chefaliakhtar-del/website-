@@ -734,9 +734,114 @@ h1 {
   font-size: 0.86rem;
 }
 
-/* All Recipes Section */
+/* Highlights Section — Dark Espresso & Gold Editorial Look */
+#highlights {
+  position: relative;
+  background:
+    radial-gradient(circle at 85% 20%, rgba(249, 130, 10, 0.16), transparent 45%),
+    radial-gradient(circle at 12% 85%, rgba(255, 194, 28, 0.12), transparent 45%),
+    linear-gradient(160deg, #120c09 0%, #1c130e 55%, #100a07 100%);
+  color: #fffaf3;
+  border-top: 1px solid rgba(255, 194, 28, 0.2);
+  border-bottom: 1px solid rgba(255, 194, 28, 0.2);
+}
+
+#highlights .eyebrow {
+  background: rgba(255, 194, 28, 0.18);
+  color: #ffc21c;
+  border: 1px solid rgba(255, 194, 28, 0.35);
+}
+
+#highlights .section-head p {
+  color: rgba(255, 244, 224, 0.8);
+}
+
+#highlights .cards-grid {
+  counter-reset: highlight-counter;
+}
+
+#highlights .card {
+  position: relative;
+  counter-increment: highlight-counter;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 194, 28, 0.22);
+  border-top: 3px solid #f59e0b;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 22px 45px -24px rgba(0, 0, 0, 0.7);
+}
+
+#highlights .card::after {
+  content: "0" counter(highlight-counter);
+  position: absolute;
+  top: 1.25rem;
+  right: 1.4rem;
+  font-family: var(--serif);
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: rgba(255, 194, 28, 0.24);
+  line-height: 1;
+}
+
+#highlights .card:hover {
+  border-color: #ffc21c;
+  background: rgba(255, 194, 28, 0.08);
+}
+
+#highlights .card-icon {
+  background: linear-gradient(135deg, #f9820a, #ffc21c);
+  color: #140d06;
+  box-shadow: 0 8px 20px -6px rgba(249, 130, 10, 0.6);
+}
+
+#highlights .card h3 {
+  color: #ffd97d;
+}
+
+#highlights .card p {
+  color: rgba(255, 244, 224, 0.8);
+}
+
+/* All Recipes Section — Rich Curry Handi Food Background */
 #all-recipes {
-  background: var(--bg-alt);
+  background:
+    linear-gradient(180deg, rgba(14, 9, 7, 0.84), rgba(20, 13, 9, 0.88)),
+    url("images/recipe-curry-bg.jpg") center / cover no-repeat;
+  color: #fffaf3;
+  box-shadow: inset 0 24px 50px -20px rgba(0, 0, 0, 0.8);
+}
+
+@media (min-width: 901px) {
+  #all-recipes {
+    background-attachment: fixed;
+  }
+}
+
+#all-recipes .eyebrow {
+  background: rgba(240, 168, 58, 0.22);
+  color: #ffd38c;
+  border: 1px solid rgba(255, 211, 140, 0.35);
+}
+
+#all-recipes .section-head p {
+  color: rgba(255, 248, 238, 0.84);
+}
+
+#all-recipes .recipe-search-input {
+  background: rgba(255, 255, 255, 0.96);
+  color: #1e1510;
+  border-color: rgba(255, 211, 140, 0.45);
+  box-shadow: 0 12px 28px -14px rgba(0, 0, 0, 0.5);
+}
+
+#all-recipes .all-recipes-count {
+  color: #ffd38c;
+}
+
+#all-recipes .all-recipe-row {
+  color: var(--text);
+  background: color-mix(in srgb, var(--surface) 96%, transparent);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 20px 44px -18px rgba(0, 0, 0, 0.58);
 }
 
 .all-recipes-toolbar {
