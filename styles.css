@@ -756,9 +756,10 @@ h1 {
   font-size: 0.86rem;
 }
 
-/* Highlights Section — Dark Espresso & Gold Editorial Look */
+/* Highlights Section — Compact Dark Espresso & Gold Strip */
 #highlights {
   position: relative;
+  padding: 2.1rem 0;
   background:
     radial-gradient(circle at 85% 20%, rgba(249, 130, 10, 0.16), transparent 45%),
     radial-gradient(circle at 12% 85%, rgba(255, 194, 28, 0.12), transparent 45%),
@@ -768,39 +769,65 @@ h1 {
   border-bottom: 1px solid rgba(255, 194, 28, 0.2);
 }
 
+#highlights .section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem 1.5rem;
+  max-width: none;
+  margin-bottom: 1.25rem;
+}
+
 #highlights .eyebrow {
   background: rgba(255, 194, 28, 0.18);
   color: #ffc21c;
   border: 1px solid rgba(255, 194, 28, 0.35);
+  margin-bottom: 0;
+}
+
+#highlights .section-head h2 {
+  font-size: clamp(1.25rem, 2.2vw, 1.6rem);
+  margin: 0;
 }
 
 #highlights .section-head p {
-  color: rgba(255, 244, 224, 0.8);
+  color: rgba(255, 244, 224, 0.78);
+  font-size: 0.9rem;
+  flex: 1 1 100%;
 }
 
 #highlights .cards-grid {
   counter-reset: highlight-counter;
+  gap: 1rem;
 }
 
 #highlights .card {
   position: relative;
   counter-increment: highlight-counter;
+  display: grid;
+  grid-template-columns: 38px 1fr;
+  column-gap: 0.9rem;
+  row-gap: 0.25rem;
+  align-items: start;
+  padding: 1rem 1.15rem;
   background: rgba(255, 255, 255, 0.045);
   border: 1px solid rgba(255, 194, 28, 0.22);
-  border-top: 3px solid #f59e0b;
+  border-left: 3px solid #f59e0b;
+  border-radius: 12px;
   backdrop-filter: blur(8px);
-  box-shadow: 0 22px 45px -24px rgba(0, 0, 0, 0.7);
+  box-shadow: 0 14px 30px -20px rgba(0, 0, 0, 0.7);
 }
 
 #highlights .card::after {
   content: "0" counter(highlight-counter);
   position: absolute;
-  top: 1.25rem;
-  right: 1.4rem;
+  top: 0.75rem;
+  right: 0.95rem;
   font-family: var(--serif);
-  font-size: 1.6rem;
+  font-size: 1.05rem;
   font-weight: 800;
-  color: rgba(255, 194, 28, 0.24);
+  color: rgba(255, 194, 28, 0.28);
   line-height: 1;
 }
 
@@ -810,17 +837,28 @@ h1 {
 }
 
 #highlights .card-icon {
+  grid-row: 1 / 3;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  margin-bottom: 0;
   background: linear-gradient(135deg, #f9820a, #ffc21c);
   color: #140d06;
-  box-shadow: 0 8px 20px -6px rgba(249, 130, 10, 0.6);
+  box-shadow: 0 6px 16px -6px rgba(249, 130, 10, 0.6);
 }
 
 #highlights .card h3 {
   color: #ffd97d;
+  font-size: 1.02rem;
+  margin: 0 0 0.25rem;
+  padding-right: 1.6rem;
 }
 
 #highlights .card p {
-  color: rgba(255, 244, 224, 0.8);
+  color: rgba(255, 244, 224, 0.78);
+  font-size: 0.84rem;
+  line-height: 1.45;
+  margin: 0;
 }
 
 /* All Recipes Section — Rich Curry Handi Food Background */

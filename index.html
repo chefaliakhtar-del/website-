@@ -33,8 +33,8 @@
         </a>
 
         <nav class="nav-links" id="navLinks" aria-label="Primary navigation">
-          <a href="#highlights">Techniques</a>
           <a href="#recipes">Recipes</a>
+          <a href="#all-recipes">All Recipes</a>
           <a href="#about">About</a>
           <a href="#request">Request Recipe</a>
         </nav>
@@ -152,17 +152,6 @@
         </div>
 
         <div class="catalog-dock reveal">
-          <div class="catalog-search-row">
-            <input
-              type="search"
-              id="recipeSearch"
-              class="recipe-search-input"
-              placeholder="Search recipes or ingredients (e.g. paneer, chutney, chicken)..."
-              aria-label="Search recipes"
-            />
-            <span class="all-recipes-count" id="allRecipesCount">Showing 0 recipes</span>
-          </div>
-
           <div class="section-tabs" id="mainSectionBar" role="tablist" aria-label="Main recipe catalogs">
             <button class="section-tab active" type="button" data-section="all">All</button>
             <button class="section-tab" type="button" data-section="ingredients">Ingredients</button>
@@ -187,6 +176,31 @@
           <div class="cards-grid three" id="recipesGrid">
             <!-- Populated dynamically from recipes.js / Firebase -->
           </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="all-recipes">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Complete Collection</span>
+          <h2>All Recipes</h2>
+          <p>Browse every recipe posted so far in one place. Search by dish name, ingredient, or category.</p>
+        </div>
+
+        <div class="all-recipes-toolbar reveal">
+          <input
+            type="search"
+            id="recipeSearch"
+            class="recipe-search-input"
+            placeholder="Search recipes or ingredients (e.g. paneer, chutney, biryani)..."
+            aria-label="Search all recipes"
+          />
+          <span class="all-recipes-count" id="allRecipesCount">Showing 0 recipes</span>
+        </div>
+
+        <div class="all-recipes-list reveal" id="allRecipesList">
+          <!-- Populated dynamically with ALL recipes from recipes.js -->
         </div>
       </div>
     </section>

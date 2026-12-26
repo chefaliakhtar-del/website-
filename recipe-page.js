@@ -153,7 +153,7 @@ function renderRecipePage(allRecipes) {
   if (!recipe) {
     heroContent.append(el("h1", "", "Recipe not found"));
     const back = el("a", "btn btn-primary", "Go to All Recipes");
-    back.href = "index.html#recipes";
+    back.href = "index.html#all-recipes";
     pageContent.append(el("p", "", "This recipe could not be found."), back);
     return;
   }
@@ -302,7 +302,7 @@ function renderRecipePage(allRecipes) {
   shareBtn.rel = "noopener noreferrer";
 
   const backBtn = el("a", "btn btn-ghost", "← All Recipes");
-  backBtn.href = "index.html#recipes";
+  backBtn.href = "index.html#all-recipes";
 
   const printBtn = el("button", "btn btn-ghost", "Print Recipe");
   printBtn.type = "button";
