@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chef Submit Recipe — CURRYS &lsquo;N&rsquo; CHUTNEY</title>
+  <meta name="theme-color" content="#050505" />
+  <link rel="icon" type="image/jpeg" href="images/logo.jpeg" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header admin-header" id="top">
+    <div class="header-top-band" aria-hidden="true"></div>
+    <div class="header-black-band">
+      <div class="container nav-wrapper">
+        <a href="index.html" class="brand" aria-label="CURRYS 'N' CHUTNEY Home">
+          <span class="brand-logo-wrap" aria-hidden="true">
+            <img src="images/logo.jpeg" alt="" class="brand-logo" />
+          </span>
+          <span class="brand-text">
+            <span class="brand-name">CURRYS &lsquo;N&rsquo; CHUTNEY</span>
+            <span class="brand-tagline">
+              <span class="tagline-line" aria-hidden="true"></span>
+              <span>CHEF RECIPE PORTAL</span>
+            </span>
+          </span>
+        </a>
+
+        <div class="nav-actions">
+          <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle dark mode" title="Toggle theme">
+            <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            </svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+            </svg>
+          </button>
+          <a href="index.html" class="btn btn-gold btn-sm">Back to Website</a>
+          <button id="chefLogoutBtn" type="button" class="btn btn-ghost btn-sm admin-logout-btn hidden">Logout</button>
+        </div>
+      </div>
+    </div>
+    <div class="header-bottom-band" aria-hidden="true"></div>
+  </header>
+
+  <main class="admin-main">
+    <div class="container">
+      <!-- Auth Card (Sign Up / Sign In) -->
+      <section id="chefAuthSection" class="admin-card admin-login-card">
+        <span class="eyebrow">Chef Contributor Portal</span>
+        <h1>Publish Your Personal Recipe</h1>
+        <p class="admin-muted">
+          Sign up as a chef, submit your signature dish with your name &amp; designation, and once approved by our editor, it goes live on <strong>CURRYS &lsquo;N&rsquo; CHUTNEY</strong>!
+        </p>
+
+        <div class="chef-auth-tabs" role="tablist">
+          <button type="button" id="tabSignUp" class="chef-auth-tab active">New Chef Sign Up</button>
+          <button type="button" id="tabSignIn" class="chef-auth-tab">Chef Sign In</button>
+        </div>
+
+        <!-- Sign Up Form -->
+        <form id="chefSignUpForm" class="admin-form">
+          <div class="field">
+            <label for="suName">Chef Full Name *</label>
+            <input type="text" id="suName" placeholder="e.g. Chef Rahul Sharma" required />
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label for="suDesignation">Designation / Role *</label>
+              <input type="text" id="suDesignation" placeholder="e.g. Executive Chef, Sous Chef, Home Chef" required />
+            </div>
+            <div class="field">
+              <label for="suCity">City / Kitchen (Optional)</label>
+              <input type="text" id="suCity" placeholder="e.g. Mumbai / Taj Kitchen" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="suEmail">Email Address *</label>
+            <input type="email" id="suEmail" placeholder="chef@example.com" required />
+          </div>
+          <div class="field">
+            <label for="suPassword">Create Password (min 6 chars) *</label>
+            <input type="password" id="suPassword" minlength="6" placeholder="Create a password" required />
+          </div>
+          <button type="submit" id="suSubmitBtn" class="btn btn-primary full-width">Create Chef Account</button>
+          <p id="suStatus" class="form-status" role="status" aria-live="polite"></p>
+        </form>
+
+        <!-- Sign In Form -->
+        <form id="chefSignInForm" class="admin-form hidden">
+          <div class="field">
+            <label for="siEmail">Email Address</label>
+            <input type="email" id="siEmail" placeholder="chef@example.com" required />
+          </div>
+          <div class="field">
+            <label for="siPassword">Password</label>
+            <input type="password" id="siPassword" placeholder="Enter your password" required />
+          </div>
+          <button type="submit" id="siSubmitBtn" class="btn btn-primary full-width">Sign In</button>
+          <p id="siStatus" class="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <!-- Chef Submission Dashboard -->
+      <section id="chefDashSection" class="hidden">
+        <div class="admin-dash-head">
+          <div>
+            <span class="eyebrow">Chef Studio</span>
+            <h1 id="chefWelcomeTitle">Welcome, Chef!</h1>
+            <p class="admin-muted" id="chefProfileSubtitle">Submit your recipe for editorial verification before publishing.</p>
+          </div>
+        </div>
+
+        <div class="admin-grid">
+          <!-- Submit Recipe Form -->
+          <div class="admin-card">
+            <h2>Submit Recipe For Review</h2>
+            <form id="chefRecipeForm" class="admin-form">
+              <div class="form-row">
+                <div class="field">
+                  <label for="cChefName">Chef Name (Displayed Publicly) *</label>
+                  <input type="text" id="cChefName" placeholder="e.g. Chef Rahul Sharma" required />
+                </div>
+                <div class="field">
+                  <label for="cChefDesignation">Designation *</label>
+                  <input type="text" id="cChefDesignation" placeholder="e.g. Executive Chef" required />
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="cChefCity">Kitchen / City (Optional)</label>
+                <input type="text" id="cChefCity" placeholder="e.g. Bengaluru" />
+              </div>
+
+              <div class="field">
+                <label for="cTitle">Recipe Title *</label>
+                <input type="text" id="cTitle" placeholder="e.g. Lucknowi Galouti Kebab" required />
+              </div>
+
+              <div class="form-row">
+                <div class="field">
+                  <label for="cCategory">Category</label>
+                  <select id="cCategory">
+                    <option value="ingredients">Ingredients</option>
+                    <option value="curries">Curries</option>
+                    <option value="biryani-rice">Biryani &amp; Rice</option>
+                    <option value="south-indian">South Indian Food</option>
+                    <option value="chutneys">Chutneys</option>
+                    <option value="starters">Starters</option>
+                    <option value="kebabs">Kebabs</option>
+                    <option value="breads">Breads &amp; Roti</option>
+                    <option value="dal">Dal &amp; Lentils</option>
+                    <option value="tandoor">Tandoor</option>
+                    <option value="snacks">Snacks &amp; Street Food</option>
+                    <option value="soups">Soups</option>
+                    <option value="salads">Salads</option>
+                    <option value="desserts">Desserts &amp; Sweets</option>
+                    <option value="drinks">Drinks &amp; Chai</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="cDiet">Veg / Non-Veg</label>
+                  <select id="cDiet">
+                    <option value="nonveg">Non-Veg</option>
+                    <option value="veg">Veg</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="field">
+                  <label for="cPrep">Prep Time *</label>
+                  <input type="text" id="cPrep" placeholder="e.g. 20 min" required />
+                </div>
+                <div class="field">
+                  <label for="cCook">Cook Time *</label>
+                  <input type="text" id="cCook" placeholder="e.g. 35 min" required />
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="field">
+                  <label for="cServings">Servings *</label>
+                  <input type="text" id="cServings" placeholder="e.g. 4" required />
+                </div>
+                <div class="field">
+                  <label for="cDifficulty">Difficulty</label>
+                  <select id="cDifficulty">
+                    <option value="Easy">Easy</option>
+                    <option value="Medium" selected>Medium</option>
+                    <option value="Hard">Hard</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="cYoutube">YouTube Video Link (Optional)</label>
+                <input type="url" id="cYoutube" placeholder="https://youtu.be/..." />
+              </div>
+
+              <div class="field">
+                <label for="cSummary">Short Summary *</label>
+                <textarea id="cSummary" rows="2" placeholder="One-line appetizing description..." required></textarea>
+              </div>
+
+              <div class="field">
+                <label for="cIngredients">Ingredients (1 per line with exact quantity) *</label>
+                <textarea id="cIngredients" rows="6" placeholder="500g chicken&#10;2 tbsp ghee&#10;1 tsp turmeric powder" required></textarea>
+              </div>
+
+              <div class="field">
+                <label for="cSteps">Method Steps (1 per line) *</label>
+                <textarea id="cSteps" rows="6" placeholder="Heat ghee in a heavy pan...&#10;Add onions and brown..." required></textarea>
+              </div>
+
+              <div class="field">
+                <label for="cTip">Your Secret Chef Tip (Optional)</label>
+                <textarea id="cTip" rows="2" placeholder="Insider restaurant technique..."></textarea>
+              </div>
+
+              <button type="submit" id="cSubmitBtn" class="btn btn-primary full-width">Submit Recipe For Approval</button>
+              <p id="cStatus" class="form-status" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+
+          <!-- Chef's Own Submissions Status -->
+          <div class="admin-card">
+            <div class="admin-list-head">
+              <h2>My Submissions</h2>
+              <span id="mySubCount" class="all-recipe-cat">0</span>
+            </div>
+            <p class="admin-muted">Track whether your submitted recipes are pending review or published live.</p>
+            <div id="mySubList" class="admin-recipe-list"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="firebase-config.js"></script>
+  <script type="module" src="chef-submit.js"></script>
+</body>
+</html>

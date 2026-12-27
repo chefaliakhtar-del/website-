@@ -26,6 +26,8 @@ const cancelEditBtn = document.getElementById("cancelEditBtn");
 const editingIdInput = document.getElementById("editingId");
 const adminRecipeList = document.getElementById("adminRecipeList");
 const adminRecipeCount = document.getElementById("adminRecipeCount");
+const pendingSubmissionsList = document.getElementById("pendingSubmissionsList");
+const pendingCount = document.getElementById("pendingCount");
 const installAppBtn = document.getElementById("installAppBtn");
 const bulkJsonInput = document.getElementById("bulkJsonInput");
 const bulkLoadFormBtn = document.getElementById("bulkLoadFormBtn");
@@ -256,6 +258,154 @@ if (!window.isFirebaseConfigured || !window.isFirebaseConfigured()) {
     });
   }
 
+  async function refreshSubmissions() {
+    if (!pendingSubmissionsList || !pendingCount) return;
+    pendingSubmissionsList.replaceChildren();
+    try {
+      const q = query(collection(db, "recipe_submissions"), orderBy("submittedAt", "desc"));
+      const snap = await getDocs(q);
+      const pending = snap.docs
+        .map((d) => ({ ...d.data(), docId: d.id }))
+        .filter((s) => (s.status || "pending") === "pending");
+
+      pendingCount.textContent = `${pending.length} Pending`;
+
+      if (pending.length === 0) {
+        const empty = document.createElement("p");
+        empty.className = "admin-muted";
+        empty.textContent = "No pending chef recipe requests right now.";
+        pendingSubmissionsList.append(empty);
+        return;
+      }
+
+      pending.forEach((sub) => {
+        const card = document.createElement("div");
+        card.className = "pending-sub-card";
+
+        const head = document.createElement("div");
+        head.className = "pending-sub-head";
+
+        const info = document.createElement("div");
+        const title = document.createElement("strong");
+        title.textContent = sub.title;
+        const chefMeta = document.createElement("div");
+        chefMeta.className = "pending-chef-meta";
+        chefMeta.textContent = `By ${sub.chefName || "Chef"} • ${sub.chefDesignation || "Chef"}${
+          sub.chefCity ? ` (${sub.chefCity})` : ""
+        } • ${sub.categoryLabel || sub.category} • ${sub.dietLabel || sub.diet}`;
+        info.append(title, chefMeta);
+
+        const btns = document.createElement("div");
+        btns.className = "admin-item-actions";
+
+        const approveBtn = document.createElement("button");
+        approveBtn.type = "button";
+        approveBtn.className = "btn btn-whatsapp btn-sm";
+        approveBtn.textContent = "Approve & Publish";
+        approveBtn.addEventListener("click", async () => {
+          approveBtn.disabled = true;
+          try {
+            const baseSlug = sub.recipeId || slugify(sub.title) || sub.docId;
+            const existing = await getDoc(doc(db, "recipes", baseSlug));
+            const finalId = existing.exists() ? `${baseSlug}-${Date.now().toString().slice(-4)}` : baseSlug;
+
+            await setDoc(doc(db, "recipes", finalId), {
+              id: finalId,
+              title: sub.title,
+              category: sub.category,
+              categoryLabel: sub.categoryLabel,
+              diet: sub.diet,
+              dietLabel: sub.dietLabel,
+              prepTime: sub.prepTime,
+              cookTime: sub.cookTime,
+              servings: sub.servings,
+              difficulty: sub.difficulty,
+              dayLabel: sub.dayLabel || todayLabel(),
+              youtubeUrl: sub.youtubeUrl || "",
+              summary: sub.summary || "",
+              ingredients: sub.ingredients || [],
+              steps: sub.steps || [],
+              chefTip: sub.chefTip || "",
+              thumbClass: sub.thumbClass || "thumb-curry",
+              chefName: sub.chefName || "",
+              chefDesignation: sub.chefDesignation || "",
+              chefCity: sub.chefCity || "",
+              createdAt: Date.now(),
+            });
+
+            await setDoc(
+              doc(db, "recipe_submissions", sub.docId),
+              { status: "approved", publishedRecipeId: finalId, reviewedAt: Date.now() },
+              { merge: true }
+            );
+
+            await Promise.all([refreshSubmissions(), refreshList()]);
+          } catch (err) {
+            console.error(err);
+            alert("Could not approve recipe. Check Firestore rules.");
+            approveBtn.disabled = false;
+          }
+        });
+
+        const rejectBtn = document.createElement("button");
+        rejectBtn.type = "button";
+        rejectBtn.className = "btn btn-danger btn-sm";
+        rejectBtn.textContent = "Reject";
+        rejectBtn.addEventListener("click", async () => {
+          if (!confirm(`Reject "${sub.title}"?`)) return;
+          await setDoc(
+            doc(db, "recipe_submissions", sub.docId),
+            { status: "rejected", reviewedAt: Date.now() },
+            { merge: true }
+          );
+          await refreshSubmissions();
+        });
+
+        btns.append(approveBtn, rejectBtn);
+        head.append(info, btns);
+
+        const details = document.createElement("details");
+        details.className = "pending-sub-details";
+        const sumToggle = document.createElement("summary");
+        sumToggle.textContent = "Inspect Full Recipe (Ingredients, Steps & Tip)";
+        details.append(sumToggle);
+
+        const body = document.createElement("div");
+        body.className = "pending-sub-body";
+        const pSum = document.createElement("p");
+        pSum.textContent = sub.summary || "";
+        const ingH = document.createElement("strong");
+        ingH.textContent = `Ingredients (${(sub.ingredients || []).length}):`;
+        const ingUl = document.createElement("ul");
+        (sub.ingredients || []).forEach((i) => {
+          const li = document.createElement("li");
+          li.textContent = i;
+          ingUl.append(li);
+        });
+        const stepH = document.createElement("strong");
+        stepH.textContent = `Method (${(sub.steps || []).length} steps):`;
+        const stepOl = document.createElement("ol");
+        (sub.steps || []).forEach((s) => {
+          const li = document.createElement("li");
+          li.textContent = s;
+          stepOl.append(li);
+        });
+        body.append(pSum, ingH, ingUl, stepH, stepOl);
+        if (sub.chefTip) {
+          const tipP = document.createElement("p");
+          tipP.textContent = `Chef Tip: ${sub.chefTip}`;
+          body.append(tipP);
+        }
+        details.append(body);
+
+        card.append(head, details);
+        pendingSubmissionsList.append(card);
+      });
+    } catch (err) {
+      console.warn("Could not load pending submissions:", err);
+    }
+  }
+
   onAuthStateChanged(auth, async (user) => {
     if (user) {
       loginSection.classList.add("hidden");
@@ -264,7 +414,7 @@ if (!window.isFirebaseConfigured || !window.isFirebaseConfigured()) {
       if (!document.getElementById("rDate").value) {
         document.getElementById("rDate").value = todayLabel();
       }
-      await refreshList();
+      await Promise.all([refreshList(), refreshSubmissions()]);
     } else {
       dashboardSection.classList.add("hidden");
       logoutBtn.classList.add("hidden");

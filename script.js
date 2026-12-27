@@ -151,6 +151,13 @@ function buildRecipeCard(recipe, fallbackIdx = 0) {
 
   const day = el("span", "recipe-day", recipe.dayLabel || "");
   const title = el("h3", "", recipe.title);
+  const chefCredit = recipe.chefName
+    ? el(
+        "div",
+        "chef-credit-pill",
+        `By ${recipe.chefName}${recipe.chefDesignation ? ` • ${recipe.chefDesignation}` : ""}`
+      )
+    : null;
   const summary = el("p", "", recipe.summary);
 
   const meta = el("div", "recipe-meta-line");
@@ -163,7 +170,9 @@ function buildRecipeCard(recipe, fallbackIdx = 0) {
   readBtn.href = `recipe.html?id=${encodeURIComponent(recipe.id)}`;
   readBtn.addEventListener("click", (e) => e.stopPropagation());
 
-  info.append(top, day, title, summary, meta, readBtn);
+  info.append(top, day, title);
+  if (chefCredit) info.append(chefCredit);
+  info.append(summary, meta, readBtn);
   card.append(thumb, info);
   card.addEventListener("click", () => {
     window.location.href = `recipe.html?id=${encodeURIComponent(recipe.id)}`;
@@ -480,6 +489,13 @@ function renderAllRecipes(query = "") {
     );
 
     const title = el("h3", "", recipe.title);
+    const chefCredit = recipe.chefName
+      ? el(
+          "div",
+          "chef-credit-pill",
+          `By ${recipe.chefName}${recipe.chefDesignation ? ` • ${recipe.chefDesignation}` : ""}`
+        )
+      : null;
     const snippet = recipe.summary ? el("p", "all-recipe-summary", recipe.summary) : null;
     const meta = el(
       "div",
@@ -488,6 +504,7 @@ function renderAllRecipes(query = "") {
     );
 
     main.append(badges, title);
+    if (chefCredit) main.append(chefCredit);
     if (snippet) main.append(snippet);
     main.append(meta);
 

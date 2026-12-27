@@ -207,7 +207,18 @@ function renderRecipePage(allRecipes) {
   );
   const title = el("h1", "recipe-page-title", recipe.title);
   const summary = el("p", "recipe-page-summary", recipe.summary);
-  heroContent.append(badges, title, summary);
+  heroContent.append(badges, title);
+  if (recipe.chefName) {
+    const credit = el(
+      "div",
+      "recipe-hero-chef",
+      `Contributed by ${recipe.chefName}${recipe.chefDesignation ? ` • ${recipe.chefDesignation}` : ""}${
+        recipe.chefCity ? ` (${recipe.chefCity})` : ""
+      }`
+    );
+    heroContent.append(credit);
+  }
+  heroContent.append(summary);
 
   // Main Recipe Card
   const stats = el("div", "modal-stats recipe-page-stats");

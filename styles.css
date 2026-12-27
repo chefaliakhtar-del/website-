@@ -368,6 +368,172 @@ a {
   border-top-color: rgba(255, 255, 255, 0.22);
 }
 
+/* Gorgeous Restaurant Secrets Hero Styling */
+.hero-secret-badge {
+  background: linear-gradient(135deg, rgba(249, 130, 10, 0.28), rgba(255, 194, 28, 0.24)) !important;
+  color: #ffd97d !important;
+  border: 1px solid rgba(255, 194, 28, 0.5) !important;
+  box-shadow: 0 8px 24px -10px rgba(255, 194, 28, 0.55);
+}
+
+.hero-secret-title .gold-accent {
+  background: linear-gradient(135deg, #ffd97d 0%, #ffb703 50%, #fb8500 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero-secret-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0 0 1.5rem;
+}
+
+.secret-pill {
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.32rem 0.78rem;
+  border-radius: 999px;
+  background: rgba(18, 12, 9, 0.62);
+  color: #ffe8b3;
+  border: 1px solid rgba(255, 194, 28, 0.35);
+  backdrop-filter: blur(6px);
+}
+
+.nav-chef-link {
+  color: #ffc21c !important;
+  font-weight: 700;
+}
+
+/* Chef Credit & Submission Portal Styles */
+.chef-credit-pill {
+  display: inline-block;
+  width: fit-content;
+  margin: 0.15rem 0 0.35rem;
+  padding: 0.16rem 0.55rem;
+  border-radius: 6px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  background: rgba(245, 158, 11, 0.14);
+  color: #b45309;
+  border: 1px solid rgba(245, 158, 11, 0.32);
+}
+
+[data-theme="dark"] .chef-credit-pill {
+  color: #ffd38c;
+}
+
+.recipe-hero-chef {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0 0 0.75rem;
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  background: rgba(255, 194, 28, 0.18);
+  color: #ffd97d;
+  border: 1px solid rgba(255, 194, 28, 0.4);
+}
+
+.chef-auth-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+  margin-bottom: 1.15rem;
+}
+
+.chef-auth-tab {
+  padding: 0.62rem 0.85rem;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg-alt);
+  color: var(--text-muted);
+  font-weight: 700;
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+
+.chef-auth-tab.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+
+.sub-status-pill {
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.sub-status-pill.pending {
+  background: rgba(245, 158, 11, 0.18);
+  color: #b45309;
+  border: 1px solid rgba(245, 158, 11, 0.4);
+}
+
+.sub-status-pill.approved {
+  background: rgba(21, 128, 61, 0.16);
+  color: #15803d;
+  border: 1px solid rgba(21, 128, 61, 0.35);
+}
+
+.sub-status-pill.rejected {
+  background: rgba(153, 27, 27, 0.15);
+  color: #991b1b;
+  border: 1px solid rgba(153, 27, 27, 0.35);
+}
+
+.pending-sub-card {
+  padding: 1rem 1.15rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  border-left: 4px solid #f59e0b;
+  background: var(--bg-alt);
+  display: grid;
+  gap: 0.65rem;
+}
+
+.pending-sub-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.pending-chef-meta {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  margin-top: 0.2rem;
+}
+
+.pending-sub-details summary {
+  cursor: pointer;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.pending-sub-body {
+  margin-top: 0.65rem;
+  padding-top: 0.65rem;
+  border-top: 1px dashed var(--border);
+  font-size: 0.86rem;
+  display: grid;
+  gap: 0.45rem;
+}
+
+.pending-sub-body ul,
+.pending-sub-body ol {
+  margin: 0.2rem 0 0.4rem;
+  padding-left: 1.25rem;
+}
+
 .hero .metric span {
   color: rgba(255, 248, 238, 0.78);
 }
@@ -1880,12 +2046,19 @@ h1 {
 }
 
 .chef-tip-box {
-  background: var(--primary-soft);
-  border-left: 4px solid var(--primary);
-  border-radius: 8px;
-  padding: 0.85rem 1rem;
-  margin-bottom: 1.25rem;
-  font-size: 0.92rem;
+  background: linear-gradient(135deg, #1b120c, #2b1b11);
+  color: #fff6e5;
+  border: 1px solid rgba(255, 194, 28, 0.42);
+  border-left: 5px solid #ffc21c;
+  border-radius: 12px;
+  padding: 1.05rem 1.25rem;
+  margin-bottom: 1.35rem;
+  font-size: 0.94rem;
+  box-shadow: 0 14px 32px -18px rgba(0, 0, 0, 0.55);
+}
+
+.chef-tip-box strong {
+  color: #ffc21c;
 }
 
 @media (max-width: 540px) {
