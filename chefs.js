@@ -63,7 +63,7 @@ function renderMembers(query = "") {
   const filtered = !q
     ? allMembers
     : allMembers.filter((m) =>
-        [m.name, m.designation, m.city, m.specialty, m.phone]
+        [m.name, m.designation, m.city, m.specialty]
           .join(" ")
           .toLowerCase()
           .includes(q)
@@ -103,15 +103,6 @@ function renderMembers(query = "") {
     }
     if (m.city) {
       details.append(el("p", "", `Kitchen / City: ${m.city}`));
-    }
-    if (m.phone) {
-      const phoneP = el("p");
-      phoneP.append("Contact: ");
-      const a = el("a", "", m.phone);
-      a.href = `tel:${m.phone.replace(/\s+/g, "")}`;
-      a.style.textDecoration = "underline";
-      phoneP.append(a);
-      details.append(phoneP);
     }
     const recipeTotal = publishedByChef.get((m.name || "").toLowerCase()) || 0;
     details.append(

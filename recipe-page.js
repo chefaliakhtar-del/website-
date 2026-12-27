@@ -235,7 +235,7 @@ function renderRecipePage(allRecipes) {
 
   const layout = el("div", "recipe-detail-grid");
 
-  // Ingredients with interactive checkboxes
+  // Ingredients with interactive checkboxes & Serving Scaler (0.5x, 1x, 2x, 3x)
   const ingSec = el("div", "recipe-detail-box recipe-ing-panel");
   const ingHead = el("div", "detail-box-head");
   ingHead.append(
@@ -243,18 +243,70 @@ function renderRecipePage(allRecipes) {
     el("span", "detail-count-pill", `${recipe.ingredients.length} Items`)
   );
   ingSec.append(ingHead);
-  ingSec.append(el("p", "ing-hint", "Tap items to tick them off as you cook."));
+
+  const scalerWrap = el("div", "serving-scaler");
+  scalerWrap.append(el("span", "scaler-label", "Scale:"));
+  let activeScale = 1;
   const ingList = el("ul", "ing-check-list");
-  recipe.ingredients.forEach((item, i) => {
-    const li = el("li");
-    const label = el("label", "ing-check-label");
-    const cb = document.createElement("input");
-    cb.type = "checkbox";
-    cb.id = `ing-${i}`;
-    label.append(cb, el("span", "", item));
-    li.append(label);
-    ingList.append(li);
+
+  function scaleNumberToken(token, factor) {
+    if (factor === 1) return token;
+    let num = 0;
+    if (token.includes("/")) {
+      const [a, b] = token.split("/").map(Number);
+      if (!b) return token;
+      num = a / b;
+    } else {
+      num = Number(token);
+    }
+    if (Number.isNaN(num) || num <= 0) return token;
+    const scaled = Math.round(num * factor * 100) / 100;
+    return Number.isInteger(scaled) ? String(scaled) : String(scaled).replace(/\.0+$/, "");
+  }
+
+  function formatIngredientForScale(rawText, factor) {
+    if (factor === 1) return rawText;
+    return rawText.replace(/^(\d+\/\d+|\d+(?:\.\d+)?)/, (m) => scaleNumberToken(m, factor));
+  }
+
+  function renderIngredientItems(factor) {
+    const prevChecked = new Set(
+      Array.from(ingList.querySelectorAll("input:checked")).map((cb) => cb.id)
+    );
+    ingList.replaceChildren();
+    recipe.ingredients.forEach((item, i) => {
+      const li = el("li");
+      const label = el("label", "ing-check-label");
+      const cb = document.createElement("input");
+      cb.type = "checkbox";
+      cb.id = `ing-${i}`;
+      cb.checked = prevChecked.has(cb.id);
+      label.append(cb, el("span", "", formatIngredientForScale(item, factor)));
+      li.append(label);
+      ingList.append(li);
+    });
+  }
+
+  [
+    [0.5, "½×"],
+    [1, "1×"],
+    [2, "2×"],
+    [3, "3×"],
+  ].forEach(([val, lbl]) => {
+    const sBtn = el("button", val === 1 ? "scaler-btn active" : "scaler-btn", lbl);
+    sBtn.type = "button";
+    sBtn.addEventListener("click", () => {
+      activeScale = val;
+      scalerWrap.querySelectorAll(".scaler-btn").forEach((b) => b.classList.remove("active"));
+      sBtn.classList.add("active");
+      renderIngredientItems(activeScale);
+    });
+    scalerWrap.append(sBtn);
   });
+
+  ingSec.append(scalerWrap);
+  ingSec.append(el("p", "ing-hint", "Tap items to tick them off as you cook."));
+  renderIngredientItems(1);
   ingSec.append(ingList);
 
   // Method Steps as interactive step cards

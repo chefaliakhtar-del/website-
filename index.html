@@ -36,6 +36,7 @@
           <a href="#recipes">Recipes</a>
           <a href="#all-recipes">All Recipes</a>
           <a href="chefs.html">Chefs</a>
+          <a href="#consulting">Consulting</a>
           <a href="#request">Request</a>
           <a href="chef-submit.html" class="nav-chef-link">Chef Submit</a>
         </nav>
@@ -317,6 +318,76 @@
             Send Recipe Request on WhatsApp
           </button>
           <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+    <section class="section consulting-section" id="consulting">
+      <div class="container contact-grid">
+        <div class="contact-info reveal">
+          <span class="eyebrow">Restaurant &amp; Kitchen Consulting</span>
+          <h2>Starting A New Restaurant Or Upgrading Your Kitchen?</h2>
+          <p>
+            Work directly with <strong>Chef Ali Akhtar</strong> to design profitable menus, control food costing,
+            plan commercial kitchen setups, and train your culinary team for consistent restaurant-grade quality.
+          </p>
+
+          <div class="consulting-pillars">
+            <div class="consulting-pillar">
+              <strong>01. Kitchen Setup &amp; Workflow</strong>
+              <span>Smart station layout, equipment planning, and smooth service flow for new &amp; existing restaurants.</span>
+            </div>
+            <div class="consulting-pillar">
+              <strong>02. Menu Engineering &amp; Food Costing</strong>
+              <span>Exact recipe costing, portion control, waste reduction, and high-margin signature dish planning.</span>
+            </div>
+            <div class="consulting-pillar">
+              <strong>03. New Restaurant Launch &amp; Chef Training</strong>
+              <span>SOP creation, staff training, standard gravy bases, and taste consistency from day one.</span>
+            </div>
+          </div>
+        </div>
+
+        <form class="contact-form consulting-form reveal" id="consultingForm" novalidate>
+          <h3>Book A Restaurant Consultation</h3>
+          <div class="form-row">
+            <div class="field">
+              <label for="conName">Your Name *</label>
+              <input type="text" id="conName" placeholder="Your full name" required />
+              <small class="error-msg" id="conNameError"></small>
+            </div>
+            <div class="field">
+              <label for="conBusiness">Restaurant / Brand Name</label>
+              <input type="text" id="conBusiness" placeholder="e.g. New Startup / Spice House" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="field">
+              <label for="conCity">City *</label>
+              <input type="text" id="conCity" placeholder="e.g. Bengaluru, Mumbai, Delhi" required />
+              <small class="error-msg" id="conCityError"></small>
+            </div>
+            <div class="field">
+              <label for="conService">Service Needed</label>
+              <select id="conService">
+                <option value="Starting a New Restaurant">Starting a New Restaurant</option>
+                <option value="Food Costing & Menu Engineering">Food Costing &amp; Menu Engineering</option>
+                <option value="Kitchen Setup & Workflow Design">Kitchen Setup &amp; Workflow Design</option>
+                <option value="Chef Training & Recipe SOPs">Chef Training &amp; Recipe SOPs</option>
+                <option value="Full Restaurant Consulting">Full Restaurant Consulting</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="conMessage">Project Details *</label>
+            <textarea id="conMessage" rows="3" placeholder="Tell us about your kitchen size, cuisine, or food costing goals..." required></textarea>
+            <small class="error-msg" id="conMsgError"></small>
+          </div>
+
+          <button type="submit" class="btn btn-gold full-width">Contact Chef For Consulting on WhatsApp</button>
+          <p class="form-status" id="conStatus" role="status" aria-live="polite"></p>
         </form>
       </div>
     </section>

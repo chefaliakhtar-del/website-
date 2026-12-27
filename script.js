@@ -621,3 +621,69 @@ requestForm?.addEventListener("submit", (event) => {
   formStatus.append(`Opening WhatsApp for ${name}... If it didn't open, `, fallbackLink, ".");
   formStatus.classList.add("success");
 });
+
+// Restaurant & Kitchen Consulting WhatsApp Form
+const consultingForm = document.getElementById("consultingForm");
+const conName = document.getElementById("conName");
+const conBusiness = document.getElementById("conBusiness");
+const conCity = document.getElementById("conCity");
+const conService = document.getElementById("conService");
+const conMessage = document.getElementById("conMessage");
+const conNameError = document.getElementById("conNameError");
+const conCityError = document.getElementById("conCityError");
+const conMsgError = document.getElementById("conMsgError");
+const conStatus = document.getElementById("conStatus");
+
+consultingForm?.addEventListener("submit", (event) => {
+  event.preventDefault();
+
+  let valid = true;
+  conNameError.textContent = "";
+  conCityError.textContent = "";
+  conMsgError.textContent = "";
+  conStatus.textContent = "";
+  conStatus.className = "form-status";
+
+  const name = conName.value.trim();
+  const business = conBusiness.value.trim();
+  const city = conCity.value.trim();
+  const service = conService.value;
+  const message = conMessage.value.trim();
+
+  if (name.length < 2) {
+    conNameError.textContent = "Please enter your name.";
+    valid = false;
+  }
+  if (city.length < 2) {
+    conCityError.textContent = "Please enter your city.";
+    valid = false;
+  }
+  if (message.length < 8) {
+    conMsgError.textContent = "Please share brief details about your project.";
+    valid = false;
+  }
+
+  if (!valid) return;
+
+  const lines = [
+    "Hello Chef Ali Akhtar! I am interested in Restaurant / Kitchen Consulting.",
+    `Name: ${name}`,
+    business ? `Restaurant / Business: ${business}` : null,
+    `City: ${city}`,
+    `Service: ${service}`,
+    `Details: ${message}`,
+  ].filter(Boolean);
+
+  const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`;
+  window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+
+  const fallbackLink = document.createElement("a");
+  fallbackLink.href = whatsappUrl;
+  fallbackLink.target = "_blank";
+  fallbackLink.rel = "noopener noreferrer";
+  fallbackLink.style.textDecoration = "underline";
+  fallbackLink.textContent = "tap here to message on WhatsApp";
+
+  conStatus.append(`Opening WhatsApp for ${name}... If it didn't open, `, fallbackLink, ".");
+  conStatus.classList.add("success");
+});
