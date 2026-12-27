@@ -35,7 +35,8 @@ service cloud.firestore {
       allow write: if request.auth != null && request.auth.token.email == "chef.aliakhtar@gmail.com";
     }
     match /chefs/{uid} {
-      allow read, write: if request.auth != null && request.auth.uid == uid;
+      allow read: if true;
+      allow write: if request.auth != null && (request.auth.uid == uid || request.auth.token.email == "chef.aliakhtar@gmail.com");
     }
     match /recipe_submissions/{subId} {
       allow create: if request.auth != null && request.resource.data.chefUid == request.auth.uid;

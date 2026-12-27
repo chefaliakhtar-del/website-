@@ -36,6 +36,7 @@
               <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
             </svg>
           </button>
+          <a href="chefs.html" class="btn btn-ghost btn-sm">Chef Members</a>
           <a href="index.html" class="btn btn-gold btn-sm">Back to Website</a>
           <button id="chefLogoutBtn" type="button" class="btn btn-ghost btn-sm admin-logout-btn hidden">Logout</button>
         </div>
@@ -71,8 +72,18 @@
               <input type="text" id="suDesignation" placeholder="e.g. Executive Chef, Sous Chef, Home Chef" required />
             </div>
             <div class="field">
+              <label for="suPhone">Contact / WhatsApp Number *</label>
+              <input type="tel" id="suPhone" placeholder="+91 98765 43210" required />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="field">
               <label for="suCity">City / Kitchen (Optional)</label>
               <input type="text" id="suCity" placeholder="e.g. Mumbai / Taj Kitchen" />
+            </div>
+            <div class="field">
+              <label for="suSpecialty">Specialty (Optional)</label>
+              <input type="text" id="suSpecialty" placeholder="e.g. Mughlai, South Indian, Tandoor" />
             </div>
           </div>
           <div class="field">
@@ -128,9 +139,15 @@
                 </div>
               </div>
 
-              <div class="field">
-                <label for="cChefCity">Kitchen / City (Optional)</label>
-                <input type="text" id="cChefCity" placeholder="e.g. Bengaluru" />
+              <div class="form-row">
+                <div class="field">
+                  <label for="cChefPhone">Contact / WhatsApp Number *</label>
+                  <input type="tel" id="cChefPhone" placeholder="+91 98765 43210" required />
+                </div>
+                <div class="field">
+                  <label for="cChefCity">Kitchen / City (Optional)</label>
+                  <input type="text" id="cChefCity" placeholder="e.g. Bengaluru" />
+                </div>
               </div>
 
               <div class="field">

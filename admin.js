@@ -292,7 +292,7 @@ if (!window.isFirebaseConfigured || !window.isFirebaseConfigured()) {
         chefMeta.className = "pending-chef-meta";
         chefMeta.textContent = `By ${sub.chefName || "Chef"} • ${sub.chefDesignation || "Chef"}${
           sub.chefCity ? ` (${sub.chefCity})` : ""
-        } • ${sub.categoryLabel || sub.category} • ${sub.dietLabel || sub.diet}`;
+        }${sub.chefPhone ? ` • 📞 ${sub.chefPhone}` : ""} • ${sub.categoryLabel || sub.category} • ${sub.dietLabel || sub.diet}`;
         info.append(title, chefMeta);
 
         const btns = document.createElement("div");

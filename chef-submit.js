@@ -124,6 +124,7 @@ if (window.isFirebaseConfigured && window.isFirebaseConfigured()) {
         const p = snap.data();
         document.getElementById("cChefName").value = p.name || "";
         document.getElementById("cChefDesignation").value = p.designation || "";
+        document.getElementById("cChefPhone").value = p.phone || "";
         document.getElementById("cChefCity").value = p.city || "";
         chefWelcomeTitle.textContent = `Welcome, ${p.name || "Chef"}!`;
         chefProfileSubtitle.textContent = `${p.designation || "Chef"}${p.city ? ` • ${p.city}` : ""} — Submit your recipe for review.`;
@@ -206,12 +207,14 @@ if (window.isFirebaseConfigured && window.isFirebaseConfigured()) {
     e.preventDefault();
     const name = document.getElementById("suName").value.trim();
     const designation = document.getElementById("suDesignation").value.trim();
+    const phone = document.getElementById("suPhone").value.trim();
     const city = document.getElementById("suCity").value.trim();
+    const specialty = document.getElementById("suSpecialty").value.trim();
     const email = document.getElementById("suEmail").value.trim();
     const password = document.getElementById("suPassword").value;
 
-    if (!name || !designation || !email || password.length < 6) {
-      setStatus(suStatus, "Please fill all required fields (password min 6 chars).", "error");
+    if (!name || !designation || phone.replace(/\D/g, "").length < 10 || !email || password.length < 6) {
+      setStatus(suStatus, "Please enter Name, Designation, valid 10-digit Contact Number, Email & Password (min 6 chars).", "error");
       return;
     }
 
@@ -222,8 +225,11 @@ if (window.isFirebaseConfigured && window.isFirebaseConfigured()) {
         uid: cred.user.uid,
         name,
         designation,
+        phone,
         city,
+        specialty,
         email,
+        joinedLabel: todayLabel(),
         createdAt: Date.now(),
       });
       setStatus(suStatus, "");
@@ -251,6 +257,7 @@ if (window.isFirebaseConfigured && window.isFirebaseConfigured()) {
 
     const chefName = document.getElementById("cChefName").value.trim();
     const chefDesignation = document.getElementById("cChefDesignation").value.trim();
+    const chefPhone = document.getElementById("cChefPhone").value.trim();
     const chefCity = document.getElementById("cChefCity").value.trim();
     const title = document.getElementById("cTitle").value.trim();
     const category = document.getElementById("cCategory").value;
@@ -274,8 +281,8 @@ if (window.isFirebaseConfigured && window.isFirebaseConfigured()) {
       .filter(Boolean);
     const chefTip = document.getElementById("cTip").value.trim();
 
-    if (!chefName || !chefDesignation || !title || !summary || ingredients.length === 0 || steps.length === 0) {
-      setStatus(cStatus, "Please fill all required recipe & chef fields.", "error");
+    if (!chefName || !chefDesignation || chefPhone.replace(/\D/g, "").length < 10 || !title || !summary || ingredients.length === 0 || steps.length === 0) {
+      setStatus(cStatus, "Please fill all required recipe, chef & valid contact number fields.", "error");
       return;
     }
 
@@ -288,6 +295,7 @@ if (window.isFirebaseConfigured && window.isFirebaseConfigured()) {
         uid: currentUser.uid,
         name: chefName,
         designation: chefDesignation,
+        phone: chefPhone,
         city: chefCity,
         email: currentUser.email || "",
         updatedAt: Date.now(),
@@ -301,6 +309,7 @@ if (window.isFirebaseConfigured && window.isFirebaseConfigured()) {
         chefEmail: currentUser.email || "",
         chefName,
         chefDesignation,
+        chefPhone,
         chefCity,
         title,
         category,
@@ -324,6 +333,7 @@ if (window.isFirebaseConfigured && window.isFirebaseConfigured()) {
       chefRecipeForm.reset();
       document.getElementById("cChefName").value = chefName;
       document.getElementById("cChefDesignation").value = chefDesignation;
+      document.getElementById("cChefPhone").value = chefPhone;
       document.getElementById("cChefCity").value = chefCity;
 
       setStatus(
