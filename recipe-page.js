@@ -183,6 +183,47 @@ function renderRecipePage(allRecipes) {
 
   document.title = `${recipe.title} — CURRYS 'N' CHUTNEY`;
 
+  const metaDesc = document.querySelector('meta[name="description"]');
+  if (metaDesc && recipe.summary) {
+    metaDesc.setAttribute("content", `${recipe.title} recipe (${recipe.categoryLabel || recipe.category}): ${recipe.summary}`);
+  }
+  const ogTitle = document.querySelector('meta[property="og:title"]');
+  if (ogTitle) ogTitle.setAttribute("content", `${recipe.title} — CURRYS 'N' CHUTNEY`);
+  const ogDesc = document.querySelector('meta[property="og:description"]');
+  if (ogDesc && recipe.summary) ogDesc.setAttribute("content", recipe.summary);
+
+  const toIsoDuration = (txt) => {
+    const mins = parseInt(String(txt || "").replace(/\D+/g, ""), 10);
+    return Number.isFinite(mins) && mins > 0 ? `PT${mins}M` : undefined;
+  };
+  let ldEl = document.getElementById("recipeSchemaLd");
+  if (!ldEl) {
+    ldEl = document.createElement("script");
+    ldEl.type = "application/ld+json";
+    ldEl.id = "recipeSchemaLd";
+    document.head.append(ldEl);
+  }
+  ldEl.textContent = JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "Recipe",
+    name: recipe.title,
+    description: recipe.summary || "",
+    author: {
+      "@type": "Person",
+      name: recipe.chefName || "Chef Ali Akhtar",
+    },
+    recipeCategory: recipe.categoryLabel || recipe.category,
+    recipeYield: recipe.servings || "4",
+    prepTime: toIsoDuration(recipe.prepTime),
+    cookTime: toIsoDuration(recipe.cookTime),
+    recipeIngredient: recipe.ingredients || [],
+    recipeInstructions: (recipe.steps || []).map((s, idx) => ({
+      "@type": "HowToStep",
+      position: idx + 1,
+      text: s,
+    })),
+  });
+
   const shareText = [
     `*${recipe.title}* — CURRYS 'N' CHUTNEY`,
     recipe.dayLabel || "",
