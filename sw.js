@@ -1,4 +1,4 @@
-const CACHE_NAME = "cnc-app-v16";
+const CACHE_NAME = "cnc-app-v17";
 const SHELL_ASSETS = [
   "/",
   "/index.html",
@@ -21,6 +21,8 @@ const SHELL_ASSETS = [
   "/images/bg-tandoor.jpg",
   "/images/recipe-curry-bg.jpg",
   "/images/recipe-south-indian-bg.jpg",
+  "/images/hero-biryani.jpg",
+  "/images/hero-chai-sweets.jpg",
 ];
 
 self.addEventListener("install", (event) => {

@@ -495,6 +495,172 @@ a {
   font-weight: 700;
 }
 
+/* Highlighted Consulting & Chef Submit Pills + Buttons */
+.nav-pill-consulting,
+.nav-pill-chef {
+  padding: 0.34rem 0.78rem !important;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  transition: transform 0.15s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.nav-pill-consulting {
+  background: rgba(16, 185, 129, 0.16);
+  color: #6ee7b7 !important;
+  border: 1px solid rgba(110, 231, 183, 0.45);
+}
+
+.nav-pill-consulting:hover {
+  background: #10b981;
+  color: #06281e !important;
+  transform: translateY(-1px);
+}
+
+.nav-pill-chef {
+  background: rgba(255, 194, 28, 0.18);
+  color: #ffd97d !important;
+  border: 1px solid rgba(255, 194, 28, 0.52);
+}
+
+.nav-pill-chef:hover {
+  background: #ffc21c;
+  color: #140d06 !important;
+  transform: translateY(-1px);
+}
+
+.btn-consult-glow {
+  background: linear-gradient(135deg, #065f46, #10b981);
+  color: #fff;
+  border: 1px solid rgba(110, 231, 183, 0.55);
+  box-shadow: 0 10px 26px -10px rgba(16, 185, 129, 0.7);
+}
+
+.btn-consult-glow:hover {
+  background: linear-gradient(135deg, #047857, #34d399);
+  color: #042017;
+  transform: translateY(-1px);
+}
+
+.btn-chef-glow {
+  background: linear-gradient(135deg, #9a3412, #ea580c);
+  color: #fff;
+  border: 1px solid rgba(255, 194, 28, 0.6);
+  box-shadow: 0 10px 26px -10px rgba(234, 88, 12, 0.72);
+}
+
+.btn-chef-glow:hover {
+  background: linear-gradient(135deg, #c2410c, #f97316);
+  transform: translateY(-1px);
+}
+
+.highlight-cta-strip {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+
+.highlight-cta-card {
+  display: grid;
+  gap: 0.28rem;
+  padding: 0.95rem 1.15rem;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 194, 28, 0.28);
+  background: rgba(255, 255, 255, 0.05);
+  transition: transform 0.15s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.highlight-cta-card.consult {
+  border-left: 4px solid #10b981;
+}
+
+.highlight-cta-card.chef {
+  border-left: 4px solid #ffc21c;
+}
+
+.highlight-cta-card:hover {
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.1);
+  border-color: #ffc21c;
+}
+
+.highlight-cta-tag {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #ffd97d;
+}
+
+.highlight-cta-card.consult .highlight-cta-tag {
+  color: #6ee7b7;
+}
+
+.highlight-cta-card strong {
+  color: #fffaf3;
+  font-size: 0.95rem;
+}
+
+@media (max-width: 720px) {
+  .highlight-cta-strip {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Hero Restaurant Consultants Spotlight Banner */
+.hero-consult-spotlight {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: 1.35rem;
+  padding: 0.55rem 0.95rem;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(6, 95, 70, 0.72), rgba(16, 185, 129, 0.28));
+  border: 1px solid rgba(110, 231, 183, 0.6);
+  color: #ecfdf5;
+  font-size: 0.86rem;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 12px 28px -12px rgba(16, 185, 129, 0.6);
+  transition: transform 0.15s ease, border-color 0.2s ease;
+}
+
+.hero-consult-spotlight:hover {
+  transform: translateY(-2px);
+  border-color: #a7f3d0;
+}
+
+.spotlight-badge {
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.16rem 0.5rem;
+  border-radius: 999px;
+  background: #10b981;
+  color: #042017;
+}
+
+.spotlight-text strong {
+  color: #a7f3d0;
+}
+
+/* 3-Button Mobile Bottom Bar */
+.mobile-bar-three {
+  grid-template-columns: 1fr 1.25fr 1.1fr !important;
+}
+
+.mobile-bar-btn.consult-btn {
+  background: linear-gradient(135deg, #065f46, #10b981);
+  color: #fff;
+}
+
+.mobile-bar-btn.chef-btn {
+  background: linear-gradient(135deg, #f9820a, #ffc21c);
+  color: #140d06;
+}
+
 /* Chef Credit & Submission Portal Styles */
 .chef-credit-pill {
   display: inline-block;
@@ -2698,9 +2864,46 @@ h1 {
   border: 1px solid rgba(134, 239, 172, 0.38);
 }
 
+#request {
+  padding: 2.75rem 0;
+}
+
+#request .contact-grid {
+  gap: 2rem;
+}
+
 #request .contact-form {
   border-top: 4px solid #1ea952;
-  padding: 1.55rem;
+  border-radius: 14px;
+  padding: 1.25rem 1.35rem;
+  gap: 0.72rem;
+  max-width: 460px;
+  width: 100%;
+  margin-left: auto;
+}
+
+.request-form-title {
+  margin: 0 0 0.15rem;
+  font-size: 1.15rem;
+  color: var(--primary);
+}
+
+#request .field input,
+#request .field select,
+#request .field textarea {
+  padding: 0.56rem 0.78rem;
+  font-size: 0.9rem;
+}
+
+#request .error-msg {
+  min-height: 0;
+}
+
+@media (max-width: 900px) {
+  #request .contact-form {
+    max-width: none;
+    margin-left: 0;
+  }
 }
 
 .contact-details {
