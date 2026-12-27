@@ -687,3 +687,25 @@ consultingForm?.addEventListener("submit", (event) => {
   conStatus.append(`Opening WhatsApp for ${name}... If it didn't open, `, fallbackLink, ".");
   conStatus.classList.add("success");
 });
+
+// Hero 4-Clip Auto-Cycling Culinary Motion Reel
+const heroSlides = document.querySelectorAll("#heroReelBg .hero-reel-slide");
+const heroChips = document.querySelectorAll("#heroReelBar .reel-chip");
+if (heroSlides.length > 1) {
+  let currentSlide = 0;
+  const showHeroSlide = (idx) => {
+    currentSlide = idx % heroSlides.length;
+    heroSlides.forEach((s, i) => s.classList.toggle("active", i === currentSlide));
+    heroChips.forEach((c, i) => c.classList.toggle("active", i === currentSlide));
+  };
+
+  let reelTimer = setInterval(() => showHeroSlide(currentSlide + 1), 4500);
+
+  heroChips.forEach((chip, i) => {
+    chip.addEventListener("click", () => {
+      showHeroSlide(i);
+      clearInterval(reelTimer);
+      reelTimer = setInterval(() => showHeroSlide(currentSlide + 1), 4500);
+    });
+  });
+}

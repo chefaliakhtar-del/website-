@@ -36,7 +36,7 @@
           <a href="#recipes">Recipes</a>
           <a href="#all-recipes">All Recipes</a>
           <a href="chefs.html">Chefs</a>
-          <a href="#consulting">Consulting</a>
+          <a href="consulting.html">Consulting</a>
           <a href="#request">Request</a>
           <a href="chef-submit.html" class="nav-chef-link">Chef Submit</a>
         </nav>
@@ -68,6 +68,13 @@
 
   <main>
     <section class="hero">
+      <div class="hero-reel-bg" id="heroReelBg" aria-hidden="true">
+        <div class="hero-reel-slide active" style="background-image: url('images/hero-feast.jpg');"></div>
+        <div class="hero-reel-slide" style="background-image: url('images/recipe-curry-bg.jpg');"></div>
+        <div class="hero-reel-slide" style="background-image: url('images/bg-tandoor.jpg');"></div>
+        <div class="hero-reel-slide" style="background-image: url('images/recipe-south-indian-bg.jpg');"></div>
+      </div>
+      <div class="hero-reel-overlay" aria-hidden="true"></div>
       <div class="hero-glow" aria-hidden="true"></div>
       <div class="container hero-grid">
         <div class="hero-content reveal">
@@ -83,10 +90,18 @@
             <span class="secret-pill">Heirloom Spice Blends</span>
             <span class="secret-pill">Charcoal &amp; Dum Craft</span>
             <span class="secret-pill">Chef-Verified Ratios</span>
+            <a href="consulting.html" class="secret-pill secret-pill-link">Restaurant Consultants &rarr;</a>
           </div>
           <div class="hero-actions">
             <a href="#recipes" class="btn btn-gold">Explore Recipes</a>
+            <a href="consulting.html" class="btn btn-ghost">Restaurant Consultants</a>
             <a href="chef-submit.html" class="btn btn-ghost">Chef? Submit Recipe</a>
+          </div>
+          <div class="hero-reel-bar" id="heroReelBar" aria-label="Featured culinary scenes">
+            <button type="button" class="reel-chip active" data-slide="0">&#9654; 01 Feast</button>
+            <button type="button" class="reel-chip" data-slide="1">&#9654; 02 Curry Handi</button>
+            <button type="button" class="reel-chip" data-slide="2">&#9654; 03 Tandoor</button>
+            <button type="button" class="reel-chip" data-slide="3">&#9654; 04 South Indian</button>
           </div>
           <div class="hero-metrics">
             <div class="metric">

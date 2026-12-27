@@ -331,15 +331,104 @@ a {
   width: 100%;
 }
 
-/* Hero */
+/* Hero with 4-Clip Animated Culinary Reel */
 .hero {
   position: relative;
   overflow: hidden;
   padding: 5.5rem 0 4.75rem;
-  background:
-    linear-gradient(120deg, rgba(22, 14, 10, 0.84), rgba(34, 20, 12, 0.62)),
-    url("images/hero-feast.jpg") center / cover no-repeat;
+  background: #120c09;
   color: #fffaf3;
+}
+
+.hero-reel-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.hero-reel-slide {
+  position: absolute;
+  inset: 0;
+  background-position: center;
+  background-size: cover;
+  opacity: 0;
+  transform: scale(1) translate3d(0, 0, 0);
+  transition: opacity 1.1s ease-in-out;
+  will-change: transform, opacity;
+}
+
+.hero-reel-slide.active {
+  opacity: 1;
+  animation: heroKenBurns 9s ease-in-out infinite alternate;
+}
+
+@keyframes heroKenBurns {
+  0% {
+    transform: scale(1.02) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.12) translate3d(-1.5%, -1%, 0);
+  }
+}
+
+.hero-reel-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(120deg, rgba(16, 10, 7, 0.86), rgba(34, 20, 12, 0.62));
+}
+
+.hero-glow {
+  z-index: 1;
+}
+
+.hero-grid {
+  z-index: 2;
+}
+
+.hero-reel-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 1.5rem;
+}
+
+.reel-chip {
+  padding: 0.34rem 0.78rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 211, 140, 0.3);
+  background: rgba(12, 8, 6, 0.58);
+  color: rgba(255, 244, 224, 0.82);
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.reel-chip:hover {
+  border-color: #ffc21c;
+  color: #fff;
+}
+
+.reel-chip.active {
+  background: linear-gradient(135deg, #f9820a, #ffc21c);
+  border-color: transparent;
+  color: #140d06;
+}
+
+.secret-pill-link {
+  background: rgba(255, 194, 28, 0.22);
+  color: #ffd97d;
+  border-color: rgba(255, 194, 28, 0.55);
+  transition: transform 0.15s ease, background-color 0.2s ease;
+}
+
+.secret-pill-link:hover {
+  background: linear-gradient(135deg, #f9820a, #ffc21c);
+  color: #140d06;
+  transform: translateY(-1px);
 }
 
 .hero .eyebrow {
@@ -656,7 +745,50 @@ a {
   color: var(--primary);
 }
 
-/* Interactive Serving Scaler on Recipe Page */
+/* Consulting Info Page Grid */
+.consulting-info-section {
+  background: var(--bg-alt);
+}
+
+.two-col-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.consulting-info-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 4px solid #f59e0b;
+  border-radius: var(--radius);
+  padding: 1.6rem;
+  box-shadow: var(--shadow);
+  display: grid;
+  gap: 0.45rem;
+}
+
+.consulting-num {
+  font-family: var(--serif);
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--primary);
+  line-height: 1;
+}
+
+.consulting-info-card h3 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.consulting-info-card p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.94rem;
+}
+
+@media (max-width: 720px) {
+  .two-col-grid {
+    grid-template-columns: 1fr;
+  }
+}
 .serving-scaler {
   display: flex;
   flex-wrap: wrap;
