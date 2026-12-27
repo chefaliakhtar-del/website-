@@ -28,6 +28,8 @@ const adminRecipeList = document.getElementById("adminRecipeList");
 const adminRecipeCount = document.getElementById("adminRecipeCount");
 const pendingSubmissionsList = document.getElementById("pendingSubmissionsList");
 const pendingCount = document.getElementById("pendingCount");
+const adminChefsList = document.getElementById("adminChefsList");
+const adminChefCount = document.getElementById("adminChefCount");
 const installAppBtn = document.getElementById("installAppBtn");
 const bulkJsonInput = document.getElementById("bulkJsonInput");
 const bulkLoadFormBtn = document.getElementById("bulkLoadFormBtn");
@@ -406,6 +408,94 @@ if (!window.isFirebaseConfigured || !window.isFirebaseConfigured()) {
     }
   }
 
+  async function refreshChefs() {
+    if (!adminChefsList || !adminChefCount) return;
+    adminChefsList.replaceChildren();
+    try {
+      const q = query(collection(db, "chefs"), orderBy("createdAt", "desc"));
+      const snap = await getDocs(q);
+      adminChefCount.textContent = String(snap.size);
+
+      if (snap.empty) {
+        const empty = document.createElement("p");
+        empty.className = "admin-muted";
+        empty.textContent = "No signed-up chef members yet.";
+        adminChefsList.append(empty);
+        return;
+      }
+
+      snap.docs.forEach((docSnap) => {
+        const c = { ...docSnap.data(), uid: docSnap.id };
+        const row = document.createElement("div");
+        row.className = "admin-recipe-item";
+
+        const info = document.createElement("div");
+        const title = document.createElement("strong");
+        title.textContent = `${c.name || "Chef"} (${c.designation || "Chef"})`;
+        const meta = document.createElement("span");
+        meta.textContent = [
+          c.phone ? `📞 ${c.phone}` : "",
+          c.city || "",
+          c.specialty || "",
+          c.email || "",
+        ]
+          .filter(Boolean)
+          .join(" • ");
+        info.append(title, meta);
+
+        const btns = document.createElement("div");
+        btns.className = "admin-item-actions";
+
+        const editBtn = document.createElement("button");
+        editBtn.type = "button";
+        editBtn.className = "btn btn-primary btn-sm";
+        editBtn.textContent = "Edit";
+        editBtn.addEventListener("click", async () => {
+          const newName = prompt("Chef Name:", c.name || "");
+          if (newName === null) return;
+          const newDesignation = prompt("Designation:", c.designation || "");
+          if (newDesignation === null) return;
+          const newPhone = prompt("Contact Number:", c.phone || "");
+          if (newPhone === null) return;
+          const newCity = prompt("City / Kitchen:", c.city || "");
+          if (newCity === null) return;
+          const newSpecialty = prompt("Specialty:", c.specialty || "");
+          if (newSpecialty === null) return;
+
+          await setDoc(
+            doc(db, "chefs", c.uid),
+            {
+              name: newName.trim(),
+              designation: newDesignation.trim(),
+              phone: newPhone.trim(),
+              city: newCity.trim(),
+              specialty: newSpecialty.trim(),
+              updatedAt: Date.now(),
+            },
+            { merge: true }
+          );
+          await refreshChefs();
+        });
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "btn btn-danger btn-sm";
+        delBtn.textContent = "Delete";
+        delBtn.addEventListener("click", async () => {
+          if (!confirm(`Delete chef member "${c.name || c.email}" from Chef Members page?`)) return;
+          await deleteDoc(doc(db, "chefs", c.uid));
+          await refreshChefs();
+        });
+
+        btns.append(editBtn, delBtn);
+        row.append(info, btns);
+        adminChefsList.append(row);
+      });
+    } catch (err) {
+      console.warn("Could not load chef members:", err);
+    }
+  }
+
   onAuthStateChanged(auth, async (user) => {
     if (user) {
       loginSection.classList.add("hidden");
@@ -414,7 +504,7 @@ if (!window.isFirebaseConfigured || !window.isFirebaseConfigured()) {
       if (!document.getElementById("rDate").value) {
         document.getElementById("rDate").value = todayLabel();
       }
-      await Promise.all([refreshList(), refreshSubmissions()]);
+      await Promise.all([refreshList(), refreshSubmissions(), refreshChefs()]);
     } else {
       dashboardSection.classList.add("hidden");
       logoutBtn.classList.add("hidden");

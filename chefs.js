@@ -105,7 +105,13 @@ function renderMembers(query = "") {
       details.append(el("p", "", `Kitchen / City: ${m.city}`));
     }
     if (m.phone) {
-      details.append(el("p", "", `Contact: ${m.phone}`));
+      const phoneP = el("p");
+      phoneP.append("Contact: ");
+      const a = el("a", "", m.phone);
+      a.href = `tel:${m.phone.replace(/\s+/g, "")}`;
+      a.style.textDecoration = "underline";
+      phoneP.append(a);
+      details.append(phoneP);
     }
     const recipeTotal = publishedByChef.get((m.name || "").toLowerCase()) || 0;
     details.append(
