@@ -32,20 +32,20 @@ service cloud.firestore {
   match /databases/{database}/documents {
     match /recipes/{recipeId} {
       allow read: if true;
-      allow write: if request.auth != null && request.auth.token.email == "YOUR_ADMIN_EMAIL";
+      allow write: if request.auth != null && request.auth.token.email == "chef.aliakhtar@gmail.com";
     }
     match /chefs/{uid} {
       allow read, write: if request.auth != null && request.auth.uid == uid;
     }
     match /recipe_submissions/{subId} {
       allow create: if request.auth != null && request.resource.data.chefUid == request.auth.uid;
-      allow read: if request.auth != null && (resource.data.chefUid == request.auth.uid || request.auth.token.email == "YOUR_ADMIN_EMAIL");
-      allow update, delete: if request.auth != null && request.auth.token.email == "YOUR_ADMIN_EMAIL";
+      allow read: if request.auth != null && (resource.data.chefUid == request.auth.uid || request.auth.token.email == "chef.aliakhtar@gmail.com");
+      allow update, delete: if request.auth != null && request.auth.token.email == "chef.aliakhtar@gmail.com";
     }
   }
 }
 ```
-*(Important: `YOUR_ADMIN_EMAIL` ki jagah apna exact Firebase Admin login email likho — isse koi bhi chef sign up karke recipe submit kar sakta hai, par publish/approve sirf aap kar paoge!)*
+*(Admin email `chef.aliakhtar@gmail.com` set hai — isse koi bhi chef sign up karke recipe submit kar sakta hai, par publish/approve sirf aap kar paoge!)*
 
 ## Step 4: Admin Login Account Banao
 1. Left menu mein **Build → Authentication** → **Get started**.
