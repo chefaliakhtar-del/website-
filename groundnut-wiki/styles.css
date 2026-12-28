@@ -104,10 +104,19 @@ a:hover {
   opacity: 0.85;
 }
 
+.topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
 .topbar-search {
   display: flex;
   flex: 1;
   max-width: 440px;
+  margin: 0 auto;
+  justify-content: center;
 }
 
 .topbar-search input {

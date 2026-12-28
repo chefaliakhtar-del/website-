@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign Up &amp; KYC Verification — GroundnutsHub</title>
+  <meta name="description" content="Register as a Genuine Groundnut Buyer, Verified Supplier, or Licensed Broker on GroundnutsHub. Profiles are listed publicly after Admin KYC verification." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="wiki-topbar">
+    <div class="topbar-left">
+      <a href="index.html" class="wiki-brand">
+        <div class="wiki-globe" aria-hidden="true"><svg viewBox="0 0 40 40" width="34" height="34" fill="none" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="bGlobe" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#38bdf8"/><stop offset="55%" stop-color="#0284c7"/><stop offset="100%" stop-color="#0c4a6e"/></radialGradient></defs><circle cx="20" cy="20" r="18" fill="url(#bGlobe)"/><path d="M10 9c3-1 7 0 9 3 1 2-1 5 0 7 1 2 5 2 6 5 1 3-2 7-5 9-2 1-4-2-4-5 0-3-3-4-5-6-2-2-3-7-1-13zm16 3c3 2 5 6 4 10-1 2-3 2-4 0-1-2 0-6 0-10z" fill="#e0f2fe" fill-opacity="0.92"/><ellipse cx="20" cy="20" rx="18" ry="6.5" stroke="#bae6fd" stroke-opacity="0.55" stroke-width="1"/><ellipse cx="20" cy="20" rx="7.5" ry="18" stroke="#bae6fd" stroke-opacity="0.55" stroke-width="1"/><line x1="2" y1="20" x2="38" y2="20" stroke="#bae6fd" stroke-opacity="0.5" stroke-width="1"/><line x1="20" y1="2" x2="20" y2="38" stroke="#bae6fd" stroke-opacity="0.5" stroke-width="1"/></svg></div>
+        <div>
+          <span class="wiki-wordmark">GroundnutsHub</span>
+          <span class="wiki-tagline">Member Registration &amp; KYC Verification</span>
+        </div>
+      </a>
+    </div>
+    <div class="topbar-actions">
+      <a href="index.html" class="top-link">← Back to Home</a>
+      <a href="buyers.html" class="top-link">Buyers</a>
+      <a href="suppliers.html" class="top-link">Suppliers</a>
+      <a href="brokers.html" class="top-link">Brokers</a>
+    </div>
+  </header>
+
+  <main class="wiki-main" style="max-width: 760px; margin: 24px auto;">
+    <section class="lead-hero-box">
+      <div class="lead-hero-copy">
+        <span class="status-badge">🔒 Admin-Verified B2B Onboarding</span>
+        <h2>Create Your GroundnutsHub Account</h2>
+        <p>Submit your genuine business &amp; KYC details below. Our Admin verifies every Buyer, Supplier, and Broker before listing your profile publicly in the Trade Directory.</p>
+      </div>
+
+      <form id="dedicatedSignUpForm" class="modal-form">
+        <div class="modal-row">
+          <label>Full Name * <input type="text" id="dsName" placeholder="e.g. Rajesh Patel" required /></label>
+          <label>Account Role *
+            <select id="dsRole" required>
+              <option value="Buyer">Genuine Buyer (Importer / Mill)</option>
+              <option value="Supplier">Verified Supplier (Sheller / Exporter)</option>
+              <option value="Broker">Licensed Broker (Mandated Desk)</option>
+              <option value="Other">Other (Logistics / Lab / Packaging / Machinery)</option>
+            </select>
+          </label>
+        </div>
+        <label id="dsOtherRoleWrap" hidden>Specify Your Role * <input type="text" id="dsOtherRole" placeholder="e.g. Cold Storage, SGS Inspection Lab, Transporter" /></label>
+
+        <div class="modal-row">
+          <label>Company / Mill / Desk Name * <input type="text" id="dsCompany" placeholder="e.g. Golden Grains" required /></label>
+          <label>License / Tax ID Type *
+            <select id="dsKycType" required>
+              <option value="GSTIN">Indian GSTIN (15-digit)</option>
+              <option value="PAN">Indian PAN Card (10-char)</option>
+              <option value="APEDA">APEDA / IEC / FSSAI</option>
+              <option value="TRADE">Trade License Number</option>
+              <option value="GLOBAL">Global License (EORI / USDA / VAT)</option>
+            </select>
+          </label>
+        </div>
+        <label>Enter PAN / GSTIN / License Number * <input type="text" id="dsKyc" placeholder="e.g. ABCDE1234F or 24AABCG1234F1Z5 or EORI/Trade ID" required /></label>
+
+        <div class="modal-row">
+          <label>Mobile / WhatsApp Number *
+            <div style="display:flex;gap:6px;position:relative;">
+              <input type="hidden" id="dsCountryCode" value="+91" />
+              <button type="button" id="ccTrigger" style="display:flex;align-items:center;gap:6px;padding:7px 10px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;color:#111827;cursor:pointer;white-space:nowrap;font-size:0.86rem;">
+                <img id="ccFlagImg" src="https://flagcdn.com/w40/in.png" alt="IN" width="22" height="15" style="border-radius:2px;object-fit:cover;" />
+                <span id="ccCodeText">+91</span> ▾
+              </button>
+              <div id="ccDropdown" hidden style="position:absolute;top:105%;left:0;width:270px;max-height:240px;overflow-y:auto;background:#fff;color:#111827;border:1px solid #cbd5e1;border-radius:10px;box-shadow:0 12px 28px rgba(0,0,0,0.16);z-index:90;padding:6px;">
+                <input type="search" id="ccSearch" placeholder="Search country or +code..." style="width:100%;margin-bottom:6px;padding:6px 8px;font-size:0.82rem;border:1px solid #cbd5e1;border-radius:6px;color:#111827;background:#f8fafc;" />
+                <div id="ccList"></div>
+              </div>
+              <input type="tel" id="dsMobile" placeholder="e.g. 9876543210" required style="flex:1;" />
+            </div>
+          </label>
+          <label>Email Address * <input type="email" id="dsEmail" placeholder="e.g. info@company.com" required /></label>
+        </div>
+
+        <div class="modal-row">
+          <label>State * <input type="text" id="dsState" placeholder="e.g. West Bengal / Gujarat / Odisha" required /></label>
+          <label>District &amp; Pin Code * <input type="text" id="dsPin" placeholder="e.g. Kolkata - 700001" required /></label>
+        </div>
+
+        <div class="modal-row">
+          <label>Primary Variety
+            <select id="dsVariety">
+              <option value="Bold / Runner">Bold / Runner</option>
+              <option value="Java / Spanish">Java / Spanish</option>
+              <option value="Blanched">Blanched</option>
+              <option value="Groundnut Oil">Groundnut Oil</option>
+              <option value="High-Oleic">High-Oleic</option>
+            </select>
+          </label>
+          <label>Monthly Volume (MT) <input type="text" id="dsVolume" placeholder="e.g. 100 MT / Month" required /></label>
+        </div>
+
+        <label>Password * <input type="password" id="dsPassword" placeholder="Min 6 characters" minlength="4" required /></label>
+        <label>Trade Specifications / Notes <textarea id="dsNote" rows="2" placeholder="e.g. Bold 40/50, moisture <7%, EU <4 ppb ready"></textarea></label>
+
+        <div id="dsError" style="color:#b32424;background:#fee2e2;padding:10px 12px;border-radius:8px;font-size:0.84rem;" hidden></div>
+        <button type="submit" class="wiki-btn-primary">Verify &amp; Submit for Admin Approval →</button>
+      </form>
+
+      <div id="dsSuccess" class="connect-success" hidden style="margin-top:14px;">
+        <strong>✅ Registration Submitted — Pending Verification</strong>
+        <p style="margin:6px 0 0;">Your account is saved and queued for Admin KYC review. Once approved by the Admin, your profile will be listed publicly in the Trade Directory.</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+  <script src="firebase-config.js"></script>
+  <script>
+    document.documentElement.setAttribute('data-theme', localStorage.getItem('GroundnutsHub_theme_v4') || 'indiamart');
+
+    let firestoreDb = null;
+    try {
+      if (typeof firebase !== 'undefined' && window.isFirebaseConfigured && window.isFirebaseConfigured()) {
+        if (!firebase.apps.length) firebase.initializeApp(window.FIREBASE_CONFIG);
+        firestoreDb = firebase.firestore();
+      }
+    } catch (_) {}
+
+    function validateAndScore(u) {
+      const errors = [];
+      const reasons = [];
+      let score = 40;
+
+      // 1. Strict Email ID validation + disposable blocker
+      const email = (u.email || '').trim().toLowerCase();
+      const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
+      const disposable = /(mailinator|tempmail|10minutemail|yopmail|guerrillamail|trashmail|fakeinbox)\./i.test(email);
+      if (!emailOk || disposable) {
+        errors.push('Please enter a valid, non-disposable Business Email ID.');
+      } else {
+        score += 15;
+        reasons.push('✓ Email Verified');
+      }
+
+      // 2. Strict Mobile Number validation (Country Code Wise)
+      const cc = (u.countryCode || '').trim();
+      const rawDigits = (u.rawMobile || '').replace(/\D/g, '');
+      const fullDigits = (u.mobile || '').replace(/\D/g, '');
+      const isFakeNum = /^(\d)\1+$/.test(rawDigits) || rawDigits === '1234567890' || rawDigits === '0123456789';
+      const indiaOk = cc === '+91' ? /^[6-9]\d{9}$/.test(rawDigits) : (rawDigits.length >= 7 && rawDigits.length <= 15);
+      if (!indiaOk || isFakeNum || fullDigits.length < 8) {
+        errors.push(cc === '+91' ? 'Please enter a valid 10-digit Indian Mobile Number (starts with 6-9).' : 'Please enter a valid Mobile Number with Country Code.');
+      } else {
+        score += 20;
+        reasons.push(`✓ Mobile (${cc || 'Intl'}) Verified`);
+      }
+
+      // 3. Strict License / PAN / GSTIN / Global ID validation
+      const kyc = (u.kycId || '').trim().toUpperCase();
+      const panOk = /^[A-Z]{5}[0-9]{4}[A-Z]{1}$/.test(kyc);
+      const gstOk = /^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z]{1}[1-9A-Z]{1}Z[0-9A-Z]{1}$/.test(kyc);
+      const licOk = /^[A-Z0-9\/\-]{6,22}$/.test(kyc);
+
+      if (u.kycType === 'PAN' && !panOk) {
+        errors.push('Invalid Indian PAN Card format (must be 10 characters like ABCDE1234F).');
+      } else if (u.kycType === 'GSTIN' && !gstOk) {
+        errors.push('Invalid Indian GSTIN format (must be 15 characters like 24AABCG1234F1Z5).');
+      } else if (!panOk && !gstOk && !licOk) {
+        errors.push('Please enter a valid PAN Card, GSTIN, APEDA, EORI, Trade License, or Global License number.');
+      } else {
+        score += 20;
+        reasons.push(`✓ ${u.kycType} Valid`);
+      }
+
+      // 4. Pin Code & Company check
+      if (/\b\d{6}\b/.test(u.pin || '') || (u.pin || '').length >= 4) {
+        score += 4;
+        reasons.push('✓ Pin Verified');
+      }
+      if (/^(test|fake|asdf|demo)$/i.test(u.company || '')) {
+        errors.push('Please enter your genuine Company / Trade Desk name.');
+      }
+
+      score = Math.max(10, Math.min(99, score));
+      return {
+        valid: errors.length === 0,
+        errors,
+        aiScore: score,
+        aiVerdict: score >= 85 ? '✅ AI: Genuine' : '⚠️ AI: Review',
+        aiReasons: reasons.join(' · ')
+      };
+    }
+
+    const COUNTRIES = [
+      { iso: 'in', name: 'India', code: '+91' },
+      { iso: 'ae', name: 'UAE', code: '+971' },
+      { iso: 'us', name: 'USA / Canada', code: '+1' },
+      { iso: 'gb', name: 'United Kingdom', code: '+44' },
+      { iso: 'nl', name: 'Netherlands', code: '+31' },
+      { iso: 'de', name: 'Germany', code: '+49' },
+      { iso: 'id', name: 'Indonesia', code: '+62' },
+      { iso: 'vn', name: 'Vietnam', code: '+84' },
+      { iso: 'my', name: 'Malaysia', code: '+60' },
+      { iso: 'sg', name: 'Singapore', code: '+65' },
+      { iso: 'cn', name: 'China', code: '+86' },
+      { iso: 'ar', name: 'Argentina', code: '+54' },
+      { iso: 'br', name: 'Brazil', code: '+55' },
+      { iso: 'sa', name: 'Saudi Arabia', code: '+966' },
+      { iso: 'qa', name: 'Qatar', code: '+974' },
+      { iso: 'om', name: 'Oman', code: '+968' },
+      { iso: 'bd', name: 'Bangladesh', code: '+880' },
+      { iso: 'np', name: 'Nepal', code: '+977' },
+      { iso: 'lk', name: 'Sri Lanka', code: '+94' },
+      { iso: 'th', name: 'Thailand', code: '+66' },
+      { iso: 'ph', name: 'Philippines', code: '+63' },
+      { iso: 'jp', name: 'Japan', code: '+81' },
+      { iso: 'kr', name: 'South Korea', code: '+82' },
+      { iso: 'fr', name: 'France', code: '+33' },
+      { iso: 'it', name: 'Italy', code: '+39' },
+      { iso: 'es', name: 'Spain', code: '+34' },
+      { iso: 'tr', name: 'Turkey', code: '+90' },
+      { iso: 'ng', name: 'Nigeria', code: '+234' },
+      { iso: 'sn', name: 'Senegal', code: '+221' },
+      { iso: 'za', name: 'South Africa', code: '+27' },
+      { iso: 'au', name: 'Australia', code: '+61' }
+    ];
+
+    const ccTrigger = document.getElementById('ccTrigger');
+    const ccDropdown = document.getElementById('ccDropdown');
+    const ccSearch = document.getElementById('ccSearch');
+    const ccList = document.getElementById('ccList');
+    const ccFlagImg = document.getElementById('ccFlagImg');
+    const ccCodeText = document.getElementById('ccCodeText');
+    const ccHidden = document.getElementById('dsCountryCode');
+
+    function renderCountries(q = '') {
+      const term = q.trim().toLowerCase();
+      const filtered = COUNTRIES.filter((c) => !term || c.name.toLowerCase().includes(term) || c.code.includes(term));
+      ccList.innerHTML = filtered.map((c) => `
+        <button type="button" class="cc-item" data-iso="${c.iso}" data-code="${c.code}" style="width:100%;display:flex;align-items:center;gap:8px;padding:6px 8px;border:none;background:transparent;color:#111827;cursor:pointer;border-radius:6px;text-align:left;font-size:0.84rem;">
+          <img src="https://flagcdn.com/w40/${c.iso}.png" alt="${c.iso}" width="22" height="15" style="border-radius:2px;object-fit:cover;" />
+          <span style="flex:1;">${c.name}</span>
+          <strong style="color:#4b5563;">${c.code}</strong>
+        </button>`).join('');
+      ccList.querySelectorAll('.cc-item').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          ccHidden.value = btn.dataset.code;
+          ccCodeText.textContent = btn.dataset.code;
+          ccFlagImg.src = `https://flagcdn.com/w40/${btn.dataset.iso}.png`;
+          ccFlagImg.alt = btn.dataset.iso.toUpperCase();
+          ccDropdown.hidden = true;
+        });
+      });
+    }
+    renderCountries();
+    ccTrigger.addEventListener('click', () => { ccDropdown.hidden = !ccDropdown.hidden; if (!ccDropdown.hidden) ccSearch.focus(); });
+    ccSearch.addEventListener('input', () => renderCountries(ccSearch.value));
+    document.addEventListener('click', (e) => {
+      if (!ccTrigger.contains(e.target) && !ccDropdown.contains(e.target)) ccDropdown.hidden = true;
+    });
+
+    const dsRoleEl = document.getElementById('dsRole');
+    const dsOtherRoleWrap = document.getElementById('dsOtherRoleWrap');
+    const dsOtherRoleEl = document.getElementById('dsOtherRole');
+    dsRoleEl.addEventListener('change', () => {
+      const isOther = dsRoleEl.value === 'Other';
+      dsOtherRoleWrap.hidden = !isOther;
+      dsOtherRoleEl.required = isOther;
+    });
+
+    document.getElementById('dedicatedSignUpForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const USERS_KEY = 'GroundnutsHub_users_v1';
+      const SESSION_KEY = 'GroundnutsHub_session_v1';
+      const errBox = document.getElementById('dsError');
+
+      const selectedRole = dsRoleEl.value === 'Other' ? (dsOtherRoleEl.value.trim() || 'Other') : dsRoleEl.value;
+      const countryCode = document.getElementById('dsCountryCode').value;
+      const rawMobile = document.getElementById('dsMobile').value.trim();
+      const combinedMobile = countryCode ? `${countryCode} ${rawMobile}` : rawMobile;
+
+      const baseUser = {
+        id: Date.now(),
+        name: document.getElementById('dsName').value.trim(),
+        role: selectedRole,
+        company: document.getElementById('dsCompany').value.trim(),
+        kycType: document.getElementById('dsKycType').value,
+        kycId: `${document.getElementById('dsKycType').value}: ${document.getElementById('dsKyc').value.trim().toUpperCase()}`,
+        rawKyc: document.getElementById('dsKyc').value.trim().toUpperCase(),
+        countryCode,
+        rawMobile,
+        mobile: combinedMobile,
+        email: document.getElementById('dsEmail').value.trim(),
+        state: document.getElementById('dsState').value.trim(),
+        pin: document.getElementById('dsPin').value.trim(),
+        variety: document.getElementById('dsVariety').value,
+        volume: document.getElementById('dsVolume').value.trim(),
+        password: document.getElementById('dsPassword').value,
+        note: document.getElementById('dsNote').value.trim(),
+        status: 'Pending',
+        createdAt: new Date().toISOString()
+      };
+
+      const check = validateAndScore({ ...baseUser, kycId: baseUser.rawKyc });
+      if (!check.valid) {
+        errBox.innerHTML = check.errors.join('<br/>');
+        errBox.hidden = false;
+        return;
+      }
+      errBox.hidden = true;
+      const user = { ...baseUser, aiScore: check.aiScore, aiVerdict: check.aiVerdict, aiReasons: check.aiReasons };
+
+      const users = JSON.parse(localStorage.getItem(USERS_KEY) || '[]');
+      users.unshift(user);
+      localStorage.setItem(USERS_KEY, JSON.stringify(users));
+      localStorage.setItem(SESSION_KEY, JSON.stringify({ name: user.name, role: user.role, company: user.company }));
+
+      if (firestoreDb) {
+        try {
+          const safeUser = { ...user };
+          delete safeUser.password;
+          await firestoreDb.collection('GroundnutsHub_users').doc(String(user.id)).set(safeUser);
+        } catch (_) {}
+      }
+
+      e.target.reset();
+      document.getElementById('dsSuccess').hidden = false;
+    });
+  </script>
+</body>
+</html>

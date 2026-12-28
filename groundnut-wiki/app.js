@@ -281,8 +281,9 @@ async function saveToCloud(collection, data) {
 
 function loadLocalListings() {
   try {
+    const deleted = new Set(JSON.parse(localStorage.getItem('GroundnutsHub_deleted_ids_v1') || '[]'));
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY_LISTINGS) || 'null');
-    if (Array.isArray(saved) && saved.length > 0) return saved;
+    if (Array.isArray(saved) && saved.length > 0) return saved.filter((x) => !deleted.has(x.id));
   } catch (_) {}
   return [...INITIAL_LISTINGS];
 }
@@ -326,9 +327,10 @@ async function syncWithServer() {
     const data = await res.json();
     serverConnected = true;
     if (Array.isArray(data.listings) && data.listings.length > 0) {
+      const deleted = new Set(JSON.parse(localStorage.getItem('GroundnutsHub_deleted_ids_v1') || '[]'));
       const existingIds = new Set(listings.map((l) => l.id));
       data.listings.forEach((item) => {
-        if (!existingIds.has(item.id)) listings.unshift(item);
+        if (!existingIds.has(item.id) && !deleted.has(item.id)) listings.unshift(item);
       });
       saveLocal();
     }
@@ -658,8 +660,10 @@ document.getElementById('exportDataBtn').addEventListener('click', () => {
   const savedTheme = localStorage.getItem(THEME_KEY) || 'indiamart';
   document.documentElement.setAttribute('data-theme', savedTheme);
 
+  const leftBar = document.querySelector('.topbar-left');
   const actions = document.querySelector('.topbar-actions');
-  if (!actions) return;
+  const targetContainer = leftBar || actions;
+  if (!targetContainer) return;
 
   const select = document.createElement('select');
   select.id = 'themeSwitcher';
@@ -679,7 +683,7 @@ document.getElementById('exportDataBtn').addEventListener('click', () => {
     document.documentElement.setAttribute('data-theme', val);
     localStorage.setItem(THEME_KEY, val);
   });
-  actions.prepend(select);
+  targetContainer.appendChild(select);
 })();
 
 // Sign Up & Account Session across all pages
@@ -775,9 +779,8 @@ document.getElementById('exportDataBtn').addEventListener('click', () => {
       });
     } else {
       authWrap.innerHTML = `<button type="button" class="wiki-btn-sm" id="openLoginBtn">Log In</button>
-        <button type="button" class="wiki-link-btn" id="openSignUpBtn">Sign Up</button>`;
+        <a href="signup.html" class="wiki-link-btn" id="openSignUpBtn">Sign Up</a>`;
       document.getElementById('openLoginBtn').addEventListener('click', () => openAuth('signin'));
-      document.getElementById('openSignUpBtn').addEventListener('click', () => openAuth('signup'));
     }
   }
 
@@ -987,6 +990,43 @@ document.getElementById('exportDataBtn').addEventListener('click', () => {
     if (successEl) successEl.hidden = false;
   });
 })();
+
+function renderActivityFeed() {
+  const listEl = document.getElementById('activityFeedList');
+  const badgeEl = document.getElementById('activityCountBadge');
+  if (!listEl) return;
+
+  const events = [];
+  inquiries.slice(0, 4).forEach((inq) => {
+    events.push({
+      tag: 'Quote / Inquiry',
+      cls: 'Broker',
+      title: `${inq.sender} → ${inq.targetCompany || 'Verified Trader'}`,
+      detail: `Offer: ${inq.price} · Qty: ${inq.quantity}`,
+      time: inq.createdAt ? new Date(inq.createdAt).toLocaleString() : 'Recent'
+    });
+  });
+
+  listings.slice(0, 6).forEach((item) => {
+    events.push({
+      tag: item.role,
+      cls: item.role,
+      title: item.company,
+      detail: `${item.location} · ${item.variety} (${item.volume})`,
+      time: 'Verified Active'
+    });
+  });
+
+  if (badgeEl) badgeEl.textContent = `● ${events.length} Live Events`;
+  listEl.innerHTML = events.slice(0, 6).map((ev) => `
+    <div class="ai-match-card">
+      <span class="role-tag ${escapeHtml(ev.cls)}">${escapeHtml(ev.tag)}</span>
+      <small style="float:right;opacity:0.75;">${escapeHtml(ev.time)}</small>
+      <strong>${escapeHtml(ev.title)}</strong>
+      <small>${escapeHtml(ev.detail)}</small>
+    </div>`).join('');
+}
+renderActivityFeed();
 
 renderDirectory();
 syncWithServer();

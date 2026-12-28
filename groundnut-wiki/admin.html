@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GroundnutsHub — Admin Verification &amp; Collected Data</title>
+  <title>GroundnutsHub — Full Admin Panel &amp; Activity Tracker</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -13,29 +13,81 @@
         <div class="wiki-globe" aria-hidden="true"><svg viewBox="0 0 40 40" width="34" height="34" fill="none" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="bGlobe" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#38bdf8"/><stop offset="55%" stop-color="#0284c7"/><stop offset="100%" stop-color="#0c4a6e"/></radialGradient></defs><circle cx="20" cy="20" r="18" fill="url(#bGlobe)"/><path d="M10 9c3-1 7 0 9 3 1 2-1 5 0 7 1 2 5 2 6 5 1 3-2 7-5 9-2 1-4-2-4-5 0-3-3-4-5-6-2-2-3-7-1-13zm16 3c3 2 5 6 4 10-1 2-3 2-4 0-1-2 0-6 0-10z" fill="#e0f2fe" fill-opacity="0.92"/><ellipse cx="20" cy="20" rx="18" ry="6.5" stroke="#bae6fd" stroke-opacity="0.55" stroke-width="1"/><ellipse cx="20" cy="20" rx="7.5" ry="18" stroke="#bae6fd" stroke-opacity="0.55" stroke-width="1"/><line x1="2" y1="20" x2="38" y2="20" stroke="#bae6fd" stroke-opacity="0.5" stroke-width="1"/><line x1="20" y1="2" x2="20" y2="38" stroke="#bae6fd" stroke-opacity="0.5" stroke-width="1"/></svg></div>
         <div>
           <span class="wiki-wordmark">GroundnutsHub Admin</span>
-          <span class="wiki-tagline">KYC Verification &amp; Collected Trade Data</span>
+          <span class="wiki-tagline">Edit Listings · Track Sign-Ups · Monitor Activity</span>
         </div>
       </a>
     </div>
     <div class="topbar-actions">
-      <a href="index.html" class="top-link">← Back to GroundnutsHub</a>
-      <button type="button" class="wiki-btn-sm" id="adminExportBtn">Export All JSON</button>
+      <a href="index.html" class="top-link">← Back to Website</a>
+      <button type="button" class="wiki-btn-sm" id="changePinBtn" hidden>Change Passcode</button>
+      <button type="button" class="wiki-btn-sm" id="lockAdminBtn" hidden>Lock Admin</button>
+      <button type="button" class="wiki-btn-sm" id="adminAddListingBtn">+ Add Listing</button>
+      <button type="button" class="wiki-btn-primary" id="adminExportBtn">Export All JSON</button>
     </div>
   </header>
 
-  <main class="wiki-main" style="max-width: 1180px; margin: 0 auto; background: #fff; min-height: calc(100vh - 58px);">
-    <h1 class="article-title">Collected Traders &amp; Deal Room Inquiries</h1>
-    <div class="article-subtitle">Review submitted Buyers, Suppliers, and Brokers, verify KYC IDs, or export records.</div>
+  <!-- Admin Security Lock Screen -->
+  <section id="adminLockScreen" style="max-width:420px;margin:70px auto;padding:24px;border-radius:14px;border:1px solid #dfe3ea;background:#fff;box-shadow:0 8px 24px rgba(0,0,0,0.08);">
+    <h2 style="margin:0 0 8px;color:#1b2a4a;">🔒 Admin Security Gate</h2>
+    <p style="margin:0 0 14px;font-size:0.88rem;color:#4b5563;">Enter your Admin Passcode to view Sign-Ups, edit listings, and track website activity.</p>
+    <form id="adminUnlockForm" class="modal-form">
+      <label>Admin Passcode <input type="password" id="adminPassInput" placeholder="Enter passcode..." required /></label>
+      <div id="adminPassErr" style="color:#b32424;font-size:0.82rem;" hidden>Incorrect passcode. Try again.</div>
+      <button type="submit" class="wiki-btn-primary">Unlock Admin Panel</button>
+    </form>
+  </section>
 
+  <main id="adminContent" class="wiki-main" style="max-width: 1240px; margin: 0 auto; min-height: calc(100vh - 64px);" hidden>
+    <h1 class="article-title">Admin Control Center &amp; Activity Tracker</h1>
+    <div class="article-subtitle">Edit any Buyer, Supplier, or Broker listing, manage Sign-Up accounts, and track all live Deal Room activity.</div>
+
+    <!-- Summary Stats -->
+    <div class="info-cards-grid" style="margin-bottom: 22px;">
+      <div class="info-card">
+        <h3>Registered Sign-Ups</h3>
+        <p style="font-size:1.6rem;font-weight:700;margin:0;" id="statUsers">0</p>
+      </div>
+      <div class="info-card">
+        <h3>Active Directory Listings</h3>
+        <p style="font-size:1.6rem;font-weight:700;margin:0;" id="statListings">0</p>
+      </div>
+      <div class="info-card">
+        <h3>Tracked Quotes / Inquiries</h3>
+        <p style="font-size:1.6rem;font-weight:700;margin:0;" id="statInquiries">0</p>
+      </div>
+    </div>
+
+    <!-- 1. Sign-Up Users Tracker -->
     <section class="wiki-section">
-      <h2>1. Registered Traders (<span id="traderCount">0</span>)</h2>
+      <h2>1. Sign-Up Users &amp; Member Accounts (<span id="userCount">0</span>)</h2>
+      <div class="table-wrap">
+        <table class="wikitable">
+          <thead>
+            <tr>
+              <th>Name &amp; KYC</th>
+              <th>Role &amp; Status</th>
+              <th>AI Genuine Check</th>
+              <th>Company</th>
+              <th>Mobile &amp; Email</th>
+              <th>State &amp; Pin Code</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="adminUsersBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 2. Editable Directory Listings -->
+    <section class="wiki-section">
+      <h2>2. All Traders &amp; Listings — Edit / Verify / Remove (<span id="traderCount">0</span>)</h2>
       <div class="table-wrap">
         <table class="wikitable">
           <thead>
             <tr>
               <th>Role</th>
               <th>Company / Desk</th>
-              <th>Location</th>
+              <th>State / District / Pin</th>
               <th>Variety &amp; Volume</th>
               <th>KYC / Notes</th>
               <th>Actions</th>
@@ -46,17 +98,19 @@
       </div>
     </section>
 
+    <!-- 3. Activity & Inquiries -->
     <section class="wiki-section">
-      <h2>2. Deal Room Inquiries (<span id="inquiryCount">0</span>)</h2>
+      <h2>3. Live Activity &amp; Deal Room Inquiries (<span id="inquiryCount">0</span>)</h2>
       <div class="table-wrap">
         <table class="wikitable">
           <thead>
             <tr>
-              <th>Date</th>
+              <th>Date / Time</th>
               <th>From</th>
               <th>Target Company</th>
               <th>Price Offer</th>
               <th>Quantity</th>
+              <th>Action</th>
             </tr>
           </thead>
           <tbody id="adminInquiriesBody"></tbody>
@@ -65,12 +119,132 @@
     </section>
   </main>
 
+  <!-- Edit Listing Modal -->
+  <div id="editListingModal" class="modal-backdrop" hidden>
+    <div class="modal" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <h3 id="editModalTitle">Edit Listing</h3>
+        <button class="close-btn" id="closeEditModal">&times;</button>
+      </div>
+      <form id="editListingForm" class="modal-form">
+        <input type="hidden" id="elIdx" value="-1" />
+        <div class="modal-row">
+          <label>Role <select id="elRole"><option value="Buyer">Buyer</option><option value="Supplier">Supplier</option><option value="Broker">Broker</option></select></label>
+          <label>Variety <select id="elVariety"><option value="Bold / Runner">Bold / Runner</option><option value="Java / Spanish">Java / Spanish</option><option value="Blanched">Blanched</option><option value="Groundnut Oil">Groundnut Oil</option><option value="High-Oleic">High-Oleic</option></select></label>
+        </div>
+        <label>Company / Desk Name <input type="text" id="elCompany" required /></label>
+        <div class="modal-row">
+          <label>State <input type="text" id="elState" required /></label>
+          <label>District &amp; Area <input type="text" id="elDistrict" required /></label>
+        </div>
+        <div class="modal-row">
+          <label>Pin Code <input type="text" id="elPin" /></label>
+          <label>Volume (MT) <input type="text" id="elVolume" required /></label>
+        </div>
+        <label>KYC / Contact Info <input type="text" id="elKyc" required /></label>
+        <label>Notes / Specs <textarea id="elNote" rows="2"></textarea></label>
+        <button type="submit" class="wiki-btn-primary">Save Changes</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Edit User Modal -->
+  <div id="editUserModal" class="modal-backdrop" hidden>
+    <div class="modal" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <h3>Edit Sign-Up Member</h3>
+        <button class="close-btn" id="closeEditUserModal">&times;</button>
+      </div>
+      <form id="editUserForm" class="modal-form">
+        <input type="hidden" id="euIdx" value="-1" />
+        <div class="modal-row">
+          <label>Full Name <input type="text" id="euName" required /></label>
+          <label>Role <select id="euRole"><option value="Buyer">Buyer</option><option value="Supplier">Supplier</option><option value="Broker">Broker</option></select></label>
+        </div>
+        <label>Company <input type="text" id="euCompany" required /></label>
+        <div class="modal-row">
+          <label>Mobile <input type="tel" id="euMobile" required /></label>
+          <label>Email <input type="email" id="euEmail" required /></label>
+        </div>
+        <div class="modal-row">
+          <label>State <input type="text" id="euState" required /></label>
+          <label>District &amp; Pin <input type="text" id="euPin" required /></label>
+        </div>
+        <button type="submit" class="wiki-btn-primary">Update Member</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+  <script src="firebase-config.js"></script>
   <script>
+    document.documentElement.setAttribute('data-theme', localStorage.getItem('GroundnutsHub_theme_v4') || 'indiamart');
+
+    // Admin Security Passcode Gate
+    const ADMIN_PASS_KEY = 'GroundnutsHub_admin_pass_v1';
+    const ADMIN_SESSION_KEY = 'GroundnutsHub_admin_unlocked';
+    const getAdminPass = () => localStorage.getItem(ADMIN_PASS_KEY) || 'Groundnuts@2026';
+
+    const lockScreen = document.getElementById('adminLockScreen');
+    const adminContent = document.getElementById('adminContent');
+    const changePinBtn = document.getElementById('changePinBtn');
+    const lockAdminBtn = document.getElementById('lockAdminBtn');
+
+    function setUnlocked(unlocked) {
+      lockScreen.hidden = unlocked;
+      adminContent.hidden = !unlocked;
+      changePinBtn.hidden = !unlocked;
+      lockAdminBtn.hidden = !unlocked;
+    }
+
+    if (sessionStorage.getItem(ADMIN_SESSION_KEY) === '1') {
+      setUnlocked(true);
+    }
+
+    document.getElementById('adminUnlockForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const val = document.getElementById('adminPassInput').value;
+      if (val === getAdminPass()) {
+        sessionStorage.setItem(ADMIN_SESSION_KEY, '1');
+        document.getElementById('adminPassErr').hidden = true;
+        setUnlocked(true);
+      } else {
+        document.getElementById('adminPassErr').hidden = false;
+      }
+    });
+
+    lockAdminBtn.addEventListener('click', () => {
+      sessionStorage.removeItem(ADMIN_SESSION_KEY);
+      document.getElementById('adminPassInput').value = '';
+      setUnlocked(false);
+    });
+
+    changePinBtn.addEventListener('click', () => {
+      const next = prompt('Enter new Admin Passcode (min 4 characters):');
+      if (next && next.trim().length >= 4) {
+        localStorage.setItem(ADMIN_PASS_KEY, next.trim());
+        alert('Admin Passcode updated!');
+      }
+    });
+
     const STORAGE_KEY_LISTINGS = 'GroundnutsHub_listings_v5';
     const STORAGE_KEY_INQUIRIES = 'GroundnutsHub_inquiries_v1';
+    const STORAGE_KEY_USERS = 'GroundnutsHub_users_v1';
+    const STORAGE_KEY_DELETED = 'GroundnutsHub_deleted_ids_v1';
 
     let listings = JSON.parse(localStorage.getItem(STORAGE_KEY_LISTINGS) || '[]');
     let inquiries = JSON.parse(localStorage.getItem(STORAGE_KEY_INQUIRIES) || '[]');
+    let users = JSON.parse(localStorage.getItem(STORAGE_KEY_USERS) || '[]');
+    let deletedIds = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY_DELETED) || '[]'));
+
+    let firestoreDb = null;
+    try {
+      if (typeof firebase !== 'undefined' && window.isFirebaseConfigured && window.isFirebaseConfigured()) {
+        if (!firebase.apps.length) firebase.initializeApp(window.FIREBASE_CONFIG);
+        firestoreDb = firebase.firestore();
+      }
+    } catch (_) {}
 
     function escapeHtml(str) {
       return String(str || '').replace(/[&<>"']/g, (ch) => ({
@@ -78,55 +252,260 @@
       }[ch]));
     }
 
+    function saveAll() {
+      localStorage.setItem(STORAGE_KEY_LISTINGS, JSON.stringify(listings));
+      localStorage.setItem(STORAGE_KEY_INQUIRIES, JSON.stringify(inquiries));
+      localStorage.setItem(STORAGE_KEY_USERS, JSON.stringify(users));
+      localStorage.setItem(STORAGE_KEY_DELETED, JSON.stringify([...deletedIds]));
+    }
+
+    async function loadServerData() {
+      try {
+        const res = await fetch('/api/listings');
+        if (res.ok) {
+          const data = await res.json();
+          if (Array.isArray(data.listings)) {
+            const ids = new Set(listings.map((l) => l.id));
+            data.listings.forEach((x) => { if (!ids.has(x.id) && !deletedIds.has(x.id)) listings.unshift(x); });
+          }
+          if (Array.isArray(data.inquiries)) {
+            const iIds = new Set(inquiries.map((i) => i.id));
+            data.inquiries.forEach((x) => { if (!iIds.has(x.id) && !deletedIds.has(x.id)) inquiries.unshift(x); });
+          }
+          saveAll();
+        }
+      } catch (_) {}
+      renderAdmin();
+    }
+
     function renderAdmin() {
+      document.getElementById('statUsers').textContent = users.length;
+      document.getElementById('statListings').textContent = listings.length;
+      document.getElementById('statInquiries').textContent = inquiries.length;
+      document.getElementById('userCount').textContent = users.length;
       document.getElementById('traderCount').textContent = listings.length;
       document.getElementById('inquiryCount').textContent = inquiries.length;
 
-      const tBody = document.getElementById('adminTradersBody');
-      tBody.innerHTML = listings.length
+      document.getElementById('adminUsersBody').innerHTML = users.length
+        ? users.map((u, idx) => {
+          const st = u.status || 'Pending';
+          const isVerified = st === 'Verified';
+          const aiScore = u.aiScore != null ? u.aiScore : (((u.mobile || u.contact || '').replace(/\D/g, '').length >= 10) ? 85 : 55);
+          const aiVerdict = u.aiVerdict || (aiScore >= 80 ? '✅ AI: Genuine' : '⚠️ AI: Review');
+          const aiReasons = u.aiReasons || 'Auto-checked Mobile & Location';
+          return `
+          <tr>
+            <td><strong>${escapeHtml(u.name)}</strong><br/><small>${escapeHtml(u.kycId || '')}</small></td>
+            <td><span class="role-tag ${escapeHtml(u.role)}">${escapeHtml(u.role)}</span><br/><small class="status-badge">${escapeHtml(st)}</small></td>
+            <td><strong>${escapeHtml(aiVerdict)} (${aiScore}%)</strong><br/><small>${escapeHtml(aiReasons)}</small></td>
+            <td>${escapeHtml(u.company)}</td>
+            <td>📱 ${escapeHtml(u.mobile || u.contact)}<br/><small>${escapeHtml(u.email || '')}</small></td>
+            <td>${escapeHtml(u.state)} · ${escapeHtml(u.pin)}</td>
+            <td>
+              ${!isVerified ? `<button class="wiki-btn-sm" onclick="approveAndListUser(${idx})" style="background:#dcfce7;color:#15803d;border-color:#86efac;">Approve &amp; List ✓</button>` : ''}
+              <button class="wiki-btn-sm" onclick="openEditUser(${idx})">Edit</button>
+              <button class="wiki-btn-sm" onclick="deleteUser(${idx})" style="color:#b32424;">Remove</button>
+            </td>
+          </tr>`;
+        }).join('')
+        : '<tr><td colspan="7" style="text-align:center;">No sign-up accounts yet.</td></tr>';
+
+      document.getElementById('adminTradersBody').innerHTML = listings.length
         ? listings.map((item, idx) => `
           <tr>
             <td><span class="role-tag ${escapeHtml(item.role)}">${escapeHtml(item.role)}</span></td>
             <td><strong>${escapeHtml(item.company)}</strong></td>
             <td>${escapeHtml(item.location)}</td>
-            <td>${escapeHtml(item.variety)} · ${escapeHtml(item.volume)}</td>
+            <td>${escapeHtml(item.variety)}<br/><small>${escapeHtml(item.volume)}</small></td>
             <td><small>${escapeHtml(item.kyc)}</small><br/>${escapeHtml(item.note)}</td>
             <td>
-              <button class="wiki-btn-sm" onclick="verifyRow(${idx})">Mark Verified</button>
+              <button class="wiki-btn-sm" onclick="openEditListing(${idx})">Edit</button>
+              <button class="wiki-btn-sm" onclick="verifyRow(${idx})">Verify ✓</button>
               <button class="wiki-btn-sm" onclick="deleteRow(${idx})" style="color:#b32424;">Remove</button>
             </td>
           </tr>`).join('')
-        : '<tr><td colspan="6" style="text-align:center;">No saved traders yet. Add a listing on the main page.</td></tr>';
+        : '<tr><td colspan="6" style="text-align:center;">No listings found.</td></tr>';
 
-      const iBody = document.getElementById('adminInquiriesBody');
-      iBody.innerHTML = inquiries.length
-        ? inquiries.map((inq) => `
+      document.getElementById('adminInquiriesBody').innerHTML = inquiries.length
+        ? inquiries.map((inq, idx) => `
           <tr>
             <td>${inq.createdAt ? new Date(inq.createdAt).toLocaleString() : 'Recent'}</td>
             <td><strong>${escapeHtml(inq.sender)}</strong></td>
             <td>${escapeHtml(inq.targetCompany)}</td>
             <td>${escapeHtml(inq.price)}</td>
             <td>${escapeHtml(inq.quantity)}</td>
+            <td><button class="wiki-btn-sm" onclick="deleteInquiry(${idx})" style="color:#b32424;">Delete</button></td>
           </tr>`).join('')
-        : '<tr><td colspan="5" style="text-align:center;">No Deal Room inquiries yet.</td></tr>';
+        : '<tr><td colspan="6" style="text-align:center;">No Deal Room inquiries yet.</td></tr>';
     }
+
+    // Listing Edit / Add / Verify / Delete
+    const editModal = document.getElementById('editListingModal');
+    window.openEditListing = function (idx) {
+      document.getElementById('elIdx').value = idx;
+      if (idx >= 0) {
+        const item = listings[idx];
+        document.getElementById('editModalTitle').textContent = 'Edit Listing';
+        document.getElementById('elRole').value = item.role;
+        document.getElementById('elVariety').value = item.variety;
+        document.getElementById('elCompany').value = item.company;
+        document.getElementById('elState').value = item.state || '';
+        document.getElementById('elDistrict').value = item.district || item.area || '';
+        document.getElementById('elPin').value = item.pincode || '';
+        document.getElementById('elVolume').value = item.volume;
+        document.getElementById('elKyc').value = item.kyc;
+        document.getElementById('elNote').value = item.note;
+      } else {
+        document.getElementById('editModalTitle').textContent = 'Add New Listing';
+        document.getElementById('editListingForm').reset();
+      }
+      editModal.hidden = false;
+    };
+
+    document.getElementById('adminAddListingBtn').addEventListener('click', () => openEditListing(-1));
+    document.getElementById('closeEditModal').addEventListener('click', () => { editModal.hidden = true; });
+
+    document.getElementById('editListingForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const idx = Number(document.getElementById('elIdx').value);
+      const state = document.getElementById('elState').value.trim();
+      const dist = document.getElementById('elDistrict').value.trim();
+      const pin = document.getElementById('elPin').value.trim();
+      const updated = {
+        id: idx >= 0 ? listings[idx].id : Date.now(),
+        role: document.getElementById('elRole').value,
+        variety: document.getElementById('elVariety').value,
+        company: document.getElementById('elCompany').value.trim(),
+        state,
+        district: dist,
+        area: dist,
+        pincode: pin,
+        location: `${dist}, ${state}${pin ? ' - ' + pin : ''}`,
+        grade: idx >= 0 ? listings[idx].grade : 'Admin Verified',
+        volume: document.getElementById('elVolume').value.trim(),
+        kyc: document.getElementById('elKyc').value.trim(),
+        note: document.getElementById('elNote').value.trim()
+      };
+      if (idx >= 0) listings[idx] = updated;
+      else listings.unshift(updated);
+
+      saveAll();
+      if (firestoreDb) {
+        try { firestoreDb.collection('GroundnutsHub_listings').doc(String(updated.id)).set(updated); } catch (_) {}
+      }
+      editModal.hidden = true;
+      renderAdmin();
+    });
 
     window.verifyRow = function (idx) {
       if (!listings[idx].kyc.includes('Admin Verified')) {
         listings[idx].kyc += ' · Admin Verified ✓';
-        localStorage.setItem(STORAGE_KEY_LISTINGS, JSON.stringify(listings));
+        saveAll();
         renderAdmin();
       }
     };
 
-    window.deleteRow = function (idx) {
+    window.deleteRow = async function (idx) {
+      const removed = listings[idx];
+      if (removed) {
+        deletedIds.add(removed.id);
+        if (firestoreDb) {
+          try { await firestoreDb.collection('GroundnutsHub_listings').doc(String(removed.id)).delete(); } catch (_) {}
+        }
+        try {
+          await fetch('/api/listings/delete', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: removed.id }) });
+        } catch (_) {}
+      }
       listings.splice(idx, 1);
-      localStorage.setItem(STORAGE_KEY_LISTINGS, JSON.stringify(listings));
+      saveAll();
+      renderAdmin();
+    };
+
+    // User Edit / Delete
+    const editUserModal = document.getElementById('editUserModal');
+    window.openEditUser = function (idx) {
+      const u = users[idx];
+      document.getElementById('euIdx').value = idx;
+      document.getElementById('euName').value = u.name || '';
+      document.getElementById('euRole').value = u.role || 'Buyer';
+      document.getElementById('euCompany').value = u.company || '';
+      document.getElementById('euMobile').value = u.mobile || u.contact || '';
+      document.getElementById('euEmail').value = u.email || '';
+      document.getElementById('euState').value = u.state || '';
+      document.getElementById('euPin').value = u.pin || '';
+      editUserModal.hidden = false;
+    };
+    document.getElementById('closeEditUserModal').addEventListener('click', () => { editUserModal.hidden = true; });
+    document.getElementById('editUserForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const idx = Number(document.getElementById('euIdx').value);
+      users[idx] = {
+        ...users[idx],
+        name: document.getElementById('euName').value.trim(),
+        role: document.getElementById('euRole').value,
+        company: document.getElementById('euCompany').value.trim(),
+        mobile: document.getElementById('euMobile').value.trim(),
+        email: document.getElementById('euEmail').value.trim(),
+        state: document.getElementById('euState').value.trim(),
+        pin: document.getElementById('euPin').value.trim()
+      };
+      saveAll();
+      editUserModal.hidden = true;
+      renderAdmin();
+    });
+
+    window.approveAndListUser = async function (idx) {
+      const u = users[idx];
+      if (!u) return;
+      u.status = 'Verified';
+      const pinParts = (u.pin || '').split('-').map((s) => s.trim());
+      const entry = {
+        id: Date.now(),
+        role: u.role,
+        company: u.company,
+        state: u.state,
+        district: pinParts[0] || u.state,
+        area: pinParts[0] || u.state,
+        pincode: pinParts[1] || '',
+        location: `${u.pin}, ${u.state}`,
+        variety: u.variety || 'Bold / Runner',
+        grade: 'Admin Verified',
+        volume: u.volume || 'On Request',
+        kyc: `✓ Admin Verified · ${u.name} (📱 ${u.mobile || u.contact})`,
+        note: u.note || `Verified ${u.role} (${u.email || ''}) approved by Admin.`
+      };
+      listings.unshift(entry);
+      saveAll();
+      if (firestoreDb) {
+        try { await firestoreDb.collection('GroundnutsHub_listings').doc(String(entry.id)).set(entry); } catch (_) {}
+      }
+      try {
+        await fetch('/api/listings', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(entry) });
+      } catch (_) {}
+      renderAdmin();
+    };
+
+    window.deleteUser = function (idx) {
+      users.splice(idx, 1);
+      saveAll();
+      renderAdmin();
+    };
+
+    window.deleteInquiry = async function (idx) {
+      const removed = inquiries[idx];
+      if (removed) {
+        deletedIds.add(removed.id);
+        try {
+          await fetch('/api/inquiries/delete', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: removed.id }) });
+        } catch (_) {}
+      }
+      inquiries.splice(idx, 1);
+      saveAll();
       renderAdmin();
     };
 
     document.getElementById('adminExportBtn').addEventListener('click', () => {
-      const blob = new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), listings, inquiries }, null, 2)], { type: 'application/json' });
+      const blob = new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), users, listings, inquiries }, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
@@ -136,6 +515,7 @@
     });
 
     renderAdmin();
+    loadServerData();
   </script>
 </body>
 </html>

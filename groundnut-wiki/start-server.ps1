@@ -55,6 +55,26 @@ try {
       continue
     }
 
+    if (($path -eq "/api/listings/delete" -or $path -eq "/api/inquiries/delete") -and $req.HttpMethod -eq "POST") {
+      $reader = New-Object System.IO.StreamReader($req.InputStream, $req.ContentEncoding)
+      $body = $reader.ReadToEnd()
+      $payload = $body | ConvertFrom-Json
+      $targetId = [string]$payload.id
+      $db = (Get-Content -Path $dbFile -Raw -Encoding UTF8) | ConvertFrom-Json
+      if ($path -eq "/api/listings/delete") {
+        $db.listings = @($db.listings | Where-Object { [string]$_.id -ne $targetId })
+      } else {
+        $db.inquiries = @($db.inquiries | Where-Object { [string]$_.id -ne $targetId })
+      }
+      ($db | ConvertTo-Json -Depth 10) | Set-Content -Path $dbFile -Encoding UTF8
+      $bytes = [System.Text.Encoding]::UTF8.GetBytes('{"ok":true}')
+      $res.StatusCode = 200
+      $res.ContentType = "application/json; charset=utf-8"
+      $res.OutputStream.Write($bytes, 0, $bytes.Length)
+      $res.Close()
+      continue
+    }
+
     $rel = if ($path -eq "/") { "index.html" } else { $path.TrimStart("/") }
     $file = Join-Path $root $rel
     if (Test-Path $file -PathType Leaf) {
