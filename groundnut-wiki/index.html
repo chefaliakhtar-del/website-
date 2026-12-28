@@ -1,0 +1,650 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GroundnutsHub — Global Groundnut B2B Trade &amp; AI Network</title>
+  <meta name="description" content="GroundnutsHub connects genuine groundnut buyers, verified suppliers, and protected brokers across Gujarat, West Bengal, Odisha, Rajasthan, Andhra Pradesh, and global export ports." />
+  <meta name="keywords" content="groundnut suppliers India, peanut buyers, groundnut brokers, West Bengal groundnut, Odisha groundnut, Gujarat Bold 40/50, Java 50/60, APEDA Peanut.Net, aflatoxin testing" />
+  <meta property="og:title" content="GroundnutsHub — Verified Groundnut Buyers, Suppliers &amp; Brokers" />
+  <meta property="og:description" content="All-India and global groundnut B2B directory with state, district, area &amp; pin code search, crop arrival calendar, profitability guide, and AI aflatoxin risk predictor." />
+  <meta property="og:type" content="website" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "name": "GroundnutsHub",
+        "description": "AI-powered B2B groundnut trade network connecting genuine buyers, verified suppliers, and protected brokers."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What aflatoxin level is allowed for groundnut exports?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The European Union enforces a strict limit under 4 ppb total aflatoxin, while GCC/Middle East and Southeast Asian markets generally allow 15 to 20 ppb."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "When do new groundnut crops arrive in Indian mandis?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Kharif groundnuts (around 80% of India's output) arrive from October to December in Gujarat, Rajasthan, Andhra Pradesh, West Bengal, and Odisha. Rabi arrives February to April, and Summer crop arrives April to June."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How are groundnut brokers protected from being bypassed?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "GroundnutsHub locks a digital NCNDA and reserves the broker's 1% to 2% commission inside Escrow so payouts release automatically upon shipment."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Top Wikipedia-style Header -->
+  <header class="wiki-topbar">
+    <div class="topbar-left">
+      <a href="#top" class="wiki-brand">
+        <div class="wiki-globe" aria-hidden="true"><svg viewBox="0 0 40 40" width="34" height="34" fill="none" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="bGlobe" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#38bdf8"/><stop offset="55%" stop-color="#0284c7"/><stop offset="100%" stop-color="#0c4a6e"/></radialGradient></defs><circle cx="20" cy="20" r="18" fill="url(#bGlobe)"/><path d="M10 9c3-1 7 0 9 3 1 2-1 5 0 7 1 2 5 2 6 5 1 3-2 7-5 9-2 1-4-2-4-5 0-3-3-4-5-6-2-2-3-7-1-13zm16 3c3 2 5 6 4 10-1 2-3 2-4 0-1-2 0-6 0-10z" fill="#e0f2fe" fill-opacity="0.92"/><ellipse cx="20" cy="20" rx="18" ry="6.5" stroke="#bae6fd" stroke-opacity="0.55" stroke-width="1"/><ellipse cx="20" cy="20" rx="7.5" ry="18" stroke="#bae6fd" stroke-opacity="0.55" stroke-width="1"/><line x1="2" y1="20" x2="38" y2="20" stroke="#bae6fd" stroke-opacity="0.5" stroke-width="1"/><line x1="20" y1="2" x2="20" y2="38" stroke="#bae6fd" stroke-opacity="0.5" stroke-width="1"/></svg></div>
+        <div>
+          <span class="wiki-wordmark">GroundnutsHub</span>
+          <span class="wiki-tagline">The Free Groundnut Trade Encyclopedia &amp; B2B Network</span>
+        </div>
+      </a>
+    </div>
+
+    <div class="topbar-search">
+      <input type="search" id="topSearchInput" placeholder="Search buyers, suppliers, brokers, grades (40/50), or ports..." aria-label="Search GroundnutsHub" />
+      <button type="button" id="topSearchBtn">Search</button>
+    </div>
+
+    <div class="topbar-actions">
+      <a href="buyers.html" class="top-link">Buyers</a>
+      <a href="suppliers.html" class="top-link">Suppliers</a>
+      <a href="brokers.html" class="top-link">Brokers</a>
+      <a href="admin.html" class="top-link">Admin</a>
+      <button type="button" class="wiki-link-btn" id="openJoinBtn">Get Verified</button>
+      <button type="button" class="wiki-link-btn" id="openRfqBtn">Post RFQ</button>
+    </div>
+  </header>
+
+  <div class="wiki-shell" id="top">
+    <!-- Left Sidebar -->
+    <aside class="wiki-sidebar" aria-label="Site navigation">
+      <div class="sidebar-group">
+        <div class="sidebar-title">Navigation</div>
+        <ul>
+          <li><a href="#overview">Main article</a></li>
+          <li><a href="#contents">Contents</a></li>
+          <li><a href="#trust">How trust works</a></li>
+          <li><a href="#directory">Live trade directory</a></li>
+          <li><a href="#varieties">Varieties &amp; grades</a></li>
+          <li><a href="#ai-predictor">AI Aflatoxin tool</a></li>
+          <li><a href="#references">Market references</a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-title">Separate Directories</div>
+        <ul>
+          <li><a href="buyers.html"><strong>Buyers Directory →</strong></a></li>
+          <li><a href="suppliers.html"><strong>Suppliers Directory →</strong></a></li>
+          <li><a href="brokers.html"><strong>Brokers Directory →</strong></a></li>
+          <li><a href="admin.html">Admin Panel</a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-title">Live Price Index</div>
+        <ul class="price-list">
+          <li><strong>Bold 40/50:</strong> $1,340/MT <span class="up">▲1.8%</span></li>
+          <li><strong>Java 50/60:</strong> $1,410/MT <span class="up">▲2.4%</span></li>
+          <li><strong>Blanched:</strong> $1,790/MT <span class="down">▼0.5%</span></li>
+          <li><strong>High-Oleic:</strong> $1,680/MT <span class="up">▲1.2%</span></li>
+          <li><strong>Oil (Rajkot):</strong> ₹158/kg <span class="up">▲0.9%</span></li>
+        </ul>
+      </div>
+    </aside>
+
+    <!-- Main Article Area -->
+    <main class="wiki-main">
+      <!-- Page Tabs -->
+      <div class="wiki-tabs-bar">
+        <div class="wiki-tabs-left">
+          <span class="wiki-tab active">Main Article</span>
+          <a href="buyers.html" class="wiki-tab">Buyers</a>
+          <a href="suppliers.html" class="wiki-tab">Suppliers</a>
+          <a href="brokers.html" class="wiki-tab">Brokers</a>
+        </div>
+        <div class="wiki-tabs-right">
+          <span class="wiki-tab active">Read</span>
+          <button type="button" class="wiki-tab" id="tabEditBtn">Add Listing</button>
+          <a href="#ai-predictor" class="wiki-tab">AI Risk Tool</a>
+        </div>
+      </div>
+
+      <!-- Article Header -->
+      <h1 class="article-title">GroundnutsHub (Global Groundnut B2B Trade Network)</h1>
+      <div class="article-subtitle">The verified B2B encyclopedia &amp; AI marketplace for genuine buyers, suppliers, and brokers</div>
+
+      <!-- Right Infobox -->
+      <aside class="infobox" aria-label="Commodity Summary Infobox">
+        <div class="infobox-title">Groundnut (<i>Arachis hypogaea</i>) Trade</div>
+        <div class="infobox-image">
+          <div class="infobox-visual">🥜</div>
+          <div class="infobox-caption">Global B2B Groundnut &amp; Peanut Value Chain</div>
+        </div>
+        <table>
+          <tbody>
+            <tr>
+              <th>Global market</th>
+              <td>&gt; $80 billion USD<sup>[1]</sup></td>
+            </tr>
+            <tr>
+              <th>Participants</th>
+              <td>Genuine Buyers, Verified Suppliers, Protected Brokers</td>
+            </tr>
+            <tr>
+              <th>Key varieties</th>
+              <td>Bold / Runner, Java / Spanish, TJ, High-Oleic, Blanched</td>
+            </tr>
+            <tr>
+              <th>Supply hubs</th>
+              <td>Gujarat (India), Córdoba (Argentina), Georgia (USA), Brazil, China</td>
+            </tr>
+            <tr>
+              <th>Compliance</th>
+              <td>EU Reg (&lt;4 ppb aflatoxin), APEDA Peanut.Net, HACCP, SGS</td>
+            </tr>
+            <tr>
+              <th>Settlement</th>
+              <td>Escrow / Letter of Credit (LC) + Locked Broker Fee</td>
+            </tr>
+            <tr>
+              <th>AI Trust Engine</th>
+              <td><span class="status-badge">Active · 1,420+ KYC Profiles</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </aside>
+
+      <!-- Lead Section -->
+      <section id="overview">
+        <p>
+          <strong>GroundnutsHub</strong> is an artificial-intelligence-driven B2B trade network and knowledge hub designed for the global <strong>groundnut (peanut) industry</strong>. It connects <strong>genuine buyers</strong> (food processors, confectionery brands, oil crushers, importers), <strong>verified suppliers</strong> (shellers, millers, exporters, FPOs), and <strong>licensed brokers</strong> inside a transparent, fraud-resistant marketplace.<sup>[1][2]</sup>
+        </p>
+        <p>
+          Historically, international and domestic groundnut trading has relied on fragmented phone calls and unverified messaging groups, exposing participants to counterparty defaults, port rejections from aflatoxin contamination, and broker-bypass disputes. By combining automated KYC verification, AI quality/aflatoxin prediction, and escrow-protected broker commissions, the platform modernizes bulk peanut trade.
+        </p>
+      </section>
+
+      <!-- Lead Generation Hero Box -->
+      <section id="lead-gen" class="lead-hero-box">
+        <div class="lead-hero-copy">
+          <span class="status-badge">✓ Verified B2B Lead Engine</span>
+          <h2>Get Genuine Groundnut Quotes &amp; Verified Leads</h2>
+          <p>Tell us whether you are buying, selling, or brokering. Our AI pairs your requirement with KYC-verified counterparties across Gujarat, West Bengal, Odisha, Rajasthan, AP &amp; global ports.</p>
+        </div>
+        <form id="heroLeadForm" class="lead-form-grid">
+          <input type="text" id="hlName" placeholder="Your Name / Company *" required />
+          <input type="tel" id="hlMobile" placeholder="Mobile / WhatsApp *" required />
+          <select id="hlRole">
+            <option value="Buyer">I want to BUY Groundnuts</option>
+            <option value="Supplier">I want to SUPPLY / SELL</option>
+            <option value="Broker">I am a Licensed BROKER</option>
+          </select>
+          <select id="hlVariety">
+            <option value="Bold / Runner">Bold / Runner (40/50, 50/60)</option>
+            <option value="Java / Spanish">Java / Spanish (50/60, 70/80)</option>
+            <option value="Blanched">Blanched Peanuts</option>
+            <option value="Groundnut Oil">Groundnut Oil</option>
+            <option value="High-Oleic">High-Oleic</option>
+          </select>
+          <input type="text" id="hlLocation" placeholder="State, District &amp; Pin Code (e.g. West Bengal - 700001) *" required />
+          <input type="text" id="hlQty" placeholder="Quantity (e.g. 50 MT)" required />
+          <button type="submit" class="wiki-btn-primary">Submit Genuine Lead →</button>
+          <div id="heroLeadSuccess" class="connect-success" hidden style="grid-column: 1 / -1;">
+            <strong>✅ Lead Received &amp; Published!</strong> Matched Buyers, Suppliers &amp; Brokers can now connect with you.
+          </div>
+        </form>
+      </section>
+
+      <!-- AI Trade Copilot -->
+      <section id="ai-copilot" class="ai-copilot-box" aria-label="GroundnutsHub AI Trade Copilot">
+        <div class="ai-copilot-head">
+          <span class="status-badge">⚡ GroundnutsHub AI Copilot</span>
+          <span class="ai-sub">Ask for Buyers, Suppliers, Brokers, State/Pin Code matches, Crop Arrivals, or Profit Margins</span>
+        </div>
+        <form id="aiCopilotForm" class="ai-prompt-row">
+          <input type="text" id="aiPromptInput" placeholder="Ask AI: e.g. 'Find Bold 40/50 suppliers in Gujarat' or 'West Bengal & Odisha suppliers'..." required />
+          <button type="submit" class="wiki-btn-primary">Ask AI</button>
+        </form>
+        <div class="ai-chips">
+          <button type="button" class="ai-chip" data-q="Show West Bengal and Odisha suppliers">West Bengal &amp; Odisha Suppliers</button>
+          <button type="button" class="ai-chip" data-q="Find Bold 40/50 suppliers in Gujarat">Gujarat Bold 40/50</button>
+          <button type="button" class="ai-chip" data-q="Show genuine buyers and RFQs">Active Buyers</button>
+          <button type="button" class="ai-chip" data-q="When does groundnut crop arrive by state?">Crop Arrival Calendar</button>
+          <button type="button" class="ai-chip" data-q="What is peanut butter and oil mill profit margin?">Profit Margins</button>
+        </div>
+        <div id="aiCopilotOutput" class="ai-copilot-output" hidden></div>
+      </section>
+
+      <!-- Table of Contents -->
+      <nav id="contents" class="toc" aria-label="Contents">
+        <div class="toc-title">Quick Navigation</div>
+        <ol>
+          <li><a href="#lead-gen">Post Buy / Sell Lead</a></li>
+          <li><a href="#knowledge-cards">Industry Knowledge Summaries (More Info Pages)</a></li>
+          <li><a href="#directory">Active Trade Directory (State &amp; Pin Code Search)</a></li>
+          <li><a href="#weekly-updates">Weekly Market Growth &amp; Mandi Update</a></li>
+          <li><a href="#ai-predictor">AI Aflatoxin &amp; Compliance Predictor</a></li>
+          <li><a href="#faq">Frequently Asked Questions</a></li>
+        </ol>
+      </nav>
+
+      <!-- Section 1: Categories -->
+      <section id="categories" class="wiki-section">
+        <h2>1. Industry categories: Buyers, Suppliers &amp; Brokers</h2>
+        <p>GroundnutsHub organizes the global value chain into three verified participant categories:</p>
+        <div class="table-wrap">
+          <table class="wikitable">
+            <thead>
+              <tr>
+                <th>Category</th>
+                <th>Who They Are</th>
+                <th>Required Verification (KYC)</th>
+                <th>Platform Protection</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="role-tag Buyer">Buyer</span></td>
+                <td>Confectionery brands, peanut butter/paste manufacturers, oil crushers, snack roasters, and international importers.</td>
+                <td>EORI / Import-Export Code, Company Tax ID, Bank LC or Escrow readiness.</td>
+                <td>Guaranteed SGS/Intertek pre-shipment inspection &amp; Aflatoxin compliance (&lt;4 ppb EU / &lt;15 ppb GCC).</td>
+              </tr>
+              <tr>
+                <td><span class="role-tag Supplier">Supplier</span></td>
+                <td>Groundnut shellers, optical sortex mills, cold-press oil mills, exporters, and Farmer Producer Organizations (FPOs).</td>
+                <td>GST / APEDA <i>Peanut.Net</i> / IOPEPC RCMC / HACCP / ISO 22000 / USDA registration.</td>
+                <td>Verified Buyer LC/Escrow lock before dispatch; zero fake RFQs or payment defaults.</td>
+              </tr>
+              <tr>
+                <td><span class="role-tag Broker">Broker</span></td>
+                <td>Mandi commission agents, GAFTA trade desks, and international sourcing mandates connecting mills with overseas buyers.</td>
+                <td>Trade Desk Registration, past container references, and digital NCNDA acceptance.</td>
+                <td><strong>Zero-Bypass Protection:</strong> 1–2% broker commission is locked inside platform Escrow and paid automatically.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Section 2: Trust & Process -->
+      <section id="trust" class="wiki-section">
+        <h2>2. How trust and verification work <span class="edit-bracket">[<button type="button" class="inline-edit" id="trustJoinBtn">get verified</button>]</span></h2>
+        <p>Every participant completes a 5-step verification and settlement workflow before closing containers:</p>
+        <ol class="wiki-steps">
+          <li><strong>Business KYC &amp; Trust Score:</strong> Traders submit GST, IEC, APEDA <i>Peanut.Net</i>, or EORI credentials. AI assigns a live Trust Score (0–100%).</li>
+          <li><strong>Structured Postings:</strong> Buyers post RFQs (kernel count, moisture, port), Suppliers list optical-sorted lots, and Brokers post mandated deals.</li>
+          <li><strong>AI Smart Matching:</strong> Algorithms match compatible lots and check destination port limits (e.g., EU &lt;4 ppb vs. GCC/SE Asia &lt;15 ppb).</li>
+          <li><strong>Escrow &amp; Broker Fee Lock:</strong> Buyer funds sit in Escrow/LC, and the Broker's 1–2% commission is locked via digital NCNDA so nobody can bypass the broker.</li>
+          <li><strong>Independent Lab &amp; Auto-Payout:</strong> SGS/Intertek inspection clears the lot before dispatch; upon shipment, Supplier and Broker are paid automatically.</li>
+        </ol>
+      </section>
+
+      <!-- Section 3: Active Trade Directory -->
+      <section id="directory" class="wiki-section">
+        <h2>3. Active trade directory &amp; data collection <span class="edit-bracket">[<button type="button" class="inline-edit" id="dirAddBtn">add listing</button>]</span></h2>
+        <p>Filter live verified participants below by role, groundnut variety, or keyword (city, grade, certification). Every new submission is collected and saved.</p>
+
+        <div class="dir-controls">
+          <div class="dir-tabs" role="tablist">
+            <button class="dir-tab active" data-filter-role="All">All (9)</button>
+            <button class="dir-tab" data-filter-role="Buyer">Buyers (RFQs)</button>
+            <button class="dir-tab" data-filter-role="Supplier">Suppliers (Lots)</button>
+            <button class="dir-tab" data-filter-role="Broker">Brokers (Mandates)</button>
+          </div>
+          <select id="varietyFilter" aria-label="Filter by variety">
+            <option value="All">All Varieties</option>
+            <option value="Bold / Runner">Bold / Runner</option>
+            <option value="Java / Spanish">Java / Spanish</option>
+            <option value="Blanched">Blanched</option>
+            <option value="Groundnut Oil">Groundnut Oil</option>
+            <option value="High-Oleic">High-Oleic</option>
+          </select>
+          <input type="search" id="dirSearchInput" placeholder="Filter directory..." />
+          <button type="button" class="wiki-btn-sm" id="exportDataBtn">Export JSON</button>
+          <span class="status-badge" id="serverStatusBadge">Storage: Local + Server Ready</span>
+        </div>
+
+        <div class="table-wrap">
+          <table class="wikitable" id="directoryTable">
+            <thead>
+              <tr>
+                <th>Role</th>
+                <th>Company / Desk</th>
+                <th>Location</th>
+                <th>Variety &amp; Grade</th>
+                <th>Volume</th>
+                <th>Verification &amp; Notes</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="directoryBody">
+              <!-- Populated by app.js -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Short-Description Information Cards (Open Full Page on Click) -->
+      <section id="knowledge-cards" class="wiki-section">
+        <h2>Groundnut Industry Knowledge Hub <span class="edit-bracket">[<a href="guide.html">view full guide</a>]</span></h2>
+        <p>Short summaries below — click <strong>More Information →</strong> on any card to open the complete long-form guide page.</p>
+        <div class="info-cards-grid">
+          <article class="info-card">
+            <h3>1. Varieties &amp; Export Grades</h3>
+            <p>Explore Bold/Runner (38/42–60/70), Java/Spanish (50/60–80/90), Virginia, Valencia, Red Natal, High-Oleic, and Blanched specs.</p>
+            <a href="guide.html#varieties" class="wiki-btn-sm more-info-btn">More Information →</a>
+          </article>
+          <article class="info-card">
+            <h3>2. Market Growth &amp; Profitability</h3>
+            <p>$81B–$98B global market growing at 4.0%–4.2% CAGR. Compare net margins: Shelling (3–6%), Oil Mill (6–10%), Peanut Butter (12–18%).</p>
+            <a href="guide.html#profitability" class="wiki-btn-sm more-info-btn">More Information →</a>
+          </article>
+          <article class="info-card">
+            <h3>3. Crop Arrival Calendar</h3>
+            <p>Kharif (~80%) arrives Oct–Dec, Rabi arrives Feb–Apr, and Summer arrives Apr–Jun across Gujarat, WB, Odisha, Rajasthan &amp; AP.</p>
+            <a href="guide.html#calendar" class="wiki-btn-sm more-info-btn">More Information →</a>
+          </article>
+          <article class="info-card">
+            <h3>4. Quality &amp; Aflatoxin Limits</h3>
+            <p>Full SGS/Intertek tolerance limits: EU &lt;4 ppb, GCC/SE Asia &lt;15 ppb, moisture &lt;7.5%, and cold storage guidelines.</p>
+            <a href="guide.html#quality" class="wiki-btn-sm more-info-btn">More Information →</a>
+          </article>
+          <article class="info-card">
+            <h3>5. Export Docs &amp; Containers</h3>
+            <p>APEDA Peanut.Net, Phytosanitary, CoO, 20ft FCL (18–20 MT), 40ft FCL (26–28 MT), Flexitanks, and EXW/FOB/CIF terms.</p>
+            <a href="guide.html#logistics" class="wiki-btn-sm more-info-btn">More Information →</a>
+          </article>
+          <article class="info-card">
+            <h3>6. All-India State Hubs &amp; Pins</h3>
+            <p>Mandi hubs &amp; pin codes for Gujarat, West Bengal (Medinipur/Kolkata), Odisha (Jajpur/Cuttack), Rajasthan &amp; Andhra Pradesh.</p>
+            <a href="guide.html#states" class="wiki-btn-sm more-info-btn">More Information →</a>
+          </article>
+        </div>
+      </section>
+
+      <!-- Section 6: Weekly Market Growth & Price Update -->
+      <section id="weekly-updates" class="wiki-section">
+        <h2>Weekly market growth &amp; mandi update <span class="status-badge" id="weeklyUpdateBadge">Updated: 27 Dec 2026</span></h2>
+        <p>
+          Updated every week with global market growth tracking (<strong>4.0%–4.2% CAGR</strong> toward <strong>$102B–$118B+</strong>), India's export momentum, and state-wise mandi trends:
+        </p>
+        <div class="table-wrap">
+          <table class="wikitable">
+            <thead>
+              <tr>
+                <th>Region / Benchmark</th>
+                <th>Weekly Status (Dec 27, 2026)</th>
+                <th>Demand &amp; Growth Driver</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Global Market Growth</strong></td>
+                <td>$81B–$98B → $102B–$118B+ (<span class="up">▲ 4.0%–4.2% CAGR</span>)</td>
+                <td>Plant-based protein, peanut butter &amp; clean-label snack demand.</td>
+              </tr>
+              <tr>
+                <td><strong>Gujarat (Rajkot / Gondal / Junagadh)</strong></td>
+                <td>Bold 40/50 FOB Mundra $1,340/MT (<span class="up">▲ +1.8%</span>)</td>
+                <td>Post-Kharif arrivals steady; strong Indonesia &amp; Vietnam inquiries.</td>
+              </tr>
+              <tr>
+                <td><strong>West Bengal &amp; Odisha</strong></td>
+                <td>Java 60/70 &amp; Oil-Grade Firm (<span class="up">▲ Active</span>)</td>
+                <td>Kharif stock moving to Eastern oil mills; Summer sowing prep starts Jan.</td>
+              </tr>
+              <tr>
+                <td><strong>Rajasthan &amp; Andhra Pradesh</strong></td>
+                <td>Bikaner Bold &amp; Kadiri-6 Steady</td>
+                <td>Healthy oil-mill crushing demand; Rabi arrivals expected Feb–Apr.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Section 13: AI Aflatoxin Predictor -->
+      <section id="ai-predictor" class="wiki-section">
+        <h2>13. AI Aflatoxin &amp; compliance predictor</h2>
+        <p>Use this tool to estimate pre-shipment mycotoxin rejection risk based on origin, destination port rules, moisture, and storage method:</p>
+
+        <div class="wiki-box">
+          <form id="aflatoxinForm" class="wiki-calc-form">
+            <label>
+              Origin Hub
+              <select id="calcOrigin">
+                <option value="Gujarat, India">Gujarat, India (Saurashtra)</option>
+                <option value="Argentina">Córdoba, Argentina</option>
+                <option value="USA">Georgia, USA</option>
+                <option value="Brazil">São Paulo, Brazil</option>
+              </select>
+            </label>
+            <label>
+              Destination Market
+              <select id="calcDest">
+                <option value="EU">European Union (&lt;4 ppb strict)</option>
+                <option value="MiddleEast">Middle East / GCC (&lt;15 ppb)</option>
+                <option value="SEAsia">SE Asia / Indonesia (&lt;15-20 ppb)</option>
+                <option value="Domestic">Domestic Processing</option>
+              </select>
+            </label>
+            <label>
+              Moisture (%)
+              <input type="number" id="calcMoisture" value="7.2" step="0.1" min="4" max="14" />
+            </label>
+            <label>
+              Storage &amp; Sorting
+              <select id="calcStorage">
+                <option value="cold">Cold Storage + Optical Sortex</option>
+                <option value="hermetic">Hermetic Bags + Warehouse</option>
+                <option value="standard">Standard Jute Bags / Ambient</option>
+              </select>
+            </label>
+            <button type="submit" class="wiki-btn-primary">Run AI Assessment</button>
+          </form>
+
+          <div id="calcResult" class="calc-output">
+            <span class="risk-tag low" id="riskBadge">LOW RISK · PORT READY</span>
+            <p id="riskSummary">Estimated Aflatoxin: <strong>2.4 – 3.5 ppb</strong>. Meets EU strict threshold (&lt;4 ppb). Recommended: Attach APEDA Peanut.Net &amp; SGS lab report.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 14: FAQ Accordion -->
+      <section id="faq" class="wiki-section">
+        <h2>14. Frequently asked questions</h2>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>How do I submit a Buyer, Supplier, or Broker listing?</summary>
+            <div class="faq-body">Click <strong>Get Verified</strong> or <strong>Sign Up</strong> in the top bar, choose your role (Buyer, Supplier, or Broker), enter your company, GST/APEDA/EORI ID, and State/District/Pin Code, and publish directly to the live registry.</div>
+          </details>
+          <details class="faq-item">
+            <summary>Which Indian states supply groundnuts year-round?</summary>
+            <div class="faq-body">Gujarat (Saurashtra), Rajasthan, and Andhra Pradesh supply large Kharif &amp; Summer volumes, while <strong>West Bengal</strong> (Purba/Paschim Medinipur) and <strong>Odisha</strong> (Jajpur, Cuttack, Kalahandi) supply fresh Kharif and Summer/Rabi crops.</div>
+          </details>
+          <details class="faq-item">
+            <summary>How do I search for a supplier or buyer near my pin code?</summary>
+            <div class="faq-body">Use the <strong>State, District, and Area / Pin Code</strong> filters in the Trade Directory, or open the dedicated <a href="buyers.html">Buyers</a>, <a href="suppliers.html">Suppliers</a>, and <a href="brokers.html">Brokers</a> pages.</div>
+          </details>
+          <details class="faq-item">
+            <summary>How are brokers protected from being bypassed?</summary>
+            <div class="faq-body">Every broker introduction is locked with a digital NCNDA, and the 1%–2% commission is reserved inside Escrow so payouts release automatically upon shipment.</div>
+          </details>
+          <details class="faq-item">
+            <summary>Which groundnut business has the highest profit margin?</summary>
+            <div class="faq-body">Value-added <strong>Peanut Butter &amp; Paste</strong> (12%–18% net margin) and <strong>Cold-Pressed Oil + Oil Cake</strong> (6%–10% net margin) earn higher margins than raw pod shelling (3%–6%).</div>
+          </details>
+        </div>
+        <div class="faq-cta">Can't find your answer here? <a href="#directory" id="faqContactLink">Get in touch</a></div>
+      </section>
+
+      <!-- Section 12: References -->
+      <section id="references" class="wiki-section">
+        <h2>12. Market references</h2>
+        <ol class="ref-list">
+          <li>Global Peanut / Groundnut Market Valuation (&gt;$80B) &amp; Plant-Based Protein Trends — Mordor Intelligence / Fortune Business Insights (2025–2026).</li>
+          <li>APEDA <i>Peanut.Net</i> Export Traceability &amp; EU Commission Regulation (EC) 2023/915 on Mycotoxin Limits.</li>
+          <li>ICAR-Directorate of Groundnut Research (Junagadh) &amp; Ministry of Agriculture — Kharif, Rabi &amp; Summer Crop Arrival Calendars.</li>
+          <li>MSME / NIFTEM / IMARC India Groundnut Processing &amp; Peanut Butter Profitability Benchmarks.</li>
+        </ol>
+      </section>
+
+      <footer class="saas-footer">
+        <div class="footer-grid">
+          <div>
+            <div class="footer-brand">🥜 GroundnutsHub</div>
+            <p class="footer-desc">The Verified Registry for Global Groundnut Trade. Connecting genuine buyers, suppliers, and protected brokers.</p>
+          </div>
+          <div class="footer-col">
+            <h4>Directory</h4>
+            <ul>
+              <li><a href="#directory">Explore Traders</a></li>
+              <li><a href="buyers.html">Buyers</a></li>
+              <li><a href="suppliers.html">Suppliers</a></li>
+              <li><a href="brokers.html">Brokers</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Legal</h4>
+            <ul>
+              <li><a href="#trust">Escrow &amp; NCNDA Policy</a></li>
+              <li><a href="#export-docs">Compliance Terms</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Contact</h4>
+            <ul>
+              <li><a href="mailto:contact@groundnutshub.com">contact@groundnutshub.com</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>© 2026 GroundnutsHub Protocol. Verified B2B Registry.</span>
+          <span class="ops-pill"><span class="ops-dot"></span> System Operational</span>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Get Verified / Add Listing Modal -->
+  <div id="joinModal" class="modal-backdrop" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="joinModalTitle">
+      <div class="modal-header">
+        <h3 id="joinModalTitle">Add Verified Listing to GroundnutsHub</h3>
+        <button class="close-btn" id="closeJoinModal" aria-label="Close">&times;</button>
+      </div>
+      <form id="joinForm" class="modal-form">
+        <label>
+          Role
+          <select id="joinRole" required>
+            <option value="Buyer">Genuine Buyer (Importer / Processor)</option>
+            <option value="Supplier">Verified Supplier (Sheller / Exporter)</option>
+            <option value="Broker">Licensed Broker (Mandated Desk)</option>
+          </select>
+        </label>
+        <label>
+          Company / Desk Name
+          <input type="text" id="joinCompany" placeholder="e.g. Rajkot Nut Exports Pvt." required />
+        </label>
+        <div class="modal-row">
+          <label>
+            Location
+            <input type="text" id="joinLocation" placeholder="e.g. Rajkot, India" required />
+          </label>
+          <label>
+            Variety
+            <select id="joinVariety">
+              <option value="Bold / Runner">Bold / Runner</option>
+              <option value="Java / Spanish">Java / Spanish</option>
+              <option value="Blanched">Blanched</option>
+              <option value="Groundnut Oil">Groundnut Oil</option>
+              <option value="High-Oleic">High-Oleic</option>
+            </select>
+          </label>
+        </div>
+        <div class="modal-row">
+          <label>
+            Volume (MT)
+            <input type="text" id="joinVolume" placeholder="e.g. 150 MT" required />
+          </label>
+          <label>
+            KYC / Tax ID
+            <input type="text" id="joinKyc" placeholder="GST / IEC / APEDA / EORI" required />
+          </label>
+        </div>
+        <label>
+          Specifications &amp; Notes
+          <textarea id="joinNote" rows="2" placeholder="e.g. 40/50 count, moisture <7%, EU <4 ppb ready"></textarea>
+        </label>
+        <button type="submit" class="wiki-btn-primary">Publish Verified Entry</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Connect / Deal Room Modal -->
+  <div id="connectModal" class="modal-backdrop" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="connectModalTitle">
+      <div class="modal-header">
+        <h3 id="connectModalTitle">Deal Room Inquiry (Escrow &amp; NCNDA Protected)</h3>
+        <button class="close-btn" id="closeConnectModal" aria-label="Close">&times;</button>
+      </div>
+      <div id="connectTargetInfo" class="connect-target"></div>
+      <form id="connectForm" class="modal-form">
+        <label>
+          Your Name &amp; Company
+          <input type="text" id="connectSender" placeholder="e.g. M. Patel · AgroTrade" required />
+        </label>
+        <div class="modal-row">
+          <label>
+            Offer / Target Price (USD/MT)
+            <input type="text" id="connectPrice" placeholder="e.g. $1,350 FOB" required />
+          </label>
+          <label>
+            Quantity (MT)
+            <input type="text" id="connectQty" placeholder="e.g. 100 MT" required />
+          </label>
+        </div>
+        <label class="checkbox-row">
+          <input type="checkbox" checked required />
+          <span>Lock Escrow &amp; Broker Commission Protection</span>
+        </label>
+        <button type="submit" class="wiki-btn-primary">Send Verified Inquiry</button>
+      </form>
+      <div id="connectSuccess" class="connect-success" hidden>
+        <strong>Inquiry Logged in AI Deal Room.</strong> Counterparty notified with your KYC badge.
+      </div>
+    </div>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+  <script src="firebase-config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

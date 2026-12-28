@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GroundnutNet AI — Global B2B Groundnut Trade Network</title>
+  <meta name="description" content="AI-powered B2B marketplace connecting genuine groundnut buyers, verified suppliers, and protected brokers worldwide." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Live Commodity Price Ticker -->
+  <div class="ticker-bar" aria-label="Live Groundnut Market Index">
+    <div class="ticker-track">
+      <div class="ticker-item"><span class="ticker-tag">FOB Mundra</span> <strong>Bold 40/50</strong> $1,340/MT <span class="up">▲ +1.8%</span></div>
+      <div class="ticker-item"><span class="ticker-tag">FOB Mundra</span> <strong>Java 50/60</strong> $1,410/MT <span class="up">▲ +2.4%</span></div>
+      <div class="ticker-item"><span class="ticker-tag">CIF Rotterdam</span> <strong>Blanched Whole</strong> $1,790/MT <span class="down">▼ -0.5%</span></div>
+      <div class="ticker-item"><span class="ticker-tag">FOB Buenos Aires</span> <strong>High-Oleic Runner</strong> $1,680/MT <span class="up">▲ +1.2%</span></div>
+      <div class="ticker-item"><span class="ticker-tag">Ex-Mill Rajkot</span> <strong>Filtered Groundnut Oil</strong> ₹158/kg <span class="up">▲ +0.9%</span></div>
+      <div class="ticker-item"><span class="ticker-tag">AI Risk Index</span> <strong>Gujarat Kharif Aflatoxin Risk</strong> <span class="badge-low">Low (3.1 ppb avg)</span></div>
+      <!-- Duplicate for seamless loop -->
+      <div class="ticker-item"><span class="ticker-tag">FOB Mundra</span> <strong>Bold 40/50</strong> $1,340/MT <span class="up">▲ +1.8%</span></div>
+      <div class="ticker-item"><span class="ticker-tag">FOB Mundra</span> <strong>Java 50/60</strong> $1,410/MT <span class="up">▲ +2.4%</span></div>
+      <div class="ticker-item"><span class="ticker-tag">CIF Rotterdam</span> <strong>Blanched Whole</strong> $1,790/MT <span class="down">▼ -0.5%</span></div>
+      <div class="ticker-item"><span class="ticker-tag">FOB Buenos Aires</span> <strong>High-Oleic Runner</strong> $1,680/MT <span class="up">▲ +1.2%</span></div>
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <path d="M16 4C11.5 4 9 7.2 9 10.5C9 12.6 10.1 14.3 10.7 15.6C10.1 17 9 18.8 9 21.3C9 25 11.8 28 16 28C20.2 28 23 25 23 21.3C23 18.8 21.9 17 21.3 15.6C21.9 14.3 23 12.6 23 10.5C23 7.2 20.5 4 16 4Z" fill="#C88A32"/>
+            <path d="M12.5 10.5C12.5 8.5 14 7 16 7M12.5 21C12.5 23.2 14 24.8 16 24.8" stroke="#FAF8F5" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <span class="brand-name">GroundnutNet <span class="ai-pill">AI</span></span>
+          <span class="brand-sub">Verified Agri-Trade Network</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="#how-it-works">How It Works</a>
+        <a href="#marketplace">Trade Board</a>
+        <a href="#roles">Buyers · Suppliers · Brokers</a>
+        <a href="#ai-tools">AI Quality &amp; Risk</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="btn btn-outline" id="openRfqBtn">Post Requirement</button>
+        <button class="btn btn-primary" id="openJoinBtn">Get Verified</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <div class="eyebrow">
+          <span class="pulse-dot"></span>
+          AI-Powered Groundnut &amp; Peanut Trade Infrastructure
+        </div>
+        <h1>Where Genuine <span class="highlight">Buyers, Suppliers &amp; Brokers</span> Trade With Zero Friction</h1>
+        <p class="hero-desc">
+          The global groundnut market exceeds <strong>$80B+</strong>, yet traditional trade suffers from fake inquiries, aflatoxin rejections, and broker-bypass distrust. GroundnutNet AI pairs KYC-verified participants with predictive quality scoring and smart escrow matching.
+        </p>
+        <div class="hero-cta">
+          <a href="#marketplace" class="btn btn-primary btn-lg">Explore Live Trade Board</a>
+          <button class="btn btn-secondary btn-lg" id="heroJoinBtn">Join as Buyer / Supplier / Broker</button>
+        </div>
+        <div class="hero-stats">
+          <div class="stat">
+            <strong>1,420+</strong>
+            <span>KYC-Verified Traders</span>
+          </div>
+          <div class="stat">
+            <strong>&lt;4 ppb</strong>
+            <span>AI Aflatoxin Screening</span>
+          </div>
+          <div class="stat">
+            <strong>100%</strong>
+            <span>Protected Broker Commissions</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- AI Live Match Preview Card -->
+      <div class="hero-card">
+        <div class="card-header">
+          <span class="card-title">AI Smart Match Engine</span>
+          <span class="status-live">● Live Matching</span>
+        </div>
+        <div class="match-flow">
+          <div class="match-node">
+            <div class="node-badge buyer">BUYER</div>
+            <div class="node-info">
+              <strong>EuroNut Confectionery B.V.</strong>
+              <span>Rotterdam, NL · Needs 200 MT Bold 40/50 (&lt;4 ppb)</span>
+            </div>
+            <span class="trust-score">Trust 98%</span>
+          </div>
+
+          <div class="match-connector">
+            <div class="connector-line"></div>
+            <div class="connector-pill">⚡ AI Match: 96.4% Fit · APEDA + SGS Ready</div>
+          </div>
+
+          <div class="match-node">
+            <div class="node-badge supplier">SUPPLIER</div>
+            <div class="node-info">
+              <strong>Saurashtra Agro Shellers Pvt.</strong>
+              <span>Rajkot, IN · 450 MT Ready · Optical Sorted</span>
+            </div>
+            <span class="trust-score">Trust 97%</span>
+          </div>
+
+          <div class="match-connector">
+            <div class="connector-line"></div>
+            <div class="connector-pill">🛡️ Broker Commission Locked (1.5% Escrow)</div>
+          </div>
+
+          <div class="match-node">
+            <div class="node-badge broker">BROKER</div>
+            <div class="node-info">
+              <strong>K. Patel Commodities Desk</strong>
+              <span>Mandated Intermediary · 84 Closed Containers</span>
+            </div>
+            <span class="trust-score">Verified</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Three-Role Ecosystem -->
+  <section id="roles" class="section bg-warm">
+    <div class="container">
+      <div class="section-head center">
+        <span class="section-kicker">Built for Every Genuine Participant</span>
+        <h2>One Network. Three Protected Roles.</h2>
+        <p>Whether you source containers, shell raw pods, or broker high-volume contracts, every profile passes automated business &amp; trade-history verification.</p>
+      </div>
+
+      <div class="roles-grid">
+        <article class="role-card">
+          <div class="role-icon buyer-bg">🏢</div>
+          <h3>Genuine Buyers</h3>
+          <p class="role-sub">Importers, Confectionery Brands, Oil Crushers &amp; Snack Makers</p>
+          <ul>
+            <li>Post exact specs: kernel count (40/50, 50/60), moisture, oleic profile</li>
+            <li>Filter suppliers by EU Aflatoxin (&lt;4 ppb) &amp; APEDA Peanut.Net readiness</li>
+            <li>Escrow-backed payments &amp; pre-shipment SGS/Intertek inspection logs</li>
+          </ul>
+          <button class="btn btn-outline full-width join-role-btn" data-role="Buyer">Register as Buyer →</button>
+        </article>
+
+        <article class="role-card featured-role">
+          <div class="role-badge-top">Most Active</div>
+          <div class="role-icon supplier-bg">🌱</div>
+          <h3>Verified Suppliers</h3>
+          <p class="role-sub">Shellers, Millers, Exporters &amp; Farmer Producer Orgs (FPOs)</p>
+          <ul>
+            <li>Showcase live inventory lots with optical-sorter &amp; lab test certificates</li>
+            <li>Reach direct international &amp; domestic buyers without cold-calling</li>
+            <li>AI-assisted export documentation &amp; buyer credit/LC risk scoring</li>
+          </ul>
+          <button class="btn btn-primary full-width join-role-btn" data-role="Supplier">Register as Supplier →</button>
+        </article>
+
+        <article class="role-card">
+          <div class="role-icon broker-bg">🤝</div>
+          <h3>Licensed Brokers</h3>
+          <p class="role-sub">Mandi Agents, International Trade Desks &amp; Sourcing Mandates</p>
+          <ul>
+            <li><strong>Zero-Bypass Protection:</strong> Digital NCNDA &amp; locked commission in escrow</li>
+            <li>Turn scattered WhatsApp/email inquiries into AI-matched deals</li>
+            <li>Manage multiple buyer-supplier negotiations in one unified Deal Room</li>
+          </ul>
+          <button class="btn btn-outline full-width join-role-btn" data-role="Broker">Register as Broker →</button>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Live Trade Board -->
+  <section id="marketplace" class="section">
+    <div class="container">
+      <div class="section-head split">
+        <div>
+          <span class="section-kicker">Live B2B Directory &amp; RFQs</span>
+          <h2>Active Groundnut Trade Board</h2>
+        </div>
+        <div class="filter-bar">
+          <div class="tabs" role="tablist" aria-label="Filter by participant role">
+            <button class="tab active" data-filter-role="All">All (9)</button>
+            <button class="tab" data-filter-role="Buyer">Buyers (RFQs)</button>
+            <button class="tab" data-filter-role="Supplier">Suppliers (Lots)</button>
+            <button class="tab" data-filter-role="Broker">Brokers (Mandates)</button>
+          </div>
+          <select id="varietyFilter" aria-label="Filter by groundnut variety">
+            <option value="All">All Varieties</option>
+            <option value="Bold / Runner">Bold / Runner</option>
+            <option value="Java / Spanish">Java / Spanish</option>
+            <option value="Blanched">Blanched Peanuts</option>
+            <option value="Groundnut Oil">Groundnut Oil</option>
+            <option value="High-Oleic">High-Oleic</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="search-row">
+        <input type="search" id="searchInput" placeholder="Search by company, city (Rajkot, Rotterdam, Georgia), grade (40/50), or certification..." />
+      </div>
+
+      <div id="listingsGrid" class="listings-grid">
+        <!-- Populated dynamically by app.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- AI Quality, Aflatoxin & Compliance Calculator -->
+  <section id="ai-tools" class="section bg-dark">
+    <div class="container">
+      <div class="ai-grid">
+        <div class="ai-info">
+          <span class="section-kicker light">AI Revolution Advantage</span>
+          <h2>AI Aflatoxin &amp; Export Compliance Predictor</h2>
+          <p>
+            Aflatoxin contamination is the #1 cause of container rejections at EU and Middle East ports. Test our AI pre-shipment risk estimator before booking freight or locking forward contracts.
+          </p>
+          <div class="ai-features-list">
+            <div class="ai-feat">
+              <span>🔬</span>
+              <div>
+                <strong>Predictive Mycotoxin Scoring</strong>
+                <p>Combines regional harvest moisture, storage type, and destination port thresholds.</p>
+              </div>
+            </div>
+            <div class="ai-feat">
+              <span>📄</span>
+              <div>
+                <strong>Automated Regulatory Checklist</strong>
+                <p>Instant alignment with EU Reg (EC) 2023/915, APEDA Peanut.Net, and FDA standards.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ai-calculator-card">
+          <h3>Run Batch Risk Assessment</h3>
+          <form id="aflatoxinForm" class="calc-form">
+            <div class="form-row">
+              <label>
+                Origin Hub
+                <select id="calcOrigin">
+                  <option value="Gujarat, India">Gujarat, India (Saurashtra)</option>
+                  <option value="Argentina">Córdoba, Argentina</option>
+                  <option value="USA">Georgia, USA</option>
+                  <option value="Brazil">São Paulo, Brazil</option>
+                </select>
+              </label>
+              <label>
+                Target Market
+                <select id="calcDest">
+                  <option value="EU">European Union (&lt;4 ppb strict)</option>
+                  <option value="MiddleEast">Middle East / GCC (&lt;15 ppb)</option>
+                  <option value="SEAsia">SE Asia / Indonesia (&lt;15-20 ppb)</option>
+                  <option value="Domestic">Domestic Processing</option>
+                </select>
+              </label>
+            </div>
+            <div class="form-row">
+              <label>
+                Moisture Content (%)
+                <input type="number" id="calcMoisture" value="7.2" step="0.1" min="4" max="14" />
+              </label>
+              <label>
+                Sorting &amp; Storage
+                <select id="calcStorage">
+                  <option value="cold">Cold Storage + Optical Sortex</option>
+                  <option value="hermetic">Hermetic Bags + Warehouse</option>
+                  <option value="standard">Standard Jute Bags / Ambient</option>
+                </select>
+              </label>
+            </div>
+            <button type="submit" class="btn btn-primary full-width">Analyze Batch With AI</button>
+          </form>
+
+          <div id="calcResult" class="calc-result">
+            <div class="result-header">
+              <span>AI Risk Assessment</span>
+              <span class="risk-pill low" id="riskBadge">LOW RISK · EU READY</span>
+            </div>
+            <p id="riskSummary">Estimated Aflatoxin: <strong>2.4 – 3.5 ppb</strong>. Meets EU strict threshold (&lt;4 ppb). Recommended: Attach APEDA Peanut.Net &amp; SGS lab report.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works (5-Step Trust & Trade Process) -->
+  <section id="how-it-works" class="section bg-warm">
+    <div class="container">
+      <div class="section-head center">
+        <span class="section-kicker">Simple 5-Step Process</span>
+        <h2>How Trust &amp; Trade Work Together</h2>
+        <p>Every deal follows a clear, protected path so Buyers, Suppliers, and Brokers never worry about fake accounts, bad quality, or unpaid commissions.</p>
+      </div>
+
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <h3>Verify Business ID</h3>
+          <p>Every Buyer, Supplier, and Broker uploads GST, IEC, APEDA, or EORI to earn a Verified badge &amp; Trust Score.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <h3>Post Lot or RFQ</h3>
+          <p>Buyers post exact groundnut specs, Suppliers list ready inventory, and Brokers submit mandated deals.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <h3>AI Matches &amp; Scores</h3>
+          <p>AI pairs the best match by variety, kernel count, port rules, and Aflatoxin safety (&lt;4 ppb EU / &lt;15 ppb GCC).</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">4</div>
+          <h3>Escrow &amp; Fee Lock</h3>
+          <p>Buyer funds are held in Escrow/LC, and the Broker's 1–2% commission is digitally locked—zero bypass risk.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">5</div>
+          <h3>Lab Check &amp; Payout</h3>
+          <p>SGS/Intertek verifies cargo before shipping. Once shipped, Supplier and Broker are paid automatically.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Market Opportunities Section -->
+  <section id="opportunities" class="section">
+    <div class="container">
+      <div class="section-head center">
+        <span class="section-kicker">2026 Industry Intelligence</span>
+        <h2>Why Launch a Groundnut AI Platform Now?</h2>
+        <p>Key structural shifts making AI-enabled B2B groundnut trade one of the highest-ROI agri-fintech opportunities.</p>
+      </div>
+
+      <div class="opp-grid">
+        <div class="opp-card">
+          <div class="opp-num">01</div>
+          <h3>$80B+ Global Market</h3>
+          <p>Driven by plant-based protein demand, peanut butter/paste expansion, and high-oleic confectionery varieties.</p>
+        </div>
+        <div class="opp-card">
+          <div class="opp-num">02</div>
+          <h3>Trust &amp; KYC Deficit</h3>
+          <p>Buyers and shellers lose millions to payment defaults and unverified brokers. AI Trust Scoring solves counterparty risk.</p>
+        </div>
+        <div class="opp-card">
+          <div class="opp-num">03</div>
+          <h3>Strict Port Compliance</h3>
+          <p>EU &amp; APEDA digital mandates require batch-level traceability, turning automated AI compliance into a paid moat.</p>
+        </div>
+        <div class="opp-card">
+          <div class="opp-num">04</div>
+          <h3>Broker Digitization</h3>
+          <p>Instead of fighting brokers, protecting their commissions inside an AI Deal Room unlocks instant liquidity and deal flow.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>GroundnutNet AI</strong>
+        <p>Connecting Genuine Groundnut Buyers, Verified Suppliers &amp; Protected Brokers.</p>
+      </div>
+      <div class="footer-meta">
+        <span>APEDA · HACCP · ISO 22000 · Escrow Ready</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Verification / Join Modal -->
+  <div id="joinModal" class="modal-backdrop" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="joinModalTitle">
+      <div class="modal-header">
+        <h3 id="joinModalTitle">Get Verified on GroundnutNet AI</h3>
+        <button class="close-btn" id="closeJoinModal" aria-label="Close modal">&times;</button>
+      </div>
+      <form id="joinForm" class="modal-form">
+        <label>
+          Account Role
+          <select id="joinRole" required>
+            <option value="Buyer">Genuine Buyer (Importer / Processor)</option>
+            <option value="Supplier">Verified Supplier (Sheller / Exporter / FPO)</option>
+            <option value="Broker">Licensed Broker (Mandated Intermediary)</option>
+          </select>
+        </label>
+        <label>
+          Company / Trade Desk Name
+          <input type="text" id="joinCompany" placeholder="e.g. Gujarat Gold Peanut Exports" required />
+        </label>
+        <div class="form-row">
+          <label>
+            City &amp; Country
+            <input type="text" id="joinLocation" placeholder="e.g. Rajkot, India" required />
+          </label>
+          <label>
+            Primary Variety
+            <select id="joinVariety">
+              <option value="Bold / Runner">Bold / Runner</option>
+              <option value="Java / Spanish">Java / Spanish</option>
+              <option value="Blanched">Blanched</option>
+              <option value="Groundnut Oil">Groundnut Oil</option>
+              <option value="High-Oleic">High-Oleic</option>
+            </select>
+          </label>
+        </div>
+        <div class="form-row">
+          <label>
+            Volume / Capacity (MT)
+            <input type="text" id="joinVolume" placeholder="e.g. 100 MT / month" required />
+          </label>
+          <label>
+            KYC / Tax / License ID
+            <input type="text" id="joinKyc" placeholder="GST / IEC / APEDA / EORI" required />
+          </label>
+        </div>
+        <label>
+          Specification or Trade Note
+          <textarea id="joinNote" rows="2" placeholder="e.g. Bold 40/50, Moisture <7%, EU Aflatoxin <4 ppb, LC/Escrow ready"></textarea>
+        </label>
+        <button type="submit" class="btn btn-primary full-width">Submit &amp; Publish Verified Listing</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Connect / Deal Room Modal -->
+  <div id="connectModal" class="modal-backdrop" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="connectModalTitle">
+      <div class="modal-header">
+        <h3 id="connectModalTitle">AI Deal Room Inquiry</h3>
+        <button class="close-btn" id="closeConnectModal" aria-label="Close modal">&times;</button>
+      </div>
+      <div id="connectTargetInfo" class="connect-target"></div>
+      <form id="connectForm" class="modal-form">
+        <label>
+          Your Name &amp; Company
+          <input type="text" id="connectSender" placeholder="e.g. A. Sharma · Global Nuts Ltd" required />
+        </label>
+        <div class="form-row">
+          <label>
+            Offer / Target Price (USD/MT)
+            <input type="text" id="connectPrice" placeholder="e.g. $1,360 FOB Mundra" required />
+          </label>
+          <label>
+            Quantity (MT)
+            <input type="text" id="connectQty" placeholder="e.g. 50 MT (2x20ft FCL)" required />
+          </label>
+        </div>
+        <label class="checkbox-row">
+          <input type="checkbox" checked required />
+          <span>Enable AI Escrow &amp; Broker NCNDA Commission Protection</span>
+        </label>
+        <button type="submit" class="btn btn-primary full-width">Send Verified Trade Inquiry</button>
+      </form>
+      <div id="connectSuccess" class="connect-success" hidden>
+        <strong>✅ Inquiry Sent &amp; Logged in AI Deal Room</strong>
+        <p>Automated KYC summary &amp; draft proforma checklist generated. Counterparty notified.</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

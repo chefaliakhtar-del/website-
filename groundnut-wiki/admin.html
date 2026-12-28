@@ -1,0 +1,141 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GroundnutsHub — Admin Verification &amp; Collected Data</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="wiki-topbar">
+    <div class="topbar-left">
+      <a href="index.html" class="wiki-brand">
+        <div class="wiki-globe" aria-hidden="true"><svg viewBox="0 0 40 40" width="34" height="34" fill="none" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="bGlobe" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#38bdf8"/><stop offset="55%" stop-color="#0284c7"/><stop offset="100%" stop-color="#0c4a6e"/></radialGradient></defs><circle cx="20" cy="20" r="18" fill="url(#bGlobe)"/><path d="M10 9c3-1 7 0 9 3 1 2-1 5 0 7 1 2 5 2 6 5 1 3-2 7-5 9-2 1-4-2-4-5 0-3-3-4-5-6-2-2-3-7-1-13zm16 3c3 2 5 6 4 10-1 2-3 2-4 0-1-2 0-6 0-10z" fill="#e0f2fe" fill-opacity="0.92"/><ellipse cx="20" cy="20" rx="18" ry="6.5" stroke="#bae6fd" stroke-opacity="0.55" stroke-width="1"/><ellipse cx="20" cy="20" rx="7.5" ry="18" stroke="#bae6fd" stroke-opacity="0.55" stroke-width="1"/><line x1="2" y1="20" x2="38" y2="20" stroke="#bae6fd" stroke-opacity="0.5" stroke-width="1"/><line x1="20" y1="2" x2="20" y2="38" stroke="#bae6fd" stroke-opacity="0.5" stroke-width="1"/></svg></div>
+        <div>
+          <span class="wiki-wordmark">GroundnutsHub Admin</span>
+          <span class="wiki-tagline">KYC Verification &amp; Collected Trade Data</span>
+        </div>
+      </a>
+    </div>
+    <div class="topbar-actions">
+      <a href="index.html" class="top-link">← Back to GroundnutsHub</a>
+      <button type="button" class="wiki-btn-sm" id="adminExportBtn">Export All JSON</button>
+    </div>
+  </header>
+
+  <main class="wiki-main" style="max-width: 1180px; margin: 0 auto; background: #fff; min-height: calc(100vh - 58px);">
+    <h1 class="article-title">Collected Traders &amp; Deal Room Inquiries</h1>
+    <div class="article-subtitle">Review submitted Buyers, Suppliers, and Brokers, verify KYC IDs, or export records.</div>
+
+    <section class="wiki-section">
+      <h2>1. Registered Traders (<span id="traderCount">0</span>)</h2>
+      <div class="table-wrap">
+        <table class="wikitable">
+          <thead>
+            <tr>
+              <th>Role</th>
+              <th>Company / Desk</th>
+              <th>Location</th>
+              <th>Variety &amp; Volume</th>
+              <th>KYC / Notes</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="adminTradersBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="wiki-section">
+      <h2>2. Deal Room Inquiries (<span id="inquiryCount">0</span>)</h2>
+      <div class="table-wrap">
+        <table class="wikitable">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>From</th>
+              <th>Target Company</th>
+              <th>Price Offer</th>
+              <th>Quantity</th>
+            </tr>
+          </thead>
+          <tbody id="adminInquiriesBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const STORAGE_KEY_LISTINGS = 'GroundnutsHub_listings_v5';
+    const STORAGE_KEY_INQUIRIES = 'GroundnutsHub_inquiries_v1';
+
+    let listings = JSON.parse(localStorage.getItem(STORAGE_KEY_LISTINGS) || '[]');
+    let inquiries = JSON.parse(localStorage.getItem(STORAGE_KEY_INQUIRIES) || '[]');
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, (ch) => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[ch]));
+    }
+
+    function renderAdmin() {
+      document.getElementById('traderCount').textContent = listings.length;
+      document.getElementById('inquiryCount').textContent = inquiries.length;
+
+      const tBody = document.getElementById('adminTradersBody');
+      tBody.innerHTML = listings.length
+        ? listings.map((item, idx) => `
+          <tr>
+            <td><span class="role-tag ${escapeHtml(item.role)}">${escapeHtml(item.role)}</span></td>
+            <td><strong>${escapeHtml(item.company)}</strong></td>
+            <td>${escapeHtml(item.location)}</td>
+            <td>${escapeHtml(item.variety)} · ${escapeHtml(item.volume)}</td>
+            <td><small>${escapeHtml(item.kyc)}</small><br/>${escapeHtml(item.note)}</td>
+            <td>
+              <button class="wiki-btn-sm" onclick="verifyRow(${idx})">Mark Verified</button>
+              <button class="wiki-btn-sm" onclick="deleteRow(${idx})" style="color:#b32424;">Remove</button>
+            </td>
+          </tr>`).join('')
+        : '<tr><td colspan="6" style="text-align:center;">No saved traders yet. Add a listing on the main page.</td></tr>';
+
+      const iBody = document.getElementById('adminInquiriesBody');
+      iBody.innerHTML = inquiries.length
+        ? inquiries.map((inq) => `
+          <tr>
+            <td>${inq.createdAt ? new Date(inq.createdAt).toLocaleString() : 'Recent'}</td>
+            <td><strong>${escapeHtml(inq.sender)}</strong></td>
+            <td>${escapeHtml(inq.targetCompany)}</td>
+            <td>${escapeHtml(inq.price)}</td>
+            <td>${escapeHtml(inq.quantity)}</td>
+          </tr>`).join('')
+        : '<tr><td colspan="5" style="text-align:center;">No Deal Room inquiries yet.</td></tr>';
+    }
+
+    window.verifyRow = function (idx) {
+      if (!listings[idx].kyc.includes('Admin Verified')) {
+        listings[idx].kyc += ' · Admin Verified ✓';
+        localStorage.setItem(STORAGE_KEY_LISTINGS, JSON.stringify(listings));
+        renderAdmin();
+      }
+    };
+
+    window.deleteRow = function (idx) {
+      listings.splice(idx, 1);
+      localStorage.setItem(STORAGE_KEY_LISTINGS, JSON.stringify(listings));
+      renderAdmin();
+    };
+
+    document.getElementById('adminExportBtn').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), listings, inquiries }, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'GroundnutsHub-admin-export.json';
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    renderAdmin();
+  </script>
+</body>
+</html>

@@ -1,0 +1,169 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Buyers Directory — GroundnutsHub</title>
+  <meta name="description" content="Connect with verified groundnut buyers, confectionery brands, oil mills, and importers. Search by state, district, area, and pin code." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="wiki-topbar">
+    <div class="topbar-left">
+      <a href="index.html" class="wiki-brand">
+        <div class="wiki-globe" aria-hidden="true"><svg viewBox="0 0 40 40" width="34" height="34" fill="none" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="bGlobe" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#38bdf8"/><stop offset="55%" stop-color="#0284c7"/><stop offset="100%" stop-color="#0c4a6e"/></radialGradient></defs><circle cx="20" cy="20" r="18" fill="url(#bGlobe)"/><path d="M10 9c3-1 7 0 9 3 1 2-1 5 0 7 1 2 5 2 6 5 1 3-2 7-5 9-2 1-4-2-4-5 0-3-3-4-5-6-2-2-3-7-1-13zm16 3c3 2 5 6 4 10-1 2-3 2-4 0-1-2 0-6 0-10z" fill="#e0f2fe" fill-opacity="0.92"/><ellipse cx="20" cy="20" rx="18" ry="6.5" stroke="#bae6fd" stroke-opacity="0.55" stroke-width="1"/><ellipse cx="20" cy="20" rx="7.5" ry="18" stroke="#bae6fd" stroke-opacity="0.55" stroke-width="1"/><line x1="2" y1="20" x2="38" y2="20" stroke="#bae6fd" stroke-opacity="0.5" stroke-width="1"/><line x1="20" y1="2" x2="20" y2="38" stroke="#bae6fd" stroke-opacity="0.5" stroke-width="1"/></svg></div>
+        <div>
+          <span class="wiki-wordmark">GroundnutsHub</span>
+          <span class="wiki-tagline">Genuine Groundnut Buyers Directory</span>
+        </div>
+      </a>
+    </div>
+    <div class="topbar-search">
+      <input type="search" id="topSearchInput" placeholder="Search buyers by company, port, or grade..." />
+      <button type="button" id="topSearchBtn">Search</button>
+    </div>
+    <div class="topbar-actions">
+      <a href="index.html" class="top-link">Home</a>
+      <a href="buyers.html" class="top-link"><strong>Buyers</strong></a>
+      <a href="suppliers.html" class="top-link">Suppliers</a>
+      <a href="brokers.html" class="top-link">Brokers</a>
+      <a href="admin.html" class="top-link">Admin</a>
+      <button type="button" class="wiki-link-btn" id="openRfqBtn">Post Buyer RFQ</button>
+    </div>
+  </header>
+
+  <div class="wiki-shell">
+    <aside class="wiki-sidebar">
+      <div class="sidebar-group">
+        <div class="sidebar-title">Directories</div>
+        <ul>
+          <li><a href="index.html">Main Encyclopedia</a></li>
+          <li><a href="buyers.html"><strong>Buyers Directory</strong></a></li>
+          <li><a href="suppliers.html">Suppliers Directory</a></li>
+          <li><a href="brokers.html">Brokers Directory</a></li>
+          <li><a href="admin.html">Admin Panel</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-group">
+        <div class="sidebar-title">Buyer Requirements</div>
+        <ul class="price-list">
+          <li><strong>EU Ports:</strong> &lt;4 ppb Aflatoxin</li>
+          <li><strong>GCC / UAE:</strong> &lt;15 ppb Aflatoxin</li>
+          <li><strong>SE Asia:</strong> &lt;15–20 ppb</li>
+          <li><strong>Settlement:</strong> LC / Escrow</li>
+        </ul>
+      </div>
+    </aside>
+
+    <main class="wiki-main">
+      <div class="wiki-tabs-bar">
+        <div class="wiki-tabs-left">
+          <a href="index.html" class="wiki-tab">Main Article</a>
+          <span class="wiki-tab active">Buyers</span>
+          <a href="suppliers.html" class="wiki-tab">Suppliers</a>
+          <a href="brokers.html" class="wiki-tab">Brokers</a>
+        </div>
+        <div class="wiki-tabs-right">
+          <button type="button" class="wiki-tab" id="tabEditBtn">Add Buyer RFQ</button>
+        </div>
+      </div>
+
+      <h1 class="article-title">Genuine Groundnut Buyers &amp; Active RFQs</h1>
+      <div class="article-subtitle">Verified importers, confectionery brands, peanut butter manufacturers, and oil crushers.</div>
+
+      <section class="wiki-section">
+        <h2>Buyer Verification &amp; Standards</h2>
+        <ul>
+          <li><strong>Who Qualifies:</strong> Food manufacturers, snack roasters, oil mills, and licensed commodity importers.</li>
+          <li><strong>KYC Documents:</strong> EORI / Import-Export Code, Company Tax ID, and Bank LC or Escrow readiness.</li>
+          <li><strong>Quality Guarantee:</strong> Pre-shipment SGS/Intertek inspection and AI Aflatoxin screening before funds release.</li>
+        </ul>
+      </section>
+
+      <section id="directory" class="wiki-section">
+        <h2>Live Verified Buyers (<span id="roleCountBadge">0</span>) <span class="edit-bracket">[<button type="button" class="inline-edit" id="dirAddBtn">post buyer RFQ</button>]</span></h2>
+        <div class="dir-controls">
+          <select id="varietyFilter" aria-label="Filter by variety">
+            <option value="All">All Varieties</option>
+            <option value="Bold / Runner">Bold / Runner</option>
+            <option value="Java / Spanish">Java / Spanish</option>
+            <option value="Blanched">Blanched</option>
+            <option value="Groundnut Oil">Groundnut Oil</option>
+            <option value="High-Oleic">High-Oleic</option>
+          </select>
+          <input type="search" id="dirSearchInput" placeholder="Filter buyers by city, grade, or port..." />
+          <button type="button" class="wiki-btn-sm" id="exportDataBtn">Export JSON</button>
+          <span class="status-badge" id="serverStatusBadge">Connecting...</span>
+        </div>
+
+        <div class="table-wrap">
+          <table class="wikitable">
+            <thead>
+              <tr>
+                <th>Role</th>
+                <th>Buyer Company</th>
+                <th>Location / Port</th>
+                <th>Variety &amp; Grade</th>
+                <th>Required Volume</th>
+                <th>Verification &amp; Specs</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="directoryBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Modals -->
+  <div id="joinModal" class="modal-backdrop" hidden>
+    <div class="modal" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <h3>Post Verified Buyer RFQ</h3>
+        <button class="close-btn" id="closeJoinModal">&times;</button>
+      </div>
+      <form id="joinForm" class="modal-form">
+        <input type="hidden" id="joinRole" value="Buyer" />
+        <label>Company Name <input type="text" id="joinCompany" placeholder="e.g. EuroNut Confectionery" required /></label>
+        <div class="modal-row">
+          <label>City / Destination Port <input type="text" id="joinLocation" placeholder="e.g. Rotterdam, NL" required /></label>
+          <label>Variety <select id="joinVariety"><option value="Bold / Runner">Bold / Runner</option><option value="Java / Spanish">Java / Spanish</option><option value="Blanched">Blanched</option><option value="Groundnut Oil">Groundnut Oil</option><option value="High-Oleic">High-Oleic</option></select></label>
+        </div>
+        <div class="modal-row">
+          <label>Required Volume (MT) <input type="text" id="joinVolume" placeholder="e.g. 200 MT / Month" required /></label>
+          <label>Import / Tax ID <input type="text" id="joinKyc" placeholder="EORI / IEC / Tax ID" required /></label>
+        </div>
+        <label>Specs &amp; Payment Terms <textarea id="joinNote" rows="2" placeholder="e.g. 40/50 count, <4 ppb, LC or Escrow"></textarea></label>
+        <button type="submit" class="wiki-btn-primary">Publish Buyer RFQ</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="connectModal" class="modal-backdrop" hidden>
+    <div class="modal" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <h3>Send Quote to Buyer</h3>
+        <button class="close-btn" id="closeConnectModal">&times;</button>
+      </div>
+      <div id="connectTargetInfo" class="connect-target"></div>
+      <form id="connectForm" class="modal-form">
+        <label>Your Name &amp; Company <input type="text" id="connectSender" required /></label>
+        <div class="modal-row">
+          <label>Offer Price (USD/MT) <input type="text" id="connectPrice" required /></label>
+          <label>Quantity (MT) <input type="text" id="connectQty" required /></label>
+        </div>
+        <label class="checkbox-row"><input type="checkbox" checked required /><span>Enable Escrow &amp; Broker Protection</span></label>
+        <button type="submit" class="wiki-btn-primary">Send Quote</button>
+      </form>
+      <div id="connectSuccess" class="connect-success" hidden><strong>Quote Sent &amp; Saved.</strong></div>
+    </div>
+  </div>
+
+  <script>window.PAGE_ROLE = 'Buyer';</script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+  <script src="firebase-config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

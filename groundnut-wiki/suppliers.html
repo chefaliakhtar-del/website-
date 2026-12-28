@@ -1,0 +1,169 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Suppliers Directory — GroundnutsHub</title>
+  <meta name="description" content="Find verified groundnut suppliers, shellers, and exporters across Gujarat, West Bengal, Odisha, Rajasthan, Andhra Pradesh, and global hubs." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="wiki-topbar">
+    <div class="topbar-left">
+      <a href="index.html" class="wiki-brand">
+        <div class="wiki-globe" aria-hidden="true"><svg viewBox="0 0 40 40" width="34" height="34" fill="none" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="bGlobe" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#38bdf8"/><stop offset="55%" stop-color="#0284c7"/><stop offset="100%" stop-color="#0c4a6e"/></radialGradient></defs><circle cx="20" cy="20" r="18" fill="url(#bGlobe)"/><path d="M10 9c3-1 7 0 9 3 1 2-1 5 0 7 1 2 5 2 6 5 1 3-2 7-5 9-2 1-4-2-4-5 0-3-3-4-5-6-2-2-3-7-1-13zm16 3c3 2 5 6 4 10-1 2-3 2-4 0-1-2 0-6 0-10z" fill="#e0f2fe" fill-opacity="0.92"/><ellipse cx="20" cy="20" rx="18" ry="6.5" stroke="#bae6fd" stroke-opacity="0.55" stroke-width="1"/><ellipse cx="20" cy="20" rx="7.5" ry="18" stroke="#bae6fd" stroke-opacity="0.55" stroke-width="1"/><line x1="2" y1="20" x2="38" y2="20" stroke="#bae6fd" stroke-opacity="0.5" stroke-width="1"/><line x1="20" y1="2" x2="20" y2="38" stroke="#bae6fd" stroke-opacity="0.5" stroke-width="1"/></svg></div>
+        <div>
+          <span class="wiki-wordmark">GroundnutsHub</span>
+          <span class="wiki-tagline">Verified Groundnut Suppliers &amp; Shellers</span>
+        </div>
+      </a>
+    </div>
+    <div class="topbar-search">
+      <input type="search" id="topSearchInput" placeholder="Search suppliers by mill, city, or grade..." />
+      <button type="button" id="topSearchBtn">Search</button>
+    </div>
+    <div class="topbar-actions">
+      <a href="index.html" class="top-link">Home</a>
+      <a href="buyers.html" class="top-link">Buyers</a>
+      <a href="suppliers.html" class="top-link"><strong>Suppliers</strong></a>
+      <a href="brokers.html" class="top-link">Brokers</a>
+      <a href="admin.html" class="top-link">Admin</a>
+      <button type="button" class="wiki-link-btn" id="openJoinBtn">Add Supplier Lot</button>
+    </div>
+  </header>
+
+  <div class="wiki-shell">
+    <aside class="wiki-sidebar">
+      <div class="sidebar-group">
+        <div class="sidebar-title">Directories</div>
+        <ul>
+          <li><a href="index.html">Main Encyclopedia</a></li>
+          <li><a href="buyers.html">Buyers Directory</a></li>
+          <li><a href="suppliers.html"><strong>Suppliers Directory</strong></a></li>
+          <li><a href="brokers.html">Brokers Directory</a></li>
+          <li><a href="admin.html">Admin Panel</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-group">
+        <div class="sidebar-title">Major Supply Hubs</div>
+        <ul class="price-list">
+          <li><strong>India:</strong> Rajkot, Gondal, Junagadh</li>
+          <li><strong>Ports:</strong> Mundra, Kandla, Nhava Sheva</li>
+          <li><strong>Argentina:</strong> Córdoba</li>
+          <li><strong>USA:</strong> Georgia, Savannah Port</li>
+        </ul>
+      </div>
+    </aside>
+
+    <main class="wiki-main">
+      <div class="wiki-tabs-bar">
+        <div class="wiki-tabs-left">
+          <a href="index.html" class="wiki-tab">Main Article</a>
+          <a href="buyers.html" class="wiki-tab">Buyers</a>
+          <span class="wiki-tab active">Suppliers</span>
+          <a href="brokers.html" class="wiki-tab">Brokers</a>
+        </div>
+        <div class="wiki-tabs-right">
+          <button type="button" class="wiki-tab" id="tabEditBtn">Add Supplier Lot</button>
+        </div>
+      </div>
+
+      <h1 class="article-title">Verified Groundnut Suppliers, Shellers &amp; Exporters</h1>
+      <div class="article-subtitle">Optical sortex mills, cold-press oil producers, FPOs, and APEDA/USDA-registered exporters.</div>
+
+      <section class="wiki-section">
+        <h2>Supplier Verification &amp; Compliance</h2>
+        <ul>
+          <li><strong>Who Qualifies:</strong> Groundnut shellers, blanching plants, oil mills, FPOs, and export houses.</li>
+          <li><strong>KYC &amp; Councils:</strong> GST, APEDA <i>Peanut.Net</i>, IOPEPC RCMC, HACCP, ISO 22000, or USDA registration.</li>
+          <li><strong>Export Readiness:</strong> Moisture &lt;7.5%, optical sortex cleaned, and SGS/Intertek aflatoxin test logs.</li>
+        </ul>
+      </section>
+
+      <section id="directory" class="wiki-section">
+        <h2>Live Verified Suppliers (<span id="roleCountBadge">0</span>) <span class="edit-bracket">[<button type="button" class="inline-edit" id="dirAddBtn">add supplier lot</button>]</span></h2>
+        <div class="dir-controls">
+          <select id="varietyFilter" aria-label="Filter by variety">
+            <option value="All">All Varieties</option>
+            <option value="Bold / Runner">Bold / Runner</option>
+            <option value="Java / Spanish">Java / Spanish</option>
+            <option value="Blanched">Blanched</option>
+            <option value="Groundnut Oil">Groundnut Oil</option>
+            <option value="High-Oleic">High-Oleic</option>
+          </select>
+          <input type="search" id="dirSearchInput" placeholder="Filter suppliers by city, grade, or certificate..." />
+          <button type="button" class="wiki-btn-sm" id="exportDataBtn">Export JSON</button>
+          <span class="status-badge" id="serverStatusBadge">Connecting...</span>
+        </div>
+
+        <div class="table-wrap">
+          <table class="wikitable">
+            <thead>
+              <tr>
+                <th>Role</th>
+                <th>Supplier / Mill</th>
+                <th>Origin</th>
+                <th>Variety &amp; Grade</th>
+                <th>Available Stock</th>
+                <th>Verification &amp; Specs</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="directoryBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Modals -->
+  <div id="joinModal" class="modal-backdrop" hidden>
+    <div class="modal" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <h3>Register Verified Supplier Lot</h3>
+        <button class="close-btn" id="closeJoinModal">&times;</button>
+      </div>
+      <form id="joinForm" class="modal-form">
+        <input type="hidden" id="joinRole" value="Supplier" />
+        <label>Mill / Exporter Name <input type="text" id="joinCompany" placeholder="e.g. Saurashtra Agro Shellers" required /></label>
+        <div class="modal-row">
+          <label>City &amp; Country <input type="text" id="joinLocation" placeholder="e.g. Rajkot, India" required /></label>
+          <label>Variety <select id="joinVariety"><option value="Bold / Runner">Bold / Runner</option><option value="Java / Spanish">Java / Spanish</option><option value="Blanched">Blanched</option><option value="Groundnut Oil">Groundnut Oil</option><option value="High-Oleic">High-Oleic</option></select></label>
+        </div>
+        <div class="modal-row">
+          <label>Ready Volume (MT) <input type="text" id="joinVolume" placeholder="e.g. 450 MT Ready" required /></label>
+          <label>APEDA / GST / License ID <input type="text" id="joinKyc" placeholder="APEDA / GST / IOPEPC" required /></label>
+        </div>
+        <label>Quality &amp; Port Details <textarea id="joinNote" rows="2" placeholder="e.g. 40/50 sortex, <4 ppb, FOB Mundra"></textarea></label>
+        <button type="submit" class="wiki-btn-primary">Publish Supplier Lot</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="connectModal" class="modal-backdrop" hidden>
+    <div class="modal" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <h3>Request Quote / Sample from Supplier</h3>
+        <button class="close-btn" id="closeConnectModal">&times;</button>
+      </div>
+      <div id="connectTargetInfo" class="connect-target"></div>
+      <form id="connectForm" class="modal-form">
+        <label>Your Name &amp; Company <input type="text" id="connectSender" required /></label>
+        <div class="modal-row">
+          <label>Target Price (USD/MT) <input type="text" id="connectPrice" required /></label>
+          <label>Quantity (MT) <input type="text" id="connectQty" required /></label>
+        </div>
+        <label class="checkbox-row"><input type="checkbox" checked required /><span>Enable Escrow &amp; SGS Inspection</span></label>
+        <button type="submit" class="wiki-btn-primary">Send Inquiry</button>
+      </form>
+      <div id="connectSuccess" class="connect-success" hidden><strong>Inquiry Sent &amp; Saved.</strong></div>
+    </div>
+  </div>
+
+  <script>window.PAGE_ROLE = 'Supplier';</script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+  <script src="firebase-config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
